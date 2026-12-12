@@ -1,8 +1,8 @@
 import prisma from "@/lib/prisma";
-import { auth } from "@clerk/nextjs/server";
+import { getAuthSession } from "@/lib/auth";
 
 const Announcements = async () => {
-  const { userId, sessionClaims } = await auth();
+  const { userId, sessionClaims } = await getAuthSession();
   const role = (sessionClaims?.metadata as { role?: string })?.role;
 
   const roleConditions = {

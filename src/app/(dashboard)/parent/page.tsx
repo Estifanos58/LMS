@@ -1,11 +1,11 @@
 import Announcements from "@/components/Announcements";
 import BigCalendarContainer from "@/components/BigCalendarContainer";
 import prisma from "@/lib/prisma";
-import { auth } from "@clerk/nextjs/server";
+import { getAuthSession } from "@/lib/auth";
 
 
 const ParentPage = async () => {
-  const { userId } = await auth();
+  const { userId } = await getAuthSession();
   const currentUserId = userId;
   
   const students = await prisma.student.findMany({

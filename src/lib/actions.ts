@@ -9,7 +9,7 @@ import {
   TeacherSchema,
 } from "./formValidationSchemas";
 import prisma from "./prisma";
-import { clerkClient } from "@clerk/nextjs/server";
+import { getAuthClerkClient } from "./auth";
 
 type CurrentState = { success: boolean; error: boolean };
 
@@ -142,7 +142,7 @@ export const createTeacher = async (
   data: TeacherSchema
 ) => {
   try {
-    const client = await clerkClient()  
+    const client = await getAuthClerkClient()  
     const user = await client.users.createUser({
       username: data.username,
       password: data.password,
@@ -188,7 +188,7 @@ export const updateTeacher = async (
     return { success: false, error: true };
   }
   try {
-    const client = await clerkClient() 
+    const client = await getAuthClerkClient() 
     const user = await client.users.updateUser(data.id, {
       username: data.username,
       ...(data.password !== "" && { password: data.password }),
@@ -233,7 +233,7 @@ export const deleteTeacher = async (
 ) => {
   const id = data.get("id") as string;
   try {
-    const client = await clerkClient() 
+    const client = await getAuthClerkClient() 
     await client.users.deleteUser(id);
 
     await prisma.teacher.delete({
@@ -264,7 +264,7 @@ export const createStudent = async (
     if (classItem && classItem.capacity === classItem._count.students) {
       return { success: false, error: true };
     }
-    const client = await clerkClient() 
+    const client = await getAuthClerkClient() 
     const user = await client.users.createUser({
       username: data.username,
       password: data.password,
@@ -308,7 +308,7 @@ export const updateStudent = async (
     return { success: false, error: true };
   }
   try {
-    const client = await clerkClient() 
+    const client = await getAuthClerkClient() 
     const user = await client.users.updateUser(data.id, {
       username: data.username,
       ...(data.password !== "" && { password: data.password }),
@@ -351,7 +351,7 @@ export const deleteStudent = async (
 ) => {
   const id = data.get("id") as string;
   try {
-    const client = await clerkClient() 
+    const client = await getAuthClerkClient() 
     await client.users.deleteUser(id);
 
     await prisma.student.delete({

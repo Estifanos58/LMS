@@ -1,28 +1,59 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { routeAccessMap } from "./lib/settings";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 const matchers = Object.keys(routeAccessMap).map((route) => ({
-  matcher: createRouteMatcher([route]),
+  regex: new RegExp(`^${route}$`),
   allowedRoles: routeAccessMap[route],
 }));
 
-// console.log(matchers);
+const isClerkConfigured = Boolean(
+  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY
+);
 
-export default clerkMiddleware(async (auth, req) => {
-  // if (isProtectedRoute(req)) await auth().protect()
+export default async function middleware(req: NextRequest, event: any) {
+  if (isClerkConfigured) {
+    const { clerkMiddleware, createRouteMatcher } = await import(
+      "@clerk/nextjs/server"
+    );
+    const clerkMatchers = Object.keys(routeAccessMap).map((route) => ({
+      matcher: createRouteMatcher([route]),
+      allowedRoles: routeAccessMap[route],
+    }));
 
-  const { sessionClaims } = await auth();
+    const handler = clerkMiddleware(async (auth, request) => {
+      const { sessionClaims } = await auth();
+      const role = (sessionClaims?.metadata as { role?: string })?.role;
 
-  const role = (sessionClaims?.metadata as { role?: string })?.role;
-  console.log("ROLE:", role)
+      for (const { matcher, allowedRoles } of clerkMatchers) {
+        if (matcher(request) && !allowedRoles.includes(role!)) {
+          return NextResponse.redirect(
+            new URL(role ? `/${role}` : "/", request.url)
+          );
+        }
+      }
+    });
 
-  for (const { matcher, allowedRoles } of matchers) {
-    if (matcher(req) && !allowedRoles.includes(role!)) {
+    return handler(req, event);
+  }
+
+  const rawRole = req.cookies.get("lms_role")?.value;
+  const role =
+    rawRole === "admin" ||
+    rawRole === "teacher" ||
+    rawRole === "student" ||
+    rawRole === "parent"
+      ? rawRole
+      : "admin";
+
+  const pathname = req.nextUrl.pathname;
+  for (const { regex, allowedRoles } of matchers) {
+    if (regex.test(pathname) && !allowedRoles.includes(role)) {
       return NextResponse.redirect(new URL(`/${role}`, req.url));
     }
   }
-});
+
+  return NextResponse.next();
+}
 
 export const config = {
   matcher: [
