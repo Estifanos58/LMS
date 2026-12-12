@@ -514,12 +514,12 @@ const QuickActionsFab = ({
               }
             }}
           >
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-2xl relative w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200/90 dark:border-slate-800/90 text-slate-900 dark:text-slate-100 rounded-2xl relative w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
               <button
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setActiveModal(null)}
-                className="absolute top-4 right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+                className="absolute top-4 right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-[#0f172a]/90 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
               >
                 <svg
                   className="w-4 h-4"
@@ -606,13 +606,13 @@ const QuickActionsFab = ({
           role="menu"
           aria-label="Quick actions menu"
           aria-hidden={!menuOpen}
-          className={`w-72 sm:w-80 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-2xl shadow-slate-900/15 dark:shadow-black/50 overflow-hidden origin-bottom-right transition-all duration-150 ${
+          className={`w-72 sm:w-80 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md shadow-2xl shadow-slate-900/15 dark:shadow-black/50 overflow-hidden origin-bottom-right transition-all duration-150 ${
             menuOpen
               ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
               : "opacity-0 scale-95 translate-y-2 pointer-events-none"
           }`}
         >
-          <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800/90 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/50">
+          <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800/90 flex items-center justify-between gap-2 bg-slate-50/80 dark:bg-[#080c14]/70">
             <div>
               <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                 Quick Actions

@@ -31,10 +31,10 @@ const FinanceChart = () => {
   const isDark = useDarkMode();
 
   return (
-    <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl w-full h-full p-5 flex flex-col shadow-sm shadow-slate-900/[0.02] dark:shadow-none">
+    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl w-full h-full p-5 flex flex-col">
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
-          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
             Finance Overview
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -73,16 +73,18 @@ const FinanceChart = () => {
               tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 12 }}
               tickLine={false}
               tickMargin={12}
+              tickFormatter={(value) => `$${Math.round(Number(value) / 1000)}k`}
             />
             <Tooltip
+              formatter={(value: number) => `$${Number(value).toLocaleString()}`}
               contentStyle={{
-                borderRadius: "8px",
+                borderRadius: "12px",
                 backgroundColor: isDark ? "#0f172a" : "#ffffff",
                 border: `1px solid ${isDark ? "#334155" : "#e2e8f0"}`,
-                color: isDark ? "#f1f5f9" : "#0f172a",
+                color: isDark ? "#f8fafc" : "#0f172a",
                 boxShadow: isDark
-                  ? "0 6px 16px rgba(0, 0, 0, 0.35)"
-                  : "0 4px 12px rgba(15, 23, 42, 0.06)",
+                  ? "0 8px 20px rgba(0, 0, 0, 0.45)"
+                  : "0 6px 16px rgba(15, 23, 42, 0.08)",
                 fontSize: "12px",
               }}
             />
@@ -99,7 +101,7 @@ const FinanceChart = () => {
               name="Income"
               type="monotone"
               dataKey="income"
-              stroke={isDark ? "#38bdf8" : "#0ea5e9"}
+              stroke={isDark ? "#38bdf8" : "#0284c7"}
               strokeWidth={2.5}
               dot={false}
               activeDot={{ r: 5 }}
@@ -108,7 +110,7 @@ const FinanceChart = () => {
               name="Expense"
               type="monotone"
               dataKey="expense"
-              stroke={isDark ? "#e2e8f0" : "#0f172a"}
+              stroke={isDark ? "#cbd5e1" : "#0f172a"}
               strokeWidth={2.5}
               dot={false}
               activeDot={{ r: 5 }}

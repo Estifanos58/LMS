@@ -1,16 +1,10 @@
 "use client";
 
 import ThemeToggle from "@/components/ThemeToggle";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import campusImg from "@/assets/images/academy_campus_library_1797058785154.jpg";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 interface AuthShellProps {
   mode: "signin" | "register";
@@ -31,7 +25,7 @@ export default function AuthShell({
 
   return (
     <div
-      className={`${jakarta.className} min-h-screen w-full bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 grid grid-cols-1 lg:grid-cols-12`}
+      className="font-sans min-h-screen w-full bg-white dark:bg-[#080c14] text-slate-900 dark:text-slate-100 grid grid-cols-1 lg:grid-cols-12"
     >
       {/* LEFT SHOWCASE PANEL */}
       <aside className="relative hidden lg:flex lg:col-span-6 flex-col justify-between p-12 bg-slate-950 text-white overflow-hidden">
@@ -111,7 +105,7 @@ export default function AuthShell({
       </aside>
 
       {/* RIGHT AUTH PANEL */}
-      <main className="lg:col-span-6 flex flex-col justify-between bg-white dark:bg-slate-950 px-6 py-8 sm:px-12 lg:px-16">
+      <main className="lg:col-span-6 flex flex-col justify-between bg-white dark:bg-[#080c14] px-6 py-8 sm:px-12 lg:px-16">
         {/* Top Utility Row */}
         <header className="flex items-center justify-between gap-4">
           <Link
@@ -143,13 +137,13 @@ export default function AuthShell({
           {/* Segmented Mode Switcher */}
           <nav
             aria-label="Authentication mode"
-            className="grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg mb-8"
+            className="grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-[#0f172a] border border-slate-200/70 dark:border-slate-800/90 rounded-xl mb-8"
           >
             <Link
               href="/"
-              className={`min-h-[40px] flex items-center justify-center rounded-md text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
+              className={`min-h-[40px] flex items-center justify-center rounded-lg text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${
                 mode === "signin"
-                  ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
+                  ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
               }`}
             >
@@ -157,9 +151,9 @@ export default function AuthShell({
             </Link>
             <Link
               href="/register"
-              className={`min-h-[40px] flex items-center justify-center rounded-md text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
+              className={`min-h-[40px] flex items-center justify-center rounded-lg text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${
                 mode === "register"
-                  ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
+                  ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
               }`}
             >

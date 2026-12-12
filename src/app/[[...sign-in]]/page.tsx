@@ -8,7 +8,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 
-const hasClerkKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+const hasClerkKey =
+  process.env.NEXT_PUBLIC_ENABLE_CLERK === "true" &&
+  Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 
 const SIGNIN_HIGHLIGHTS = [
   {
@@ -29,7 +31,7 @@ const SIGNIN_HIGHLIGHTS = [
 ];
 
 const inputClass =
-  "min-h-[44px] w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:border-slate-900 dark:focus-visible:border-slate-400";
+  "min-h-[44px] w-full rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#0f172a] px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 transition-colors duration-150";
 
 const ClerkLoginView = () => {
   const { user } = useUser();
@@ -102,20 +104,20 @@ const ClerkLoginView = () => {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 pl-3.5 pr-16 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:border-slate-900 dark:focus-visible:border-slate-400"
+                className="min-h-[44px] w-full rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#0f172a] pl-3.5 pr-16 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 transition-colors duration-150"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[32px] px-2.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400"
+                className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[32px] px-2.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
             </div>
-            <Clerk.FieldError className="text-xs text-red-600 dark:text-red-400" />
+            <Clerk.FieldError className="text-xs text-rose-600 dark:text-rose-400" />
             {showHelp && (
-              <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2">
+              <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2">
                 Use your registered school email and password, or create a new profile on the Register tab.
               </p>
             )}
@@ -123,7 +125,7 @@ const ClerkLoginView = () => {
 
           <SignIn.Action
             submit
-            className="mt-1 min-h-[44px] w-full rounded-lg bg-slate-900 dark:bg-slate-100 px-5 py-2.5 text-sm font-medium text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+            className="mt-1 min-h-[44px] w-full rounded-xl bg-slate-900 dark:bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#080c14]"
           >
             Sign In
           </SignIn.Action>
@@ -256,19 +258,19 @@ const DemoLoginView = () => {
                 setPassword(e.target.value);
                 if (error) setError(null);
               }}
-              className="min-h-[44px] w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 pl-3.5 pr-16 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:border-slate-900 dark:focus-visible:border-slate-400"
+              className="min-h-[44px] w-full rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#0f172a] pl-3.5 pr-16 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 transition-colors duration-150"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[32px] px-2.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400"
+              className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[32px] px-2.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
             >
               {showPassword ? "Hide" : "Show"}
             </button>
           </div>
           {showHelp && (
-            <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2">
+            <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2">
               Use your registered email and password, or create a new profile with your role on the Register tab.
             </p>
           )}
@@ -277,7 +279,7 @@ const DemoLoginView = () => {
         {error && (
           <div
             role="alert"
-            className="text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-lg px-3.5 py-2.5"
+            className="text-sm text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl px-3.5 py-2.5"
           >
             <span className="font-medium">Sign-in error:</span> {error}
           </div>
@@ -286,7 +288,7 @@ const DemoLoginView = () => {
         <button
           type="submit"
           disabled={submitting}
-          className="min-h-[44px] w-full rounded-lg bg-slate-900 dark:bg-slate-100 px-5 py-2.5 text-sm font-medium text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+          className="min-h-[44px] w-full rounded-xl bg-slate-900 dark:bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#080c14]"
         >
           {submitting ? "Signing in..." : "Sign In"}
         </button>
@@ -307,7 +309,7 @@ const DemoLoginView = () => {
 
 const LoginPage = () => {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white dark:bg-slate-950" />}>
+    <Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#080c14]" />}>
       {hasClerkKey ? <ClerkLoginView /> : <DemoLoginView />}
     </Suspense>
   );

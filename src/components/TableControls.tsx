@@ -1,25 +1,46 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export const TableSortButton = () => {
   const router = useRouter();
+  const [sortOrder, setSortOrder] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sync = () => {
+      const params = new URLSearchParams(window.location.search);
+      setSortOrder(params.get("sort"));
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
 
   const toggleSort = () => {
     const params = new URLSearchParams(window.location.search);
     const current = params.get("sort");
-    params.set("sort", current === "desc" ? "asc" : "desc");
+    const next = current === "desc" ? "asc" : "desc";
+    params.set("sort", next);
     params.set("page", "1");
+    setSortOrder(next);
     router.push(`${window.location.pathname}?${params.toString()}`);
   };
+
+  const isActive = sortOrder === "asc" || sortOrder === "desc";
 
   return (
     <button
       type="button"
       onClick={toggleSort}
-      title="Toggle sort order"
+      title={sortOrder === "desc" ? "Sorted descending — click for ascending" : "Toggle sort order"}
       aria-label="Toggle sort order"
-      className="h-9 w-9 flex items-center justify-center rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+      aria-pressed={isActive}
+      className={`h-9 w-9 flex items-center justify-center rounded-xl border transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${
+        isActive
+          ? "border-sky-300 dark:border-sky-500/40 bg-sky-50/80 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300"
+          : "border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-600 dark:text-slate-300"
+      }`}
     >
       <svg
         className="w-4 h-4"
@@ -51,9 +72,9 @@ export const TableResetFilterButton = () => {
     <button
       type="button"
       onClick={resetFilters}
-      title="Clear filters"
-      aria-label="Clear filters"
-      className="h-9 w-9 flex items-center justify-center rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+      title="Clear search & filters"
+      aria-label="Clear search and filters"
+      className="h-9 w-9 flex items-center justify-center rounded-xl border border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-600 dark:text-slate-300 transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
     >
       <svg
         className="w-4 h-4"

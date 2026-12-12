@@ -48,9 +48,9 @@ const ResultListPage = async ({
   const renderRow = (item: ResultList) => (
     <tr
       key={item.id}
-      className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"
+      className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 transition-colors duration-150"
     >
-      <td className="py-3.5 pl-3 pr-2 font-medium text-slate-900 dark:text-slate-100">
+      <td className="py-3.5 pl-3.5 pr-2 font-medium text-slate-900 dark:text-slate-100">
         {item.title}
       </td>
       <td className="py-3.5 px-2">
@@ -208,10 +208,10 @@ const ResultListPage = async ({
 
   return (
     <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">
               All Results
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">

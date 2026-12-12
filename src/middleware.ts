@@ -6,9 +6,11 @@ const matchers = Object.keys(routeAccessMap).map((route) => ({
   allowedRoles: routeAccessMap[route],
 }));
 
-const isClerkConfigured = Boolean(
-  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY
-);
+const isClerkConfigured =
+  process.env.NEXT_PUBLIC_ENABLE_CLERK === "true" &&
+  Boolean(
+    process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY
+  );
 
 export default async function middleware(req: NextRequest, event: any) {
   if (isClerkConfigured) {
@@ -26,9 +28,9 @@ export default async function middleware(req: NextRequest, event: any) {
 
       for (const { matcher, allowedRoles } of clerkMatchers) {
         if (matcher(request) && !allowedRoles.includes(role!)) {
-          return NextResponse.redirect(
-            new URL(role ? `/${role}` : "/", request.url)
-          );
+          const redirectUrl = request.nextUrl.clone();
+          redirectUrl.pathname = role ? `/${role}` : "/";
+          return NextResponse.redirect(redirectUrl);
         }
       }
     });
@@ -48,7 +50,9 @@ export default async function middleware(req: NextRequest, event: any) {
   const pathname = req.nextUrl.pathname;
   for (const { regex, allowedRoles } of matchers) {
     if (regex.test(pathname) && !allowedRoles.includes(role)) {
-      return NextResponse.redirect(new URL(`/${role}`, req.url));
+      const redirectUrl = req.nextUrl.clone();
+      redirectUrl.pathname = `/${role}`;
+      return NextResponse.redirect(redirectUrl);
     }
   }
 

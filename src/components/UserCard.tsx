@@ -3,12 +3,31 @@ import Link from "next/link";
 
 const CARD_META: Record<
   "admin" | "teacher" | "student" | "parent",
-  { label: string; subtitle: string; href?: string }
+  { label: string; subtitle: string; href?: string; iconTone: string }
 > = {
-  admin: { label: "Administrators", subtitle: "System & campus ops" },
-  teacher: { label: "Teachers", subtitle: "Active faculty", href: "/list/teachers" },
-  student: { label: "Students", subtitle: "Enrolled learners", href: "/list/students" },
-  parent: { label: "Parents", subtitle: "Registered guardians", href: "/list/parents" },
+  admin: {
+    label: "Administrators",
+    subtitle: "System & campus ops",
+    iconTone: "bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400",
+  },
+  teacher: {
+    label: "Teachers",
+    subtitle: "Active faculty",
+    href: "/list/teachers",
+    iconTone: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400",
+  },
+  student: {
+    label: "Students",
+    subtitle: "Enrolled learners",
+    href: "/list/students",
+    iconTone: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
+  },
+  parent: {
+    label: "Parents",
+    subtitle: "Registered guardians",
+    href: "/list/parents",
+    iconTone: "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
+  },
 };
 
 const RoleIcon = ({ type }: { type: "admin" | "teacher" | "student" | "parent" }) => {
@@ -74,10 +93,10 @@ const UserCard = async ({
   const meta = CARD_META[type];
 
   return (
-    <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm shadow-slate-900/[0.02] dark:shadow-none transition-colors duration-150">
+    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors duration-150">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+          <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${meta.iconTone}`}>
             <RoleIcon type={type} />
           </span>
           <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 truncate">
@@ -90,7 +109,7 @@ const UserCard = async ({
       </div>
 
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+        <span className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 tabular-nums">
           {count}
         </span>
         {meta.href ? (

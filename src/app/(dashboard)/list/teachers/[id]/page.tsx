@@ -47,7 +47,7 @@ const SingleTeacherPage = async ({
         {/* TOP */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* USER INFO CARD */}
-          <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-xl flex flex-col sm:flex-row gap-5">
+          <div className="lg:col-span-7 bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 p-5 rounded-2xl flex flex-col sm:flex-row gap-5">
             <Image
               src={teacher.img || "/noAvatar.png"}
               alt={`${teacher.name} ${teacher.surname}`}
@@ -58,7 +58,7 @@ const SingleTeacherPage = async ({
             <div className="flex-1 min-w-0 flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 truncate">
+                  <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 truncate">
                     {teacher.name} {teacher.surname}
                   </h1>
                   {role === "admin" && (
@@ -69,7 +69,7 @@ const SingleTeacherPage = async ({
                   Faculty Member · @{teacher.username} · {teacher._count.subjects} Subject{teacher._count.subjects === 1 ? "" : "s"}
                 </p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-600 dark:text-slate-300 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-600 dark:text-slate-300 pt-3 border-t border-slate-100 dark:border-slate-800/80">
                 <div className="flex items-center gap-2">
                   <span className="text-slate-400 dark:text-slate-500">Blood:</span>
                   <span className="font-medium text-slate-900 dark:text-slate-100">
@@ -100,15 +100,15 @@ const SingleTeacherPage = async ({
 
           {/* METRIC CARDS */}
           <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl flex items-start gap-3">
-              <div className="h-8 w-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 p-4 rounded-2xl flex items-start gap-3">
+              <div className="h-9 w-9 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m9 12 2 2 4-4" />
                   <circle cx="12" cy="12" r="9" />
                 </svg>
               </div>
               <div>
-                <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
                   90%
                 </h2>
                 <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -116,14 +116,14 @@ const SingleTeacherPage = async ({
                 </span>
               </div>
             </div>
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl flex items-start gap-3">
-              <div className="h-8 w-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 p-4 rounded-2xl flex items-start gap-3">
+              <div className="h-9 w-9 rounded-xl bg-sky-500/10 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
                 </svg>
               </div>
               <div>
-                <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
                   {teacher._count.subjects}
                 </h2>
                 <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -131,8 +131,8 @@ const SingleTeacherPage = async ({
                 </span>
               </div>
             </div>
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl flex items-start gap-3">
-              <div className="h-8 w-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 p-4 rounded-2xl flex items-start gap-3">
+              <div className="h-9 w-9 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect width="18" height="14" x="3" y="4" rx="2" />
                   <path d="M8 20h8" />
@@ -140,7 +140,7 @@ const SingleTeacherPage = async ({
                 </svg>
               </div>
               <div>
-                <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
                   {teacher._count.lessons}
                 </h2>
                 <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -148,8 +148,8 @@ const SingleTeacherPage = async ({
                 </span>
               </div>
             </div>
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl flex items-start gap-3">
-              <div className="h-8 w-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 p-4 rounded-2xl flex items-start gap-3">
+              <div className="h-9 w-9 rounded-xl bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect width="7" height="7" x="3" y="3" rx="1.5" />
                   <rect width="7" height="7" x="14" y="3" rx="1.5" />
@@ -158,7 +158,7 @@ const SingleTeacherPage = async ({
                 </svg>
               </div>
               <div>
-                <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
                   {teacher._count.classes}
                 </h2>
                 <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -170,9 +170,9 @@ const SingleTeacherPage = async ({
         </div>
 
         {/* SCHEDULE */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5">
           <div className="mb-4">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
               Teaching Schedule
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -185,37 +185,37 @@ const SingleTeacherPage = async ({
 
       {/* RIGHT */}
       <div className="w-full xl:w-1/3 flex flex-col gap-6">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-xl">
-          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+        <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 p-5 rounded-2xl">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
             Quick Directory Links
           </h2>
           <div className="mt-4 flex gap-2 flex-wrap text-xs">
             <Link
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-medium"
+              className="px-3 py-2 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-slate-50/90 dark:bg-[#080c14] text-slate-700 dark:text-slate-200 hover:border-sky-300 dark:hover:border-sky-500/40 hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-150 font-medium"
               href={`/list/classes?supervisorId=${teacher.id}`}
             >
               Teacher&apos;s Classes
             </Link>
             <Link
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-medium"
+              className="px-3 py-2 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-slate-50/90 dark:bg-[#080c14] text-slate-700 dark:text-slate-200 hover:border-sky-300 dark:hover:border-sky-500/40 hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-150 font-medium"
               href={`/list/students?teacherId=${teacher.id}`}
             >
               Teacher&apos;s Students
             </Link>
             <Link
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-medium"
+              className="px-3 py-2 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-slate-50/90 dark:bg-[#080c14] text-slate-700 dark:text-slate-200 hover:border-sky-300 dark:hover:border-sky-500/40 hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-150 font-medium"
               href={`/list/lessons?teacherId=${teacher.id}`}
             >
               Teacher&apos;s Lessons
             </Link>
             <Link
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-medium"
+              className="px-3 py-2 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-slate-50/90 dark:bg-[#080c14] text-slate-700 dark:text-slate-200 hover:border-sky-300 dark:hover:border-sky-500/40 hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-150 font-medium"
               href={`/list/exams?teacherId=${teacher.id}`}
             >
               Teacher&apos;s Exams
             </Link>
             <Link
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-medium"
+              className="px-3 py-2 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-slate-50/90 dark:bg-[#080c14] text-slate-700 dark:text-slate-200 hover:border-sky-300 dark:hover:border-sky-500/40 hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-150 font-medium"
               href={`/list/assignments?teacherId=${teacher.id}`}
             >
               Teacher&apos;s Assignments

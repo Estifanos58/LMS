@@ -8,7 +8,9 @@ import { useRouter } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { toast } from "react-toastify";
 
-const hasClerkKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+const hasClerkKey =
+  process.env.NEXT_PUBLIC_ENABLE_CLERK === "true" &&
+  Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 
 const REGISTER_HIGHLIGHTS = [
   {
@@ -39,7 +41,7 @@ const REGISTER_ROLES: {
 ];
 
 const inputClass =
-  "min-h-[44px] w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:border-slate-900 dark:focus-visible:border-slate-400";
+  "min-h-[44px] w-full rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#0f172a] px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 transition-colors duration-150";
 
 const ClerkRegisterView = () => {
   const [role, setRole] = useState<"student" | "teacher" | "parent" | "admin">(
@@ -82,7 +84,7 @@ const ClerkRegisterView = () => {
             <div
               role="radiogroup"
               aria-label="Account role"
-              className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg"
+              className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-[#0f172a] border border-slate-200/70 dark:border-slate-800/90 rounded-xl"
             >
               {REGISTER_ROLES.map((item) => {
                 const active = role === item.role;
@@ -96,9 +98,9 @@ const ClerkRegisterView = () => {
                       setRole(item.role);
                       if (localError) setLocalError(null);
                     }}
-                    className={`min-h-[40px] rounded-md text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 ${
+                    className={`min-h-[40px] rounded-lg text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${
                       active
-                        ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
+                        ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm"
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
                     }`}
                   >
@@ -308,7 +310,7 @@ const ClerkRegisterView = () => {
                 setLocalError("Passwords do not match.");
               }
             }}
-            className="mt-1 min-h-[44px] w-full rounded-lg bg-slate-900 dark:bg-slate-100 px-5 py-2.5 text-sm font-medium text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+            className="mt-1 min-h-[44px] w-full rounded-xl bg-slate-900 dark:bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#080c14]"
           >
             Create Account
           </SignUp.Action>
@@ -316,7 +318,7 @@ const ClerkRegisterView = () => {
 
         <SignUp.Step name="verifications" className="mt-6 flex flex-col gap-4">
           <SignUp.Strategy name="email_code">
-            <Clerk.GlobalError className="text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-lg px-3.5 py-2.5" />
+            <Clerk.GlobalError className="text-sm text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl px-3.5 py-2.5" />
             <Clerk.Field name="code" className="flex flex-col gap-1.5">
               <Clerk.Label className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Verification Code
@@ -326,11 +328,11 @@ const ClerkRegisterView = () => {
                 required
                 className={inputClass}
               />
-              <Clerk.FieldError className="text-xs text-red-600 dark:text-red-400" />
+              <Clerk.FieldError className="text-xs text-rose-600 dark:text-rose-400" />
             </Clerk.Field>
             <SignUp.Action
               submit
-              className="mt-1 min-h-[44px] w-full rounded-lg bg-slate-900 dark:bg-slate-100 px-5 py-2.5 text-sm font-medium text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors duration-150"
+              className="mt-1 min-h-[44px] w-full rounded-xl bg-slate-900 dark:bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors duration-150"
             >
               Verify & Complete Registration
             </SignUp.Action>
@@ -450,7 +452,7 @@ const DemoRegisterView = () => {
           <div
             role="radiogroup"
             aria-label="Account role"
-            className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg"
+            className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-[#0f172a] border border-slate-200/70 dark:border-slate-800/90 rounded-xl"
           >
             {REGISTER_ROLES.map((item) => {
               const active = role === item.role;
@@ -464,9 +466,9 @@ const DemoRegisterView = () => {
                     setRole(item.role);
                     if (error) setError(null);
                   }}
-                  className={`min-h-[40px] rounded-md text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 ${
+                  className={`min-h-[40px] rounded-lg text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${
                     active
-                      ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
+                      ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
                   }`}
                 >
@@ -665,7 +667,7 @@ const DemoRegisterView = () => {
         {error && (
           <div
             role="alert"
-            className="text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-lg px-3.5 py-2.5"
+            className="text-sm text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl px-3.5 py-2.5"
           >
             <span className="font-medium">Registration error:</span> {error}
           </div>
@@ -674,7 +676,7 @@ const DemoRegisterView = () => {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-1 min-h-[44px] w-full rounded-lg bg-slate-900 dark:bg-slate-100 px-5 py-2.5 text-sm font-medium text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+          className="mt-1 min-h-[44px] w-full rounded-xl bg-slate-900 dark:bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#080c14]"
         >
           {submitting ? "Creating account..." : "Create Account"}
         </button>
@@ -695,7 +697,7 @@ const DemoRegisterView = () => {
 
 const RegisterPage = () => {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white dark:bg-slate-950" />}>
+    <Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#080c14]" />}>
       {hasClerkKey ? <ClerkRegisterView /> : <DemoRegisterView />}
     </Suspense>
   );

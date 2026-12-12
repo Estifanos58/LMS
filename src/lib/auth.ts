@@ -13,8 +13,11 @@ const DEMO_USERS: Record<
 };
 
 export function isClerkConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY
+  return (
+    process.env.NEXT_PUBLIC_ENABLE_CLERK === "true" &&
+    Boolean(
+      process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY
+    )
   );
 }
 

@@ -15,7 +15,7 @@ const StudentAttendanceCard = async ({ id }: { id: string }) => {
   const percentage = totalDays > 0 ? Math.round((presentDays / totalDays) * 100) : null;
   return (
     <div>
-      <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+      <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
         {percentage ?? "-"}%
       </h2>
       <span className="text-xs text-slate-500 dark:text-slate-400">Attendance</span>

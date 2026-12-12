@@ -213,16 +213,34 @@ const DeleteForm = ({
   return (
     <form action={formAction} className="p-2 flex flex-col gap-5">
       <input type="text" name="id" defaultValue={id} hidden />
-      <div className="text-center space-y-1.5 pr-4">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+      <div className="flex flex-col items-center text-center space-y-2 pt-1">
+        <div className="h-11 w-11 rounded-2xl bg-rose-500/10 dark:bg-rose-500/15 border border-rose-200/80 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-1">
+          <svg
+            className="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18" />
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            <line x1="10" x2="10" y1="11" y2="17" />
+            <line x1="14" x2="14" y1="11" y2="17" />
+          </svg>
+        </div>
+        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
           Delete {table}?
         </h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm">
           All associated data will be permanently removed. This action cannot be undone.
         </p>
       </div>
       {state.error && (
-        <span className="text-center text-sm text-red-600 dark:text-red-400">
+        <span className="text-center text-sm text-rose-600 dark:text-rose-400">
           Unable to delete this {table}. It may have linked records.
         </span>
       )}
@@ -230,13 +248,13 @@ const DeleteForm = ({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="h-9 px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+          className="h-9 px-4 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#080c14] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="h-9 px-4 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-medium transition-colors"
+          className="h-9 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-400 text-white dark:text-slate-950 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40"
         >
           Confirm Delete
         </button>
@@ -291,10 +309,10 @@ const FormModal = ({
 }: FormContainerProps & { relatedData?: any }) => {
   const buttonStyle =
     type === "create"
-      ? "h-9 px-3.5 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 gap-1.5 text-xs font-semibold shadow-sm"
+      ? "h-9 px-3.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 gap-1.5 text-xs font-semibold"
       : type === "update"
-      ? "h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
-      : "h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-900";
+      ? "h-8 w-8 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#0f172a] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100"
+      : "h-8 w-8 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#0f172a] text-slate-500 dark:text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-900/70";
 
   const [open, setOpen] = useState(false);
 
@@ -321,11 +339,11 @@ const FormModal = ({
               if (e.target === e.currentTarget) setOpen(false);
             }}
           >
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-2xl relative w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200/90 dark:border-slate-800/90 text-slate-900 dark:text-slate-100 rounded-2xl relative w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
               <button
                 type="button"
                 aria-label="Close modal"
-                className="absolute top-4 right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+                className="absolute top-4 right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-[#0f172a]/90 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
                 onClick={() => setOpen(false)}
               >
                 <svg

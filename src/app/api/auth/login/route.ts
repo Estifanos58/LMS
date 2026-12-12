@@ -73,28 +73,23 @@ export async function POST(req: Request) {
       redirectTo: `/${matchedRole}`,
     });
 
-    res.cookies.set("lms_role", matchedRole, {
-      path: "/",
-      maxAge: 86400,
-      sameSite: "lax",
-    });
+    const isHttps =
+      req.headers.get("x-forwarded-proto") === "https" ||
+      req.url.startsWith("https://");
+    const cookieOptions = isHttps
+      ? { path: "/", maxAge: 86400, sameSite: "none" as const, secure: true }
+      : { path: "/", maxAge: 86400, sameSite: "lax" as const };
+
+    res.cookies.set("lms_role", matchedRole, cookieOptions);
 
     if (matchedId) {
-      res.cookies.set("lms_user_id", matchedId, {
-        path: "/",
-        maxAge: 86400,
-        sameSite: "lax",
-      });
+      res.cookies.set("lms_user_id", matchedId, cookieOptions);
     } else {
       res.cookies.delete("lms_user_id");
     }
 
     if (matchedName) {
-      res.cookies.set("lms_user_name", matchedName, {
-        path: "/",
-        maxAge: 86400,
-        sameSite: "lax",
-      });
+      res.cookies.set("lms_user_name", matchedName, cookieOptions);
     } else {
       res.cookies.delete("lms_user_name");
     }

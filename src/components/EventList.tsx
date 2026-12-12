@@ -31,7 +31,7 @@ const EventList = async ({ dateParam }: { dateParam: string | undefined }) => {
   return data.map((event) => (
     <div className="py-3.5 first:pt-1 last:pb-0" key={event.id}>
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+        <h3 className="text-sm font-medium text-slate-900 dark:text-slate-50 truncate">
           {event.title}
         </h3>
         <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 shrink-0">

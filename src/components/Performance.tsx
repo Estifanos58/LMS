@@ -6,14 +6,14 @@ import { useDarkMode } from "./ThemeToggle";
 const Performance = () => {
   const isDark = useDarkMode();
   const data = [
-    { name: "Achieved", value: 92, fill: isDark ? "#38bdf8" : "#0ea5e9" },
+    { name: "Achieved", value: 92, fill: isDark ? "#38bdf8" : "#0284c7" },
     { name: "Remaining", value: 8, fill: isDark ? "#1e293b" : "#e2e8f0" },
   ];
 
   return (
-    <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 p-5 rounded-2xl h-80 relative flex flex-col shadow-sm shadow-slate-900/[0.02] dark:shadow-none">
+    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 p-5 rounded-2xl h-80 relative flex flex-col">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
           Performance
         </h2>
         <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -38,7 +38,7 @@ const Performance = () => {
         </ResponsiveContainer>
       </div>
       <div className="pointer-events-none absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-        <p className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+        <p className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 tabular-nums">
           9.2
         </p>
         <p className="text-xs text-slate-500 dark:text-slate-400">

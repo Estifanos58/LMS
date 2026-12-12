@@ -33,9 +33,9 @@ const StudentListPage = async ({
   const renderRow = (item: StudentList) => (
     <tr
       key={item.id}
-      className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"
+      className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 transition-colors duration-150"
     >
-      <td className="py-3.5 pl-3 pr-2">
+      <td className="py-3.5 pl-3.5 pr-2">
         <div className="flex items-center gap-3">
           <Image
             src={item.img || "/noAvatar.png"}
@@ -72,7 +72,7 @@ const StudentListPage = async ({
             href={`/list/students/${item.id}`}
             aria-label={`View ${item.name} ${item.surname}`}
             title="View student profile"
-            className="h-8 w-8 inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#0f172a] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
           >
             <svg
               className="w-4 h-4"
@@ -152,10 +152,10 @@ const StudentListPage = async ({
 
   return (
     <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm shadow-slate-900/[0.02] dark:shadow-none">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">
               All Students
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">

@@ -10,57 +10,66 @@ const ProfilePage = async () => {
   const username = user?.username || user?.id || "account";
 
   return (
-    <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 max-w-2xl shadow-sm shadow-slate-900/[0.02] dark:shadow-none">
+    <div className="p-4 lg:p-6 flex flex-col gap-6">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+          Account Profile
+        </h1>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          Personal identity, portal permissions, and active account handle
+        </p>
+      </div>
+
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-6 max-w-2xl">
         <div className="flex items-center gap-4">
           <Image
             src="/avatar.png"
             alt={fullName}
             width={64}
             height={64}
-            className="rounded-full ring-1 ring-slate-200 dark:ring-slate-700"
+            className="w-16 h-16 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
           />
-          <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+          <div className="min-w-0">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50 truncate">
               {fullName}
-            </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 capitalize">
+            </h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400 capitalize truncate">
               {role} · @{username}
             </p>
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-slate-100 dark:border-slate-800 text-sm">
-          <div>
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-slate-100 dark:border-slate-800/80 text-sm">
+          <div className="p-3.5 rounded-xl bg-slate-50/90 dark:bg-[#080c14] border border-slate-200/70 dark:border-slate-800/80">
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Account Role
             </p>
-            <p className="mt-1 font-medium text-slate-900 dark:text-slate-100 capitalize">
+            <p className="mt-1 font-semibold text-slate-900 dark:text-slate-100 capitalize">
               {role}
             </p>
           </div>
-          <div>
+          <div className="p-3.5 rounded-xl bg-slate-50/90 dark:bg-[#080c14] border border-slate-200/70 dark:border-slate-800/80">
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Username
             </p>
-            <p className="mt-1 font-medium text-slate-900 dark:text-slate-100">
-              {username}
+            <p className="mt-1 font-semibold text-slate-900 dark:text-slate-100 font-mono text-xs">
+              @{username}
             </p>
           </div>
         </div>
 
-        <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-3">
+        <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-2.5">
           <Link
             href={`/${role}`}
-            className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-sky-400 shadow-sm transition-colors"
+            className="h-9 px-4 inline-flex items-center rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-xs font-semibold hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
           >
             Back to Dashboard
           </Link>
           <Link
             href="/settings"
-            className="px-4 py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            className="h-9 px-4 inline-flex items-center rounded-xl border border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] text-slate-700 dark:text-slate-200 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
           >
-            Account Settings
+            Workspace Settings
           </Link>
         </div>
       </div>

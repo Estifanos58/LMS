@@ -13,18 +13,18 @@ const CountChart = ({ boys, girls }: { boys: number; girls: number }) => {
   const data = [
     {
       name: "Total",
-      count: total,
-      fill: isDark ? "#0f172a" : "#f8fafc",
+      count: total || 1,
+      fill: "transparent",
     },
     {
       name: "Girls",
       count: girls,
-      fill: "#fbbf24",
+      fill: isDark ? "#fbbf24" : "#f59e0b",
     },
     {
       name: "Boys",
       count: boys,
-      fill: "#0ea5e9",
+      fill: isDark ? "#38bdf8" : "#0284c7",
     },
   ];
 
@@ -36,18 +36,18 @@ const CountChart = ({ boys, girls }: { boys: number; girls: number }) => {
           cy="50%"
           innerRadius="48%"
           outerRadius="96%"
-          barSize={24}
+          barSize={22}
           data={data}
         >
           <RadialBar
             background={{ fill: isDark ? "#1e293b" : "#f1f5f9" }}
             dataKey="count"
-            cornerRadius={6}
+            cornerRadius={8}
           />
         </RadialBarChart>
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+        <span className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 tabular-nums">
           {total}
         </span>
         <span className="text-[11px] text-slate-500 dark:text-slate-400">

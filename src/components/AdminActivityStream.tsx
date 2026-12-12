@@ -194,13 +194,13 @@ const AdminActivityStream = ({
   return (
     <section
       aria-label="Real-time grade and attendance activity stream"
-      className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm shadow-slate-900/[0.02] dark:shadow-none"
+      className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5"
     >
       {/* HEADER */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800/80">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
               Live Activity Stream
             </h2>
             <span
@@ -228,7 +228,7 @@ const AdminActivityStream = ({
           <div
             role="tablist"
             aria-label="Filter activity stream"
-            className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800"
+            className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-[#080c14] border border-slate-200/70 dark:border-slate-800"
           >
             {(
               [
@@ -247,7 +247,7 @@ const AdminActivityStream = ({
                   onClick={() => setFilter(tab.key)}
                   className={`h-7 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
+                      ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                   }`}
                 >

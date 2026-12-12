@@ -15,10 +15,10 @@ const CountChartContainer = async () => {
   const girlsPct = total > 0 ? Math.round((girls / total) * 100) : 0;
 
   return (
-    <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl w-full h-full p-5 flex flex-col justify-between shadow-sm shadow-slate-900/[0.02] dark:shadow-none">
+    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl w-full h-full p-5 flex flex-col justify-between">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
             Student Enrollment
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
@@ -37,9 +37,9 @@ const CountChartContainer = async () => {
 
       <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
         <div className="flex items-center gap-2.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-sky-500 shrink-0" aria-hidden="true" />
+          <span className="w-2.5 h-2.5 rounded-sm bg-sky-600 dark:bg-sky-400 shrink-0" aria-hidden="true" />
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 tabular-nums leading-tight">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-50 tabular-nums leading-tight">
               {boys}
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -48,9 +48,9 @@ const CountChartContainer = async () => {
           </div>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-amber-400 shrink-0" aria-hidden="true" />
+          <span className="w-2.5 h-2.5 rounded-sm bg-amber-500 dark:bg-amber-400 shrink-0" aria-hidden="true" />
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 tabular-nums leading-tight">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-50 tabular-nums leading-tight">
               {girls}
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">

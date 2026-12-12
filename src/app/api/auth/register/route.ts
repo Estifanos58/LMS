@@ -123,21 +123,16 @@ export async function POST(req: Request) {
       redirectTo: `/${role}`,
     });
 
-    res.cookies.set("lms_role", role, {
-      path: "/",
-      maxAge: 86400,
-      sameSite: "lax",
-    });
-    res.cookies.set("lms_user_id", userId, {
-      path: "/",
-      maxAge: 86400,
-      sameSite: "lax",
-    });
-    res.cookies.set("lms_user_name", `${firstName} ${lastName}`, {
-      path: "/",
-      maxAge: 86400,
-      sameSite: "lax",
-    });
+    const isHttps =
+      req.headers.get("x-forwarded-proto") === "https" ||
+      req.url.startsWith("https://");
+    const cookieOptions = isHttps
+      ? { path: "/", maxAge: 86400, sameSite: "none" as const, secure: true }
+      : { path: "/", maxAge: 86400, sameSite: "lax" as const };
+
+    res.cookies.set("lms_role", role, cookieOptions);
+    res.cookies.set("lms_user_id", userId, cookieOptions);
+    res.cookies.set("lms_user_name", `${firstName} ${lastName}`, cookieOptions);
 
     return res;
   } catch {

@@ -18,11 +18,11 @@ const Table = ({
     <div className="w-full overflow-x-auto">
       <table className="w-full mt-5 border-collapse text-left">
         <thead>
-          <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <tr className="bg-slate-50/90 dark:bg-[#080c14]/75 border-y border-slate-200/80 dark:border-slate-800/85 text-xs font-medium text-slate-500 dark:text-slate-400">
             {columns.map((col) => (
               <th
                 key={col.accessor}
-                className={`py-3 px-2 first:pl-3 last:pr-3 font-medium whitespace-nowrap ${
+                className={`py-3 px-2.5 first:pl-3.5 last:pr-3.5 font-medium whitespace-nowrap ${
                   col.className || ""
                 }`}
               >
@@ -41,9 +41,31 @@ const Table = ({
             <tr>
               <td
                 colSpan={Math.max(columns.length, 1)}
-                className="py-12 text-center text-sm text-slate-500 dark:text-slate-400"
+                className="py-14 px-4 text-center"
               >
-                No records found matching your current filter.
+                <div className="mx-auto flex flex-col items-center max-w-xs">
+                  <div className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center text-slate-400 dark:text-slate-500 mb-3">
+                    <svg
+                      className="w-4 h-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                  </div>
+                  <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                    No matching records
+                  </p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Try adjusting your search query or clearing active filters.
+                  </p>
+                </div>
               </td>
             </tr>
           )}
