@@ -21,7 +21,7 @@ const Pagination = ({ page, count }: { page: number; count: number }) => {
       <button
         type="button"
         disabled={!hasPrev}
-        className="h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+        className="h-8 px-3 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
         onClick={() => {
           changePage(page - 1);
         }}
@@ -38,9 +38,9 @@ const Pagination = ({ page, count }: { page: number; count: number }) => {
               type="button"
               key={pageIndex}
               aria-current={isCurrent ? "page" : undefined}
-              className={`h-8 min-w-[32px] px-2 rounded-lg font-medium transition-colors ${
+              className={`h-8 min-w-[32px] px-2 rounded-xl font-medium transition-colors ${
                 isCurrent
-                  ? "bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950"
+                  ? "bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold shadow-sm"
                   : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
               }`}
               onClick={() => {
@@ -55,7 +55,7 @@ const Pagination = ({ page, count }: { page: number; count: number }) => {
 
       <button
         type="button"
-        className="h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+        className="h-8 px-3 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
         disabled={!hasNext}
         onClick={() => {
           changePage(page + 1);

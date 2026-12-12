@@ -11,7 +11,7 @@ const Performance = () => {
   ];
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-xl h-80 relative flex flex-col">
+    <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 p-5 rounded-2xl h-80 relative flex flex-col shadow-sm shadow-slate-900/[0.02] dark:shadow-none">
       <div className="flex items-center justify-between">
         <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
           Performance

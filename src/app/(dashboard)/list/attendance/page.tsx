@@ -78,6 +78,7 @@ const AttendanceListPage = async ({
       {canModify && (
         <td className="py-3.5 pl-2 pr-3">
           <div className="flex items-center gap-2">
+            <FormContainer table="attendance" type="update" data={item} />
             <FormContainer table="attendance" type="delete" id={item.id} />
           </div>
         </td>
@@ -160,7 +161,7 @@ const AttendanceListPage = async ({
 
   return (
     <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm shadow-slate-900/[0.02] dark:shadow-none">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
@@ -175,6 +176,7 @@ const AttendanceListPage = async ({
             <ExportCsvButton entity="attendance" label="Export CSV" />
             <TableResetFilterButton />
             <TableSortButton />
+            {canModify && <FormContainer table="attendance" type="create" />}
           </div>
         </div>
         <Table columns={columns} renderRow={renderRow} data={data} />

@@ -174,14 +174,14 @@
   background-color: #f8fafc !important;
 }
 .dark .rbc-time-gutter.rbc-time-column .rbc-timeslot-group {
-  background-color: #0f172a !important;
+  background-color: #0b1120 !important;
 }
 .rbc-timeslot-group {
   background-color: #ffffff !important;
   border-bottom: 1px solid #f1f5f9 !important;
 }
 .dark .rbc-timeslot-group {
-  background-color: #020617 !important;
+  background-color: #0f172a !important;
   border-bottom-color: #1e293b !important;
 }
 .rbc-day-slot {
@@ -191,7 +191,7 @@
   border-top: 1px solid #f8fafc !important;
 }
 .dark .rbc-day-slot .rbc-time-slot {
-  border-top-color: #0f172a !important;
+  border-top-color: rgba(30, 41, 59, 0.55) !important;
 }
 .rbc-current-time-indicator {
   background-color: #0ea5e9 !important;

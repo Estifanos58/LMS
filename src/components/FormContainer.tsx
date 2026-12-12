@@ -69,6 +69,49 @@ const FormContainer = async ({ table, type, data, id }: FormContainerProps) => {
         });
         relatedData = { lessons: examLessons };
         break;
+      case "attendance": {
+        const attendanceLessons = await prisma.lesson.findMany({
+          where: {
+            ...(role === "teacher" ? { teacherId: currentUserId! } : {}),
+          },
+          select: {
+            id: true,
+            name: true,
+            classId: true,
+            class: { select: { name: true } },
+            subject: { select: { name: true } },
+          },
+          orderBy: { name: "asc" },
+        });
+        const attendanceStudents = await prisma.student.findMany({
+          where:
+            role === "teacher" && currentUserId
+              ? { class: { lessons: { some: { teacherId: currentUserId } } } }
+              : undefined,
+          select: {
+            id: true,
+            name: true,
+            surname: true,
+            classId: true,
+            class: { select: { name: true } },
+          },
+          orderBy: [{ name: "asc" }, { surname: "asc" }],
+        });
+        relatedData = {
+          lessons: attendanceLessons,
+          students: attendanceStudents,
+        };
+        break;
+      }
+      case "announcement":
+      case "event": {
+        const targetClasses = await prisma.class.findMany({
+          select: { id: true, name: true },
+          orderBy: { name: "asc" },
+        });
+        relatedData = { classes: targetClasses };
+        break;
+      }
 
       default:
         break;

@@ -8,7 +8,7 @@ const SettingsPage = async () => {
 
   return (
     <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 max-w-2xl">
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 max-w-2xl shadow-sm shadow-slate-900/[0.02] dark:shadow-none">
         <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
           Workspace Settings
         </h1>
@@ -54,7 +54,7 @@ const SettingsPage = async () => {
             </div>
             <Link
               href="/logout"
-              className="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+              className="px-3.5 py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
             >
               Sign out
             </Link>

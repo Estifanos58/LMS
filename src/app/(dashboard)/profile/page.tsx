@@ -11,7 +11,7 @@ const ProfilePage = async () => {
 
   return (
     <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 max-w-2xl">
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 max-w-2xl shadow-sm shadow-slate-900/[0.02] dark:shadow-none">
         <div className="flex items-center gap-4">
           <Image
             src="/avatar.png"
@@ -49,16 +49,16 @@ const ProfilePage = async () => {
           </div>
         </div>
 
-        <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3">
+        <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-3">
           <Link
             href={`/${role}`}
-            className="px-4 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 text-sm font-medium hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
+            className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-sky-400 shadow-sm transition-colors"
           >
             Back to Dashboard
           </Link>
           <Link
             href="/settings"
-            className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            className="px-4 py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
           >
             Account Settings
           </Link>

@@ -187,10 +187,10 @@ const MenuLink = ({ href, icon, label }: MenuLinkProps) => {
     <Link
       href={href}
       title={label}
-      className={`flex items-center justify-center lg:justify-start gap-3 px-2.5 py-2 rounded-lg text-sm transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 ${
+      className={`flex items-center justify-center lg:justify-start gap-3 px-3 py-2 rounded-xl text-sm transition-colors duration-150 whitespace-nowrap border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${
         isActive
-          ? "bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 font-medium"
-          : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100"
+          ? "bg-slate-900 dark:bg-sky-500/15 text-white dark:text-sky-300 border-slate-900 dark:border-sky-500/25 font-medium shadow-sm dark:shadow-none"
+          : "border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-100/90 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-100"
       }`}
     >
       <NavIcon icon={icon} />

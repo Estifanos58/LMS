@@ -61,6 +61,21 @@ const ExamForm = dynamic(() => import("./forms/ExamForm"), {
     <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
   ),
 });
+const AttendanceForm = dynamic(() => import("./forms/AttendanceForm"), {
+  loading: () => (
+    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
+  ),
+});
+const AnnouncementForm = dynamic(() => import("./forms/AnnouncementForm"), {
+  loading: () => (
+    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
+  ),
+});
+const EventForm = dynamic(() => import("./forms/EventForm"), {
+  loading: () => (
+    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
+  ),
+});
 
 const forms: {
   [key: string]: (
@@ -104,6 +119,30 @@ const forms: {
   ),
   exam: (setOpen, type, data, relatedData) => (
     <ExamForm
+      type={type}
+      data={data}
+      setOpen={setOpen}
+      relatedData={relatedData}
+    />
+  ),
+  attendance: (setOpen, type, data, relatedData) => (
+    <AttendanceForm
+      type={type}
+      data={data}
+      setOpen={setOpen}
+      relatedData={relatedData}
+    />
+  ),
+  announcement: (setOpen, type, data, relatedData) => (
+    <AnnouncementForm
+      type={type}
+      data={data}
+      setOpen={setOpen}
+      relatedData={relatedData}
+    />
+  ),
+  event: (setOpen, type, data, relatedData) => (
+    <EventForm
       type={type}
       data={data}
       setOpen={setOpen}
@@ -217,12 +256,23 @@ const FormModal = ({
 }: FormContainerProps & { relatedData?: any }) => {
   const buttonStyle =
     type === "create"
-      ? "h-9 px-3 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 gap-1.5 text-xs font-medium"
+      ? "h-9 px-3.5 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 gap-1.5 text-xs font-semibold shadow-sm"
       : type === "update"
       ? "h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
-      : "h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-900";
+      : "h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-900";
 
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   return (
     <>
@@ -230,7 +280,7 @@ const FormModal = ({
         type="button"
         aria-label={`${type} ${table}`}
         title={`${type.charAt(0).toUpperCase() + type.slice(1)} ${table}`}
-        className={`inline-flex items-center justify-center transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 ${buttonStyle}`}
+        className={`inline-flex items-center justify-center transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${buttonStyle}`}
         onClick={() => setOpen(true)}
       >
         <ActionIcon type={type} />
@@ -239,8 +289,13 @@ const FormModal = ({
         )}
       </button>
       {open && (
-        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 p-6 rounded-xl relative w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-xl">
+        <div
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-50 flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
+        >
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 p-6 rounded-2xl relative w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
             {type === "delete" && id !== undefined ? (
               <DeleteForm table={table} id={id} setOpen={setOpen} />
             ) : (type === "create" || type === "update") && forms[table] ? (

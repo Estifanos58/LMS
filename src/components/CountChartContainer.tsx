@@ -15,7 +15,7 @@ const CountChartContainer = async () => {
   const girlsPct = total > 0 ? Math.round((girls / total) * 100) : 0;
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl w-full h-full p-5 flex flex-col justify-between">
+    <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl w-full h-full p-5 flex flex-col justify-between shadow-sm shadow-slate-900/[0.02] dark:shadow-none">
       <div className="flex items-start justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -27,15 +27,15 @@ const CountChartContainer = async () => {
         </div>
         <Link
           href="/list/students"
-          className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white underline underline-offset-4 decoration-slate-300 dark:decoration-slate-600 hover:decoration-slate-900 dark:hover:decoration-slate-200 whitespace-nowrap shrink-0"
+          className="text-xs font-medium text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors whitespace-nowrap shrink-0"
         >
-          View all
+          View all →
         </Link>
       </div>
 
       <CountChart boys={boys} girls={girls} />
 
-      <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+      <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
         <div className="flex items-center gap-2.5">
           <span className="w-2.5 h-2.5 rounded-sm bg-sky-500 shrink-0" aria-hidden="true" />
           <div className="min-w-0">

@@ -11,6 +11,53 @@ const CARD_META: Record<
   parent: { label: "Parents", subtitle: "Registered guardians", href: "/list/parents" },
 };
 
+const RoleIcon = ({ type }: { type: "admin" | "teacher" | "student" | "parent" }) => {
+  const props = {
+    className: "w-4 h-4 shrink-0",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.8",
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  };
+
+  switch (type) {
+    case "admin":
+      return (
+        <svg {...props}>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+        </svg>
+      );
+    case "teacher":
+      return (
+        <svg {...props}>
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      );
+    case "student":
+      return (
+        <svg {...props}>
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+          <path d="M6 12v5c3 3 9 3 12 0v-5" />
+        </svg>
+      );
+    case "parent":
+      return (
+        <svg {...props}>
+          <circle cx="9" cy="7" r="3.5" />
+          <path d="M3 20v-1.5a4.5 4.5 0 0 1 9 0V20" />
+          <circle cx="17.5" cy="9.5" r="2.5" />
+          <path d="M14.5 20v-1a3.5 3.5 0 0 1 6.5-1.75" />
+        </svg>
+      );
+  }
+};
+
 const UserCard = async ({
   type,
 }: {
@@ -27,12 +74,17 @@ const UserCard = async ({
   const meta = CARD_META[type];
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between gap-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-          {meta.label}
-        </span>
-        <span className="text-xs font-mono tabular-nums text-slate-400 dark:text-slate-500">
+    <div className="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm shadow-slate-900/[0.02] dark:shadow-none transition-colors duration-150">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+            <RoleIcon type={type} />
+          </span>
+          <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 truncate">
+            {meta.label}
+          </span>
+        </div>
+        <span className="text-[11px] font-mono tabular-nums text-slate-400 dark:text-slate-500 shrink-0">
           2024/25
         </span>
       </div>
@@ -44,9 +96,9 @@ const UserCard = async ({
         {meta.href ? (
           <Link
             href={meta.href}
-            className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white underline underline-offset-4 decoration-slate-300 dark:decoration-slate-600 hover:decoration-slate-900 dark:hover:decoration-slate-200 transition-colors whitespace-nowrap shrink-0"
+            className="text-xs font-medium text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors whitespace-nowrap shrink-0"
           >
-            Directory
+            Directory →
           </Link>
         ) : (
           <span className="text-xs text-slate-400 dark:text-slate-500 whitespace-nowrap">
@@ -55,7 +107,7 @@ const UserCard = async ({
         )}
       </div>
 
-      <p className="text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">
+      <p className="text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800/80 pt-3">
         {meta.subtitle}
       </p>
     </div>

@@ -87,3 +87,64 @@ export const examSchema = z.object({
 });
 
 export type ExamSchema = z.infer<typeof examSchema>;
+
+export const attendanceSchema = z.object({
+  id: z.coerce.number().optional(),
+  date: z.coerce.date({ message: "Date is required!" }),
+  present: z.preprocess(
+    (val) => (val === "false" || val === false ? false : Boolean(val)),
+    z.boolean()
+  ),
+  studentId: z.string().min(1, { message: "Student is required!" }),
+  lessonId: z.coerce.number().min(1, { message: "Lesson is required!" }),
+});
+
+export type AttendanceSchema = z.infer<typeof attendanceSchema>;
+
+const optionalClassIdSchema = z
+  .union([z.coerce.number().int().positive(), z.literal(""), z.null(), z.undefined()])
+  .transform((val) =>
+    typeof val === "number" && Number.isFinite(val) && val > 0 ? val : null
+  );
+
+export const announcementSchema = z.object({
+  id: z.coerce.number().optional(),
+  title: z
+    .string()
+    .trim()
+    .min(1, { message: "Notice title is required!" })
+    .max(140, { message: "Title must be 140 characters or fewer!" }),
+  description: z
+    .string()
+    .trim()
+    .min(1, { message: "Notice description is required!" })
+    .max(1000, { message: "Description must be 1000 characters or fewer!" }),
+  date: z.coerce.date({ message: "Date is required!" }),
+  classId: optionalClassIdSchema,
+});
+
+export type AnnouncementSchema = z.infer<typeof announcementSchema>;
+
+export const eventSchema = z
+  .object({
+    id: z.coerce.number().optional(),
+    title: z
+      .string()
+      .trim()
+      .min(1, { message: "Event title is required!" })
+      .max(140, { message: "Title must be 140 characters or fewer!" }),
+    description: z
+      .string()
+      .trim()
+      .min(1, { message: "Event description is required!" })
+      .max(1000, { message: "Description must be 1000 characters or fewer!" }),
+    startTime: z.coerce.date({ message: "Start time is required!" }),
+    endTime: z.coerce.date({ message: "End time is required!" }),
+    classId: optionalClassIdSchema,
+  })
+  .refine((data) => data.endTime >= data.startTime, {
+    message: "End time must be after start time!",
+    path: ["endTime"],
+  });
+
+export type EventSchema = z.infer<typeof eventSchema>;

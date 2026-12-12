@@ -23,7 +23,7 @@ const TableSearch = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full md:w-auto flex items-center gap-2 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:border-slate-400 dark:focus-within:border-slate-500 transition-colors duration-150"
+      className="w-full md:w-auto flex items-center gap-2 h-9 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/90 px-3 focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:border-sky-500/60 dark:focus-within:border-sky-400/60 transition-colors duration-150"
     >
       <svg
         className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0"

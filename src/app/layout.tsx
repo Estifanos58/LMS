@@ -1,9 +1,9 @@
 import ExtensionErrorGuard from "@/components/ExtensionErrorGuard";
+import ThemeToastContainer from "@/components/ThemeToastContainer";
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
-import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -70,12 +70,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body
-        className={`${plusJakarta.className} antialiased bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-150`}
+        className={`${plusJakarta.className} antialiased bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-150`}
         suppressHydrationWarning
       >
         <ExtensionErrorGuard />
         {children}
-        <ToastContainer position="bottom-right" theme="dark" />
+        <ThemeToastContainer />
       </body>
     </html>
   );
