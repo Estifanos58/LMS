@@ -13,10 +13,11 @@ const QuickActionsContainer = async () => {
     grades: [],
     exams: [],
     assignments: [],
+    parents: [],
   };
 
   if (role === "admin" || role === "teacher") {
-    const [lessons, students, classes, grades, exams, assignments] =
+    const [lessons, students, classes, grades, exams, assignments, parents] =
       await Promise.all([
         prisma.lesson.findMany({
           where: role === "teacher" && userId ? { teacherId: userId } : undefined,
@@ -94,6 +95,12 @@ const QuickActionsContainer = async () => {
           },
           orderBy: { dueDate: "desc" },
         }),
+        role === "admin"
+          ? prisma.parent.findMany({
+              select: { id: true, name: true, surname: true, username: true },
+              orderBy: [{ name: "asc" }, { surname: "asc" }],
+            })
+          : Promise.resolve([]),
       ]);
 
     relatedData.lessons = lessons;
@@ -102,6 +109,7 @@ const QuickActionsContainer = async () => {
     relatedData.grades = grades;
     relatedData.exams = exams;
     relatedData.assignments = assignments;
+    relatedData.parents = parents;
   }
 
   return <QuickActionsFab role={role} relatedData={relatedData} />;

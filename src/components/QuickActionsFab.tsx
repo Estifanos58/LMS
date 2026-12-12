@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "react-toastify";
 
 const AttendanceForm = dynamic(() => import("./forms/AttendanceForm"), {
@@ -212,6 +213,12 @@ export interface QuickActionsRelatedData {
       class: { name: string } | null;
       subject: { name: string } | null;
     } | null;
+  }[];
+  parents?: {
+    id: string;
+    name: string;
+    surname: string;
+    username: string;
   }[];
 }
 
@@ -493,6 +500,102 @@ const QuickActionsFab = ({
 
   const roleTitle = role.charAt(0).toUpperCase() + role.slice(1);
 
+  const modalOverlay =
+    activeModal && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Quick action: ${activeModal}`}
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-[100] flex items-center justify-center p-4 sm:p-6"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) {
+                setActiveModal(null);
+              }
+            }}
+          >
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-2xl relative w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+              <button
+                type="button"
+                aria-label="Close modal"
+                onClick={() => setActiveModal(null)}
+                className="absolute top-4 right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+              >
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+              <div className="p-6 overflow-y-auto flex-1">
+                {activeModal === "attendance" && (
+                  <AttendanceForm
+                    type="create"
+                    setOpen={closeModal}
+                    relatedData={{
+                      lessons: relatedData.lessons,
+                      students: relatedData.students,
+                    }}
+                  />
+                )}
+                {activeModal === "result" && (
+                  <ResultForm
+                    type="create"
+                    setOpen={closeModal}
+                    relatedData={{
+                      students: relatedData.students,
+                      exams: relatedData.exams,
+                      assignments: relatedData.assignments,
+                    }}
+                  />
+                )}
+                {activeModal === "announcement" && (
+                  <AnnouncementForm
+                    type="create"
+                    setOpen={closeModal}
+                    relatedData={{ classes: relatedData.classes }}
+                  />
+                )}
+                {activeModal === "event" && (
+                  <EventForm
+                    type="create"
+                    setOpen={closeModal}
+                    relatedData={{ classes: relatedData.classes }}
+                  />
+                )}
+                {activeModal === "exam" && (
+                  <ExamForm
+                    type="create"
+                    setOpen={closeModal}
+                    relatedData={{ lessons: relatedData.lessons }}
+                  />
+                )}
+                {activeModal === "student" && (
+                  <StudentForm
+                    type="create"
+                    setOpen={closeModal}
+                    relatedData={{
+                      classes: relatedData.classes,
+                      grades: relatedData.grades,
+                      parents: relatedData.parents,
+                    }}
+                  />
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
+
   return (
     <>
       <div
@@ -595,91 +698,7 @@ const QuickActionsFab = ({
         </button>
       </div>
 
-      {activeModal && (
-        <div
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-50 flex items-center justify-center p-4"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setActiveModal(null);
-            }
-          }}
-        >
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 p-6 rounded-2xl relative w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
-            {activeModal === "attendance" && (
-              <AttendanceForm
-                type="create"
-                setOpen={closeModal}
-                relatedData={{
-                  lessons: relatedData.lessons,
-                  students: relatedData.students,
-                }}
-              />
-            )}
-            {activeModal === "result" && (
-              <ResultForm
-                type="create"
-                setOpen={closeModal}
-                relatedData={{
-                  students: relatedData.students,
-                  exams: relatedData.exams,
-                  assignments: relatedData.assignments,
-                }}
-              />
-            )}
-            {activeModal === "announcement" && (
-              <AnnouncementForm
-                type="create"
-                setOpen={closeModal}
-                relatedData={{ classes: relatedData.classes }}
-              />
-            )}
-            {activeModal === "event" && (
-              <EventForm
-                type="create"
-                setOpen={closeModal}
-                relatedData={{ classes: relatedData.classes }}
-              />
-            )}
-            {activeModal === "exam" && (
-              <ExamForm
-                type="create"
-                setOpen={closeModal}
-                relatedData={{ lessons: relatedData.lessons }}
-              />
-            )}
-            {activeModal === "student" && (
-              <StudentForm
-                type="create"
-                setOpen={closeModal}
-                relatedData={{
-                  classes: relatedData.classes,
-                  grades: relatedData.grades,
-                }}
-              />
-            )}
-            <button
-              type="button"
-              aria-label="Close modal"
-              onClick={() => setActiveModal(null)}
-              className="absolute top-4 right-4 h-8 w-8 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
-            >
-              <svg
-                className="w-4 h-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      )}
+      {modalOverlay}
     </>
   );
 };

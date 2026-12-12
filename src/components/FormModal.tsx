@@ -17,6 +17,7 @@ import {
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useFormState } from "react-dom";
 import { toast } from "react-toastify";
 import { FormContainerProps } from "./FormContainer";
@@ -36,50 +37,47 @@ const deleteActionMap = {
   announcement: deleteAnnouncement,
 };
 
+const FormLoading = () => (
+  <p className="text-sm text-slate-500 dark:text-slate-400 py-4">
+    Loading form...
+  </p>
+);
+
 const TeacherForm = dynamic(() => import("./forms/TeacherForm"), {
-  loading: () => (
-    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
-  ),
+  loading: FormLoading,
 });
 const StudentForm = dynamic(() => import("./forms/StudentForm"), {
-  loading: () => (
-    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
-  ),
+  loading: FormLoading,
+});
+const ParentForm = dynamic(() => import("./forms/ParentForm"), {
+  loading: FormLoading,
 });
 const SubjectForm = dynamic(() => import("./forms/SubjectForm"), {
-  loading: () => (
-    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
-  ),
+  loading: FormLoading,
 });
 const ClassForm = dynamic(() => import("./forms/ClassForm"), {
-  loading: () => (
-    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
-  ),
+  loading: FormLoading,
+});
+const LessonForm = dynamic(() => import("./forms/LessonForm"), {
+  loading: FormLoading,
 });
 const ExamForm = dynamic(() => import("./forms/ExamForm"), {
-  loading: () => (
-    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
-  ),
+  loading: FormLoading,
+});
+const AssignmentForm = dynamic(() => import("./forms/AssignmentForm"), {
+  loading: FormLoading,
 });
 const AttendanceForm = dynamic(() => import("./forms/AttendanceForm"), {
-  loading: () => (
-    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
-  ),
+  loading: FormLoading,
 });
 const AnnouncementForm = dynamic(() => import("./forms/AnnouncementForm"), {
-  loading: () => (
-    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
-  ),
+  loading: FormLoading,
 });
 const EventForm = dynamic(() => import("./forms/EventForm"), {
-  loading: () => (
-    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
-  ),
+  loading: FormLoading,
 });
 const ResultForm = dynamic(() => import("./forms/ResultForm"), {
-  loading: () => (
-    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
-  ),
+  loading: FormLoading,
 });
 
 const forms: {
@@ -122,8 +120,32 @@ const forms: {
       relatedData={relatedData}
     />
   ),
+  parent: (setOpen, type, data, relatedData) => (
+    <ParentForm
+      type={type}
+      data={data}
+      setOpen={setOpen}
+      relatedData={relatedData}
+    />
+  ),
+  lesson: (setOpen, type, data, relatedData) => (
+    <LessonForm
+      type={type}
+      data={data}
+      setOpen={setOpen}
+      relatedData={relatedData}
+    />
+  ),
   exam: (setOpen, type, data, relatedData) => (
     <ExamForm
+      type={type}
+      data={data}
+      setOpen={setOpen}
+      relatedData={relatedData}
+    />
+  ),
+  assignment: (setOpen, type, data, relatedData) => (
+    <AssignmentForm
       type={type}
       data={data}
       setOpen={setOpen}
@@ -191,7 +213,7 @@ const DeleteForm = ({
   return (
     <form action={formAction} className="p-2 flex flex-col gap-5">
       <input type="text" name="id" defaultValue={id} hidden />
-      <div className="text-center space-y-1.5">
+      <div className="text-center space-y-1.5 pr-4">
         <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
           Delete {table}?
         </h2>
@@ -287,6 +309,56 @@ const FormModal = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open]);
 
+  const modalOverlay =
+    open && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${type} ${table}`}
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-[100] flex items-center justify-center p-4 sm:p-6"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setOpen(false);
+            }}
+          >
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-2xl relative w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+              <button
+                type="button"
+                aria-label="Close modal"
+                className="absolute top-4 right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+                onClick={() => setOpen(false)}
+              >
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+              <div className="p-6 overflow-y-auto flex-1">
+                {type === "delete" && id !== undefined ? (
+                  <DeleteForm table={table} id={id} setOpen={setOpen} />
+                ) : (type === "create" || type === "update") && forms[table] ? (
+                  forms[table](setOpen, type, data, relatedData)
+                ) : (
+                  <div className="p-4 text-center text-sm text-slate-600 dark:text-slate-400">
+                    Editing for {table} records is not configured yet.
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
+
   return (
     <>
       <button
@@ -301,46 +373,7 @@ const FormModal = ({
           <span className="hidden sm:inline whitespace-nowrap">Add {table}</span>
         )}
       </button>
-      {open && (
-        <div
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-50 flex items-center justify-center p-4"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setOpen(false);
-          }}
-        >
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 p-6 rounded-2xl relative w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
-            {type === "delete" && id !== undefined ? (
-              <DeleteForm table={table} id={id} setOpen={setOpen} />
-            ) : (type === "create" || type === "update") && forms[table] ? (
-              forms[table](setOpen, type, data, relatedData)
-            ) : (
-              <div className="p-4 text-center text-sm text-slate-600 dark:text-slate-400">
-                Editing for {table} records is not configured yet.
-              </div>
-            )}
-            <button
-              type="button"
-              aria-label="Close modal"
-              className="absolute top-4 right-4 h-8 w-8 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
-              onClick={() => setOpen(false)}
-            >
-              <svg
-                className="w-4 h-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      )}
+      {modalOverlay}
     </>
   );
 };

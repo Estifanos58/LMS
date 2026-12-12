@@ -91,7 +91,7 @@ const EventForm = ({
 
   return (
     <form className="flex flex-col gap-5" onSubmit={onSubmit}>
-      <div>
+      <div className="pr-8">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           {type === "create" ? "Schedule School Event" : "Update Event"}
         </h2>

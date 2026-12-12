@@ -4,12 +4,18 @@ import { revalidatePath } from "next/cache";
 import {
   announcementSchema,
   AnnouncementSchema,
+  assignmentSchema,
+  AssignmentSchema,
   attendanceSchema,
   AttendanceSchema,
   ClassSchema,
   eventSchema,
   EventSchema,
   ExamSchema,
+  lessonSchema,
+  LessonSchema,
+  parentSchema,
+  ParentSchema,
   resultSchema,
   ResultSchema,
   StudentSchema,
@@ -40,7 +46,7 @@ export const createSubject = async (
       },
     });
 
-    // revalidatePath("/list/subjects");
+    revalidatePath("/list/subjects");
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -65,7 +71,7 @@ export const updateSubject = async (
       },
     });
 
-    // revalidatePath("/list/subjects");
+    revalidatePath("/list/subjects");
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -85,7 +91,7 @@ export const deleteSubject = async (
       },
     });
 
-    // revalidatePath("/list/subjects");
+    revalidatePath("/list/subjects");
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -99,10 +105,15 @@ export const createClass = async (
 ) => {
   try {
     await prisma.class.create({
-      data,
+      data: {
+        name: data.name,
+        capacity: Number(data.capacity),
+        gradeId: Number(data.gradeId),
+        supervisorId: data.supervisorId || null,
+      },
     });
 
-    // revalidatePath("/list/class");
+    revalidatePath("/list/classes");
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -117,12 +128,17 @@ export const updateClass = async (
   try {
     await prisma.class.update({
       where: {
-        id: data.id,
+        id: Number(data.id),
       },
-      data,
+      data: {
+        name: data.name,
+        capacity: Number(data.capacity),
+        gradeId: Number(data.gradeId),
+        supervisorId: data.supervisorId || null,
+      },
     });
 
-    // revalidatePath("/list/class");
+    revalidatePath("/list/classes");
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -142,7 +158,7 @@ export const deleteClass = async (
       },
     });
 
-    // revalidatePath("/list/class");
+    revalidatePath("/list/classes");
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -185,7 +201,8 @@ export const createTeacher = async (
       },
     });
 
-    // revalidatePath("/list/teachers");
+    revalidatePath("/list/teachers");
+    revalidatePath("/admin");
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -232,6 +249,7 @@ export const updateTeacher = async (
       },
     });
     revalidatePath("/list/teachers");
+    revalidatePath(`/list/teachers/${data.id}`);
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -254,7 +272,8 @@ export const deleteTeacher = async (
       },
     });
 
-    // revalidatePath("/list/teachers");
+    revalidatePath("/list/teachers");
+    revalidatePath("/admin");
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -304,7 +323,8 @@ export const createStudent = async (
       },
     });
 
-    // revalidatePath("/list/students");
+    revalidatePath("/list/students");
+    revalidatePath("/admin");
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -349,6 +369,7 @@ export const updateStudent = async (
       },
     });
     revalidatePath("/list/students");
+    revalidatePath(`/list/students/${data.id}`);
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -371,7 +392,8 @@ export const deleteStudent = async (
       },
     });
 
-    // revalidatePath("/list/students");
+    revalidatePath("/list/students");
+    revalidatePath("/admin");
     return { success: true, error: false };
   } catch (err) {
     console.log(err);
@@ -1202,6 +1224,354 @@ export const updateResult = async (
       success: false,
       error: true,
       message: "Unable to update grade.",
+    };
+  }
+};
+
+export const createParent = async (
+  currentState: CurrentState,
+  data: ParentSchema
+): Promise<CurrentState> => {
+  try {
+    const { userId, sessionClaims } = await getAuthSession();
+    const role = (sessionClaims?.metadata as { role?: string })?.role;
+
+    if (!userId || role !== "admin") {
+      return {
+        success: false,
+        error: true,
+        message: "Only administrators can create parent accounts.",
+      };
+    }
+
+    const parsed = parentSchema.safeParse(data);
+    if (!parsed.success) {
+      return {
+        success: false,
+        error: true,
+        message: parsed.error.issues[0]?.message || "Invalid parent details.",
+      };
+    }
+
+    const client = await getAuthClerkClient();
+    const user = await client.users.createUser({
+      username: parsed.data.username,
+      password: parsed.data.password || undefined,
+      firstName: parsed.data.name,
+      lastName: parsed.data.surname,
+      publicMetadata: { role: "parent" },
+    });
+
+    await prisma.parent.create({
+      data: {
+        id: user.id,
+        username: parsed.data.username,
+        name: parsed.data.name,
+        surname: parsed.data.surname,
+        email: parsed.data.email || null,
+        phone: parsed.data.phone,
+        address: parsed.data.address,
+      },
+    });
+
+    revalidatePath("/list/parents");
+    revalidatePath("/admin");
+    return { success: true, error: false };
+  } catch (err) {
+    console.log(err);
+    return {
+      success: false,
+      error: true,
+      message: "Unable to create parent record.",
+    };
+  }
+};
+
+export const updateParent = async (
+  currentState: CurrentState,
+  data: ParentSchema
+): Promise<CurrentState> => {
+  try {
+    const { userId, sessionClaims } = await getAuthSession();
+    const role = (sessionClaims?.metadata as { role?: string })?.role;
+
+    if (!userId || role !== "admin") {
+      return {
+        success: false,
+        error: true,
+        message: "Only administrators can update parent accounts.",
+      };
+    }
+
+    const parsed = parentSchema.safeParse(data);
+    if (!parsed.success || !parsed.data.id) {
+      return {
+        success: false,
+        error: true,
+        message: parsed.error?.issues[0]?.message || "Invalid parent details.",
+      };
+    }
+
+    const client = await getAuthClerkClient();
+    await client.users
+      .updateUser(parsed.data.id, {
+        username: parsed.data.username,
+        ...(parsed.data.password && { password: parsed.data.password }),
+        firstName: parsed.data.name,
+        lastName: parsed.data.surname,
+      })
+      .catch(() => null);
+
+    await prisma.parent.update({
+      where: { id: parsed.data.id },
+      data: {
+        username: parsed.data.username,
+        name: parsed.data.name,
+        surname: parsed.data.surname,
+        email: parsed.data.email || null,
+        phone: parsed.data.phone,
+        address: parsed.data.address,
+      },
+    });
+
+    revalidatePath("/list/parents");
+    return { success: true, error: false };
+  } catch (err) {
+    console.log(err);
+    return {
+      success: false,
+      error: true,
+      message: "Unable to update parent record.",
+    };
+  }
+};
+
+export const createLesson = async (
+  currentState: CurrentState,
+  data: LessonSchema
+): Promise<CurrentState> => {
+  try {
+    const { userId, sessionClaims } = await getAuthSession();
+    const role = (sessionClaims?.metadata as { role?: string })?.role;
+
+    if (!userId || role !== "admin") {
+      return {
+        success: false,
+        error: true,
+        message: "Only administrators can schedule lessons.",
+      };
+    }
+
+    const parsed = lessonSchema.safeParse(data);
+    if (!parsed.success) {
+      return {
+        success: false,
+        error: true,
+        message: parsed.error.issues[0]?.message || "Invalid lesson details.",
+      };
+    }
+
+    await prisma.lesson.create({
+      data: {
+        name: parsed.data.name,
+        day: parsed.data.day,
+        startTime: parsed.data.startTime,
+        endTime: parsed.data.endTime,
+        subjectId: parsed.data.subjectId,
+        classId: parsed.data.classId,
+        teacherId: parsed.data.teacherId,
+      },
+    });
+
+    revalidatePath("/list/lessons");
+    revalidatePath("/admin");
+    revalidatePath("/teacher");
+    return { success: true, error: false };
+  } catch (err) {
+    console.log(err);
+    return {
+      success: false,
+      error: true,
+      message: "Unable to create lesson.",
+    };
+  }
+};
+
+export const updateLesson = async (
+  currentState: CurrentState,
+  data: LessonSchema
+): Promise<CurrentState> => {
+  try {
+    const { userId, sessionClaims } = await getAuthSession();
+    const role = (sessionClaims?.metadata as { role?: string })?.role;
+
+    if (!userId || role !== "admin") {
+      return {
+        success: false,
+        error: true,
+        message: "Only administrators can update lessons.",
+      };
+    }
+
+    const parsed = lessonSchema.safeParse(data);
+    if (!parsed.success || !parsed.data.id) {
+      return {
+        success: false,
+        error: true,
+        message: parsed.error?.issues[0]?.message || "Invalid lesson details.",
+      };
+    }
+
+    await prisma.lesson.update({
+      where: { id: parsed.data.id },
+      data: {
+        name: parsed.data.name,
+        day: parsed.data.day,
+        startTime: parsed.data.startTime,
+        endTime: parsed.data.endTime,
+        subjectId: parsed.data.subjectId,
+        classId: parsed.data.classId,
+        teacherId: parsed.data.teacherId,
+      },
+    });
+
+    revalidatePath("/list/lessons");
+    revalidatePath("/admin");
+    revalidatePath("/teacher");
+    return { success: true, error: false };
+  } catch (err) {
+    console.log(err);
+    return {
+      success: false,
+      error: true,
+      message: "Unable to update lesson.",
+    };
+  }
+};
+
+export const createAssignment = async (
+  currentState: CurrentState,
+  data: AssignmentSchema
+): Promise<CurrentState> => {
+  try {
+    const { userId, sessionClaims } = await getAuthSession();
+    const role = (sessionClaims?.metadata as { role?: string })?.role;
+
+    if (!userId || (role !== "admin" && role !== "teacher")) {
+      return {
+        success: false,
+        error: true,
+        message: "Only administrators and teachers can create assignments.",
+      };
+    }
+
+    const parsed = assignmentSchema.safeParse(data);
+    if (!parsed.success) {
+      return {
+        success: false,
+        error: true,
+        message: parsed.error.issues[0]?.message || "Invalid assignment details.",
+      };
+    }
+
+    if (role === "teacher") {
+      const lesson = await prisma.lesson.findFirst({
+        where: { id: parsed.data.lessonId, teacherId: userId },
+        select: { id: true },
+      });
+      if (!lesson) {
+        return {
+          success: false,
+          error: true,
+          message: "You can only create assignments for lessons you teach.",
+        };
+      }
+    }
+
+    await prisma.assignment.create({
+      data: {
+        title: parsed.data.title,
+        startDate: parsed.data.startDate,
+        dueDate: parsed.data.dueDate,
+        lessonId: parsed.data.lessonId,
+      },
+    });
+
+    revalidatePath("/list/assignments");
+    revalidatePath("/admin");
+    revalidatePath("/teacher");
+    revalidatePath("/student");
+    return { success: true, error: false };
+  } catch (err) {
+    console.log(err);
+    return {
+      success: false,
+      error: true,
+      message: "Unable to create assignment.",
+    };
+  }
+};
+
+export const updateAssignment = async (
+  currentState: CurrentState,
+  data: AssignmentSchema
+): Promise<CurrentState> => {
+  try {
+    const { userId, sessionClaims } = await getAuthSession();
+    const role = (sessionClaims?.metadata as { role?: string })?.role;
+
+    if (!userId || (role !== "admin" && role !== "teacher")) {
+      return {
+        success: false,
+        error: true,
+        message: "Only administrators and teachers can update assignments.",
+      };
+    }
+
+    const parsed = assignmentSchema.safeParse(data);
+    if (!parsed.success || !parsed.data.id) {
+      return {
+        success: false,
+        error: true,
+        message: parsed.error?.issues[0]?.message || "Invalid assignment details.",
+      };
+    }
+
+    if (role === "teacher") {
+      const lesson = await prisma.lesson.findFirst({
+        where: { id: parsed.data.lessonId, teacherId: userId },
+        select: { id: true },
+      });
+      if (!lesson) {
+        return {
+          success: false,
+          error: true,
+          message: "You can only update assignments for lessons you teach.",
+        };
+      }
+    }
+
+    await prisma.assignment.update({
+      where: { id: parsed.data.id },
+      data: {
+        title: parsed.data.title,
+        startDate: parsed.data.startDate,
+        dueDate: parsed.data.dueDate,
+        lessonId: parsed.data.lessonId,
+      },
+    });
+
+    revalidatePath("/list/assignments");
+    revalidatePath("/admin");
+    revalidatePath("/teacher");
+    revalidatePath("/student");
+    return { success: true, error: false };
+  } catch (err) {
+    console.log(err);
+    return {
+      success: false,
+      error: true,
+      message: "Unable to update assignment.",
     };
   }
 };

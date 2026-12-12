@@ -4,7 +4,7 @@ import FormContainer from "@/components/FormContainer";
 import Performance from "@/components/Performance";
 import prisma from "@/lib/prisma";
 import { getAuthSession } from "@/lib/auth";
-import { Teacher } from "@prisma/client";
+import { Subject, Teacher } from "@prisma/client";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,11 +19,13 @@ const SingleTeacherPage = async ({
 
   const teacher:
     | (Teacher & {
+        subjects: Subject[];
         _count: { subjects: number; lessons: number; classes: number };
       })
     | null = await prisma.teacher.findUnique({
     where: { id },
     include: {
+      subjects: true,
       _count: {
         select: {
           subjects: true,

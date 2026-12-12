@@ -564,20 +564,69 @@ function createMockPrisma(): PrismaClient {
         return [];
       },
       create: async (args: any = {}) => {
-        const data = args?.data || {};
+        const rawData = { ...(args?.data || {}) };
+        if (modelName === "teacher" && rawData.subjects?.connect) {
+          const ids = (rawData.subjects.connect as { id: number }[]).map((x) =>
+            Number(x.id)
+          );
+          delete rawData.subjects;
+          rawData.subjectIds = ids;
+        }
+        const subjectTeacherConnect =
+          modelName === "subject" && rawData.teachers?.connect
+            ? (rawData.teachers.connect as { id: string }[]).map((x) => x.id)
+            : null;
+        if (modelName === "subject") {
+          delete rawData.teachers;
+        }
         const created = {
-          id: data.id ?? ++nextId,
+          id: rawData.id ?? ++nextId,
           createdAt: now,
-          ...data,
+          ...rawData,
         };
         getRows().push(created);
+        if (subjectTeacherConnect) {
+          for (const teacher of db.teacher) {
+            if (subjectTeacherConnect.includes(teacher.id)) {
+              const set = new Set(teacher.subjectIds || []);
+              set.add(created.id);
+              teacher.subjectIds = Array.from(set);
+            }
+          }
+        }
         return hydrateRecord(modelName, created);
       },
       update: async (args: any = {}) => {
         const rows = getRows();
         const idx = rows.findIndex((r) => matchesWhere(modelName, r, args?.where));
         if (idx === -1) return null;
-        rows[idx] = { ...rows[idx], ...(args?.data || {}) };
+        const rawData = { ...(args?.data || {}) };
+        if (modelName === "teacher" && rawData.subjects?.set) {
+          rawData.subjectIds = (rawData.subjects.set as { id: number }[]).map(
+            (x) => Number(x.id)
+          );
+          delete rawData.subjects;
+        }
+        const subjectTeacherSet =
+          modelName === "subject" && rawData.teachers?.set
+            ? (rawData.teachers.set as { id: string }[]).map((x) => x.id)
+            : null;
+        if (modelName === "subject") {
+          delete rawData.teachers;
+        }
+        rows[idx] = { ...rows[idx], ...rawData };
+        if (subjectTeacherSet) {
+          const subjId = rows[idx].id;
+          for (const teacher of db.teacher) {
+            const set = new Set(teacher.subjectIds || []);
+            if (subjectTeacherSet.includes(teacher.id)) {
+              set.add(subjId);
+            } else {
+              set.delete(subjId);
+            }
+            teacher.subjectIds = Array.from(set);
+          }
+        }
         return hydrateRecord(modelName, rows[idx]);
       },
       delete: async (args: any = {}) => {

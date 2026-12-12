@@ -51,24 +51,67 @@ const FormContainer = async ({ table, type, data, id }: FormContainerProps) => {
         });
         relatedData = { subjects: teacherSubjects };
         break;
-      case "student":
-        const studentGrades = await prisma.grade.findMany({
-          select: { id: true, level: true },
-        });
-        const studentClasses = await prisma.class.findMany({
-          include: { _count: { select: { students: true } } },
-        });
-        relatedData = { classes: studentClasses, grades: studentGrades };
+      case "student": {
+        const [studentGrades, studentClasses, studentParents] = await Promise.all([
+          prisma.grade.findMany({
+            select: { id: true, level: true },
+            orderBy: { level: "asc" },
+          }),
+          prisma.class.findMany({
+            include: { _count: { select: { students: true } } },
+            orderBy: { name: "asc" },
+          }),
+          prisma.parent.findMany({
+            select: { id: true, name: true, surname: true, username: true },
+            orderBy: [{ name: "asc" }, { surname: "asc" }],
+          }),
+        ]);
+        relatedData = {
+          classes: studentClasses,
+          grades: studentGrades,
+          parents: studentParents,
+        };
         break;
+      }
+      case "lesson": {
+        const [lessonSubjects, lessonClasses, lessonTeachers] = await Promise.all([
+          prisma.subject.findMany({
+            select: { id: true, name: true },
+            orderBy: { name: "asc" },
+          }),
+          prisma.class.findMany({
+            select: { id: true, name: true },
+            orderBy: { name: "asc" },
+          }),
+          prisma.teacher.findMany({
+            select: { id: true, name: true, surname: true },
+            orderBy: [{ name: "asc" }, { surname: "asc" }],
+          }),
+        ]);
+        relatedData = {
+          subjects: lessonSubjects,
+          classes: lessonClasses,
+          teachers: lessonTeachers,
+        };
+        break;
+      }
       case "exam":
-        const examLessons = await prisma.lesson.findMany({
+      case "assignment": {
+        const scopedLessons = await prisma.lesson.findMany({
           where: {
             ...(role === "teacher" ? { teacherId: currentUserId! } : {}),
           },
-          select: { id: true, name: true },
+          select: {
+            id: true,
+            name: true,
+            class: { select: { name: true } },
+            subject: { select: { name: true } },
+          },
+          orderBy: { name: "asc" },
         });
-        relatedData = { lessons: examLessons };
+        relatedData = { lessons: scopedLessons };
         break;
+      }
       case "attendance": {
         const attendanceLessons = await prisma.lesson.findMany({
           where: {

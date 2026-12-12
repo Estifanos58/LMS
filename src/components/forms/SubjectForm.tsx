@@ -21,12 +21,21 @@ const SubjectForm = ({
   setOpen: Dispatch<SetStateAction<boolean>>;
   relatedData?: any;
 }) => {
+  const { teachers = [] } = relatedData || {};
+
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<SubjectSchema>({
     resolver: zodResolver(subjectSchema),
+    defaultValues: {
+      id: data?.id ?? undefined,
+      name: data?.name ?? "",
+      teachers: Array.isArray(data?.teachers)
+        ? data.teachers.map((t: any) => String(t?.id ?? t))
+        : [],
+    },
   });
 
   const [state, formAction] = useFormState(
@@ -37,86 +46,98 @@ const SubjectForm = ({
     }
   );
 
-  const onSubmit = handleSubmit((data) => {
-    formAction(data);
+  const onSubmit = handleSubmit((values) => {
+    formAction(values);
   });
 
   const router = useRouter();
 
   useEffect(() => {
     if (state.success) {
-      toast(`Subject has been ${type === "create" ? "created" : "updated"}!`);
+      toast.success(
+        `Subject has been ${type === "create" ? "created" : "updated"}!`
+      );
       setOpen(false);
       router.refresh();
     }
-  }, [state, router, type, setOpen]);
-
-  const { teachers = [] } = relatedData || {};
+  }, [state.success, router, type, setOpen]);
 
   return (
-    <form className="flex flex-col gap-6" onSubmit={onSubmit}>
-      <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-        {type === "create" ? "Create a new subject" : "Update subject"}
-      </h2>
+    <form className="flex flex-col gap-5" onSubmit={onSubmit}>
+      <div className="pr-8">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          {type === "create" ? "Create a new subject" : "Update subject"}
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          Configure the curriculum subject name and assigned teachers.
+        </p>
+      </div>
 
-      <div className="flex justify-between flex-wrap gap-4">
+      {data?.id && <input type="hidden" {...register("id")} />}
+
+      <div className="grid grid-cols-1 gap-4">
         <InputField
           label="Subject name"
           name="name"
-          defaultValue={data?.name}
           register={register}
           error={errors?.name}
         />
-        {data && (
-          <InputField
-            label="Id"
-            name="id"
-            defaultValue={data?.id}
-            register={register}
-            error={errors?.id}
-            hidden
-          />
-        )}
-        <div className="flex flex-col gap-1.5 w-full md:w-[60%]">
-          <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
-            Teachers
-          </label>
+
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor="subject-teachers"
+              className="text-xs font-medium text-slate-600 dark:text-slate-300"
+            >
+              Assigned Teachers
+            </label>
+            <span className="text-[11px] text-slate-400 dark:text-slate-500">
+              Hold Ctrl/Cmd to select multiple
+            </span>
+          </div>
           <select
+            id="subject-teachers"
             multiple
-            className="min-h-[112px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-2.5 text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 w-full"
+            className="min-h-[132px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-2.5 text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors"
             {...register("teachers")}
-            defaultValue={
-              Array.isArray(data?.teachers)
-                ? data.teachers.map((t: any) => String(t?.id ?? t))
-                : undefined
-            }
           >
             {teachers.map(
               (teacher: { id: string; name: string; surname: string }) => (
                 <option value={teacher.id} key={teacher.id}>
-                  {teacher.name + " " + teacher.surname}
+                  {teacher.name} {teacher.surname}
                 </option>
               )
             )}
           </select>
           {errors.teachers?.message && (
-            <p className="text-xs text-red-600 dark:text-red-400">
+            <p className="text-xs text-rose-600 dark:text-rose-400">
               {errors.teachers.message.toString()}
             </p>
           )}
         </div>
       </div>
+
       {state.error && (
-        <span className="text-sm text-red-600 dark:text-red-400">
-          Something went wrong!
-        </span>
+        <p className="text-sm text-rose-600 dark:text-rose-400">
+          Something went wrong! Unable to save subject.
+        </p>
       )}
-      <button
-        type="submit"
-        className="h-10 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 text-sm font-medium hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
-      >
-        {type === "create" ? "Create Subject" : "Save Changes"}
-      </button>
+
+      <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="h-9 px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className="h-9 px-4 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-xs font-semibold hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors"
+        >
+          {type === "create" ? "Create Subject" : "Save Changes"}
+        </button>
+      </div>
     </form>
   );
 };
