@@ -40,8 +40,21 @@ const StudentForm = dynamic(() => import("./forms/StudentForm"), {
     </p>
   ),
 });
+const ResultForm = dynamic(() => import("./forms/ResultForm"), {
+  loading: () => (
+    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">
+      Loading grade form...
+    </p>
+  ),
+});
 
-type ModalKind = "attendance" | "announcement" | "event" | "exam" | "student";
+type ModalKind =
+  | "attendance"
+  | "result"
+  | "announcement"
+  | "event"
+  | "exam"
+  | "student";
 
 type ActionIconKind =
   | "attendance"
@@ -182,6 +195,24 @@ export interface QuickActionsRelatedData {
     id: number;
     level: number;
   }[];
+  exams: {
+    id: number;
+    title: string;
+    lesson: {
+      classId: number;
+      class: { name: string } | null;
+      subject: { name: string } | null;
+    } | null;
+  }[];
+  assignments: {
+    id: number;
+    title: string;
+    lesson: {
+      classId: number;
+      class: { name: string } | null;
+      subject: { name: string } | null;
+    } | null;
+  }[];
 }
 
 const QuickActionsFab = ({
@@ -206,6 +237,13 @@ const QuickActionsFab = ({
           description: "Mark present or absent for a lesson",
           icon: "attendance",
           modal: "attendance",
+        },
+        {
+          id: "submit-grade",
+          label: "Submit Grade",
+          description: "Record an exam or assignment score",
+          icon: "results",
+          modal: "result",
         },
         {
           id: "create-notice",
@@ -253,6 +291,13 @@ const QuickActionsFab = ({
           description: "Mark presence for your scheduled lesson",
           icon: "attendance",
           modal: "attendance",
+        },
+        {
+          id: "submit-grade",
+          label: "Submit Grade",
+          description: "Score an exam or assignment",
+          icon: "results",
+          modal: "result",
         },
         {
           id: "create-notice",
@@ -567,6 +612,17 @@ const QuickActionsFab = ({
                 relatedData={{
                   lessons: relatedData.lessons,
                   students: relatedData.students,
+                }}
+              />
+            )}
+            {activeModal === "result" && (
+              <ResultForm
+                type="create"
+                setOpen={closeModal}
+                relatedData={{
+                  students: relatedData.students,
+                  exams: relatedData.exams,
+                  assignments: relatedData.assignments,
                 }}
               />
             )}

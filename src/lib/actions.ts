@@ -10,12 +10,19 @@ import {
   eventSchema,
   EventSchema,
   ExamSchema,
+  resultSchema,
+  ResultSchema,
   StudentSchema,
   SubjectSchema,
   TeacherSchema,
 } from "./formValidationSchemas";
 import prisma from "./prisma";
 import { getAuthClerkClient, getAuthSession } from "./auth";
+import {
+  buildAttendanceActivityItem,
+  buildResultActivityItem,
+  emitActivityEvent,
+} from "./activityStream";
 
 type CurrentState = { success: boolean; error: boolean; message?: string };
 
@@ -630,14 +637,29 @@ export const createAttendance = async (
       }
     }
 
-    await prisma.attendance.create({
+    const created = await prisma.attendance.create({
       data: {
         date: parsed.data.date,
         present: parsed.data.present,
         studentId: parsed.data.studentId,
         lessonId: parsed.data.lessonId,
       },
+      include: {
+        student: { select: { name: true, surname: true } },
+        lesson: {
+          select: {
+            name: true,
+            class: { select: { name: true } },
+            subject: { select: { name: true } },
+            teacher: { select: { name: true, surname: true } },
+          },
+        },
+      },
     });
+
+    emitActivityEvent(
+      buildAttendanceActivityItem(created, "attendance_recorded", new Date())
+    );
 
     revalidatePath("/list/attendance");
     revalidatePath("/admin");
@@ -694,7 +716,7 @@ export const updateAttendance = async (
       }
     }
 
-    await prisma.attendance.update({
+    const updated = await prisma.attendance.update({
       where: { id: parsed.data.id },
       data: {
         date: parsed.data.date,
@@ -702,7 +724,30 @@ export const updateAttendance = async (
         studentId: parsed.data.studentId,
         lessonId: parsed.data.lessonId,
       },
+      include: {
+        student: { select: { name: true, surname: true } },
+        lesson: {
+          select: {
+            name: true,
+            class: { select: { name: true } },
+            subject: { select: { name: true } },
+            teacher: { select: { name: true, surname: true } },
+          },
+        },
+      },
     });
+
+    if (!updated) {
+      return {
+        success: false,
+        error: true,
+        message: "Attendance record not found.",
+      };
+    }
+
+    emitActivityEvent(
+      buildAttendanceActivityItem(updated, "attendance_updated", new Date())
+    );
 
     revalidatePath("/list/attendance");
     revalidatePath("/admin");
@@ -920,6 +965,243 @@ export const updateEvent = async (
       success: false,
       error: true,
       message: "Unable to update event.",
+    };
+  }
+};
+
+const resultInclude = {
+  student: { select: { name: true, surname: true } },
+  exam: {
+    include: {
+      lesson: {
+        select: {
+          class: { select: { name: true } },
+          subject: { select: { name: true } },
+          teacher: { select: { name: true, surname: true } },
+        },
+      },
+    },
+  },
+  assignment: {
+    include: {
+      lesson: {
+        select: {
+          class: { select: { name: true } },
+          subject: { select: { name: true } },
+          teacher: { select: { name: true, surname: true } },
+        },
+      },
+    },
+  },
+};
+
+export const createResult = async (
+  currentState: CurrentState,
+  data: ResultSchema
+): Promise<CurrentState> => {
+  try {
+    const { userId, sessionClaims } = await getAuthSession();
+    const role = (sessionClaims?.metadata as { role?: string })?.role;
+
+    if (!userId || (role !== "admin" && role !== "teacher")) {
+      return {
+        success: false,
+        error: true,
+        message: "Only administrators and teachers can submit grades.",
+      };
+    }
+
+    const parsed = resultSchema.safeParse(data);
+    if (!parsed.success) {
+      return {
+        success: false,
+        error: true,
+        message: parsed.error.issues[0]?.message || "Invalid grade details.",
+      };
+    }
+
+    if (parsed.data.examId) {
+      const exam = await prisma.exam.findFirst({
+        where: {
+          id: parsed.data.examId,
+          ...(role === "teacher" ? { lesson: { teacherId: userId } } : {}),
+        },
+        select: { id: true },
+      });
+      if (!exam) {
+        return {
+          success: false,
+          error: true,
+          message:
+            role === "teacher"
+              ? "You can only submit grades for exams you teach."
+              : "Selected exam could not be found.",
+        };
+      }
+    } else if (parsed.data.assignmentId) {
+      const assignment = await prisma.assignment.findFirst({
+        where: {
+          id: parsed.data.assignmentId,
+          ...(role === "teacher" ? { lesson: { teacherId: userId } } : {}),
+        },
+        select: { id: true },
+      });
+      if (!assignment) {
+        return {
+          success: false,
+          error: true,
+          message:
+            role === "teacher"
+              ? "You can only submit grades for assignments you teach."
+              : "Selected assignment could not be found.",
+        };
+      }
+    }
+
+    const student = await prisma.student.findUnique({
+      where: { id: parsed.data.studentId },
+      select: { id: true },
+    });
+    if (!student) {
+      return {
+        success: false,
+        error: true,
+        message: "Selected student could not be found.",
+      };
+    }
+
+    const created = await prisma.result.create({
+      data: {
+        score: parsed.data.score,
+        studentId: parsed.data.studentId,
+        examId: parsed.data.examId,
+        assignmentId: parsed.data.assignmentId,
+      },
+      include: resultInclude,
+    });
+
+    const activity = buildResultActivityItem(
+      created,
+      "grade_submitted",
+      new Date()
+    );
+    if (activity) {
+      emitActivityEvent(activity);
+    }
+
+    revalidatePath("/list/results");
+    revalidatePath("/admin");
+    revalidatePath("/teacher");
+    revalidatePath("/student");
+    revalidatePath("/parent");
+    return { success: true, error: false };
+  } catch (err) {
+    console.log(err);
+    return {
+      success: false,
+      error: true,
+      message: "Unable to submit grade.",
+    };
+  }
+};
+
+export const updateResult = async (
+  currentState: CurrentState,
+  data: ResultSchema
+): Promise<CurrentState> => {
+  try {
+    const { userId, sessionClaims } = await getAuthSession();
+    const role = (sessionClaims?.metadata as { role?: string })?.role;
+
+    if (!userId || (role !== "admin" && role !== "teacher")) {
+      return {
+        success: false,
+        error: true,
+        message: "Only administrators and teachers can update grades.",
+      };
+    }
+
+    const parsed = resultSchema.safeParse(data);
+    if (!parsed.success || !parsed.data.id) {
+      return {
+        success: false,
+        error: true,
+        message: parsed.error?.issues[0]?.message || "Invalid grade record.",
+      };
+    }
+
+    if (parsed.data.examId) {
+      const exam = await prisma.exam.findFirst({
+        where: {
+          id: parsed.data.examId,
+          ...(role === "teacher" ? { lesson: { teacherId: userId } } : {}),
+        },
+        select: { id: true },
+      });
+      if (!exam) {
+        return {
+          success: false,
+          error: true,
+          message: "You can only update grades for exams you teach.",
+        };
+      }
+    } else if (parsed.data.assignmentId) {
+      const assignment = await prisma.assignment.findFirst({
+        where: {
+          id: parsed.data.assignmentId,
+          ...(role === "teacher" ? { lesson: { teacherId: userId } } : {}),
+        },
+        select: { id: true },
+      });
+      if (!assignment) {
+        return {
+          success: false,
+          error: true,
+          message: "You can only update grades for assignments you teach.",
+        };
+      }
+    }
+
+    const updated = await prisma.result.update({
+      where: { id: parsed.data.id },
+      data: {
+        score: parsed.data.score,
+        studentId: parsed.data.studentId,
+        examId: parsed.data.examId,
+        assignmentId: parsed.data.assignmentId,
+      },
+      include: resultInclude,
+    });
+
+    if (!updated) {
+      return {
+        success: false,
+        error: true,
+        message: "Grade record not found.",
+      };
+    }
+
+    const activity = buildResultActivityItem(
+      updated,
+      "grade_updated",
+      new Date()
+    );
+    if (activity) {
+      emitActivityEvent(activity);
+    }
+
+    revalidatePath("/list/results");
+    revalidatePath("/admin");
+    revalidatePath("/teacher");
+    revalidatePath("/student");
+    revalidatePath("/parent");
+    return { success: true, error: false };
+  } catch (err) {
+    console.log(err);
+    return {
+      success: false,
+      error: true,
+      message: "Unable to update grade.",
     };
   }
 };

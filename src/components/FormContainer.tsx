@@ -112,6 +112,64 @@ const FormContainer = async ({ table, type, data, id }: FormContainerProps) => {
         relatedData = { classes: targetClasses };
         break;
       }
+      case "result": {
+        const resultStudents = await prisma.student.findMany({
+          where:
+            role === "teacher" && currentUserId
+              ? { class: { lessons: { some: { teacherId: currentUserId } } } }
+              : undefined,
+          select: {
+            id: true,
+            name: true,
+            surname: true,
+            classId: true,
+            class: { select: { name: true } },
+          },
+          orderBy: [{ name: "asc" }, { surname: "asc" }],
+        });
+        const resultExams = await prisma.exam.findMany({
+          where:
+            role === "teacher" && currentUserId
+              ? { lesson: { teacherId: currentUserId } }
+              : undefined,
+          select: {
+            id: true,
+            title: true,
+            lesson: {
+              select: {
+                classId: true,
+                class: { select: { name: true } },
+                subject: { select: { name: true } },
+              },
+            },
+          },
+          orderBy: { startTime: "desc" },
+        });
+        const resultAssignments = await prisma.assignment.findMany({
+          where:
+            role === "teacher" && currentUserId
+              ? { lesson: { teacherId: currentUserId } }
+              : undefined,
+          select: {
+            id: true,
+            title: true,
+            lesson: {
+              select: {
+                classId: true,
+                class: { select: { name: true } },
+                subject: { select: { name: true } },
+              },
+            },
+          },
+          orderBy: { dueDate: "desc" },
+        });
+        relatedData = {
+          students: resultStudents,
+          exams: resultExams,
+          assignments: resultAssignments,
+        };
+        break;
+      }
 
       default:
         break;

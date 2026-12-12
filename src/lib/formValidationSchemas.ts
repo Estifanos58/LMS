@@ -148,3 +148,33 @@ export const eventSchema = z
   });
 
 export type EventSchema = z.infer<typeof eventSchema>;
+
+const optionalAssessmentIdSchema = z
+  .union([z.coerce.number().int().positive(), z.literal(""), z.null(), z.undefined()])
+  .transform((val) =>
+    typeof val === "number" && Number.isFinite(val) && val > 0 ? val : null
+  );
+
+export const resultSchema = z
+  .object({
+    id: z.coerce.number().optional(),
+    score: z.coerce
+      .number({ message: "Score must be a valid number!" })
+      .int({ message: "Score must be a whole number!" })
+      .min(0, { message: "Score must be between 0 and 100!" })
+      .max(100, { message: "Score must be between 0 and 100!" }),
+    studentId: z.string().min(1, { message: "Student is required!" }),
+    examId: optionalAssessmentIdSchema,
+    assignmentId: optionalAssessmentIdSchema,
+  })
+  .refine(
+    (data) =>
+      (data.examId !== null && data.assignmentId === null) ||
+      (data.examId === null && data.assignmentId !== null),
+    {
+      message: "Please select an exam or assignment.",
+      path: ["examId"],
+    }
+  );
+
+export type ResultSchema = z.infer<typeof resultSchema>;

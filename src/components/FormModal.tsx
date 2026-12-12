@@ -76,6 +76,11 @@ const EventForm = dynamic(() => import("./forms/EventForm"), {
     <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
   ),
 });
+const ResultForm = dynamic(() => import("./forms/ResultForm"), {
+  loading: () => (
+    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
+  ),
+});
 
 const forms: {
   [key: string]: (
@@ -143,6 +148,14 @@ const forms: {
   ),
   event: (setOpen, type, data, relatedData) => (
     <EventForm
+      type={type}
+      data={data}
+      setOpen={setOpen}
+      relatedData={relatedData}
+    />
+  ),
+  result: (setOpen, type, data, relatedData) => (
+    <ResultForm
       type={type}
       data={data}
       setOpen={setOpen}

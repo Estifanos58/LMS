@@ -11,56 +11,97 @@ const QuickActionsContainer = async () => {
     students: [],
     classes: [],
     grades: [],
+    exams: [],
+    assignments: [],
   };
 
   if (role === "admin" || role === "teacher") {
-    const [lessons, students, classes, grades] = await Promise.all([
-      prisma.lesson.findMany({
-        where: role === "teacher" && userId ? { teacherId: userId } : undefined,
-        select: {
-          id: true,
-          name: true,
-          classId: true,
-          class: { select: { name: true } },
-          subject: { select: { name: true } },
-        },
-        orderBy: { name: "asc" },
-      }),
-      prisma.student.findMany({
-        where:
-          role === "teacher" && userId
-            ? { class: { lessons: { some: { teacherId: userId } } } }
-            : undefined,
-        select: {
-          id: true,
-          name: true,
-          surname: true,
-          classId: true,
-          class: { select: { name: true } },
-        },
-        orderBy: [{ name: "asc" }, { surname: "asc" }],
-      }),
-      prisma.class.findMany({
-        select: {
-          id: true,
-          name: true,
-          capacity: true,
-          _count: { select: { students: true } },
-        },
-        orderBy: { name: "asc" },
-      }),
-      role === "admin"
-        ? prisma.grade.findMany({
-            select: { id: true, level: true },
-            orderBy: { level: "asc" },
-          })
-        : Promise.resolve([]),
-    ]);
+    const [lessons, students, classes, grades, exams, assignments] =
+      await Promise.all([
+        prisma.lesson.findMany({
+          where: role === "teacher" && userId ? { teacherId: userId } : undefined,
+          select: {
+            id: true,
+            name: true,
+            classId: true,
+            class: { select: { name: true } },
+            subject: { select: { name: true } },
+          },
+          orderBy: { name: "asc" },
+        }),
+        prisma.student.findMany({
+          where:
+            role === "teacher" && userId
+              ? { class: { lessons: { some: { teacherId: userId } } } }
+              : undefined,
+          select: {
+            id: true,
+            name: true,
+            surname: true,
+            classId: true,
+            class: { select: { name: true } },
+          },
+          orderBy: [{ name: "asc" }, { surname: "asc" }],
+        }),
+        prisma.class.findMany({
+          select: {
+            id: true,
+            name: true,
+            capacity: true,
+            _count: { select: { students: true } },
+          },
+          orderBy: { name: "asc" },
+        }),
+        role === "admin"
+          ? prisma.grade.findMany({
+              select: { id: true, level: true },
+              orderBy: { level: "asc" },
+            })
+          : Promise.resolve([]),
+        prisma.exam.findMany({
+          where:
+            role === "teacher" && userId
+              ? { lesson: { teacherId: userId } }
+              : undefined,
+          select: {
+            id: true,
+            title: true,
+            lesson: {
+              select: {
+                classId: true,
+                class: { select: { name: true } },
+                subject: { select: { name: true } },
+              },
+            },
+          },
+          orderBy: { startTime: "desc" },
+        }),
+        prisma.assignment.findMany({
+          where:
+            role === "teacher" && userId
+              ? { lesson: { teacherId: userId } }
+              : undefined,
+          select: {
+            id: true,
+            title: true,
+            lesson: {
+              select: {
+                classId: true,
+                class: { select: { name: true } },
+                subject: { select: { name: true } },
+              },
+            },
+          },
+          orderBy: { dueDate: "desc" },
+        }),
+      ]);
 
     relatedData.lessons = lessons;
     relatedData.students = students;
     relatedData.classes = classes;
     relatedData.grades = grades;
+    relatedData.exams = exams;
+    relatedData.assignments = assignments;
   }
 
   return <QuickActionsFab role={role} relatedData={relatedData} />;

@@ -12,6 +12,9 @@ import { Prisma } from "@prisma/client";
 type ResultList = {
   id: number;
   title: string;
+  studentId: string;
+  examId: number | null;
+  assignmentId: number | null;
   studentName: string;
   studentSurname: string;
   teacherName: string;
@@ -189,6 +192,9 @@ const ResultListPage = async ({
       {
         id: item.id,
         title: assessment.title,
+        studentId: item.studentId,
+        examId: item.examId,
+        assignmentId: item.assignmentId,
         studentName: item.student.name,
         studentSurname: item.student.surname,
         teacherName: assessment.lesson?.teacher?.name || "",
@@ -202,7 +208,7 @@ const ResultListPage = async ({
 
   return (
     <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">

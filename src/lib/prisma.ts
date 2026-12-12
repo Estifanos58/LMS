@@ -15,297 +15,271 @@ function createMockPrisma(): PrismaClient {
     return d;
   };
 
+  const daysAgo = (days: number, hour = 9, minute = 0) => {
+    const d = new Date(now);
+    d.setDate(d.getDate() - days);
+    d.setHours(hour, minute, 0, 0);
+    return d;
+  };
+  const daysAhead = (days: number, hour = 10, minute = 0) => {
+    const d = new Date(now);
+    d.setDate(d.getDate() + days);
+    d.setHours(hour, minute, 0, 0);
+    return d;
+  };
+
+  const teacherSeeds = [
+    ["John", "Doe", [1, 9]],
+    ["Jane", "Smith", [2, 3]],
+    ["Alan", "Turing", [4, 9]],
+    ["Grace", "Hopper", [9, 1]],
+    ["Marie", "Curie", [6, 7]],
+    ["Isaac", "Newton", [6, 1]],
+    ["Maya", "Angelou", [3, 4]],
+    ["Ada", "Lovelace", [1, 9]],
+    ["Nikola", "Tesla", [6, 2]],
+    ["Katherine", "Johnson", [1, 11]],
+    ["Carl", "Sagan", [2, 6]],
+    ["Rosalind", "Franklin", [7, 8]],
+    ["Galileo", "Galilei", [5, 6]],
+    ["Frida", "Kahlo", [10, 4]],
+    ["Leonardo", "Vinci", [10, 12]],
+  ] as const;
+
+  const subjectNames = [
+    "Mathematics",
+    "Science",
+    "English",
+    "History",
+    "Geography",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "Computer Science",
+    "Art",
+    "Economics",
+    "Music",
+  ];
+
+  const parentSeeds = [
+    ["Robert", "Brown"],
+    ["Sarah", "Wilson"],
+    ["Carlos", "Garcia"],
+    ["Priya", "Patel"],
+    ["Minjun", "Kim"],
+    ["Laura", "Miller"],
+    ["David", "Davis"],
+    ["Elena", "Lopez"],
+    ["Thomas", "Clark"],
+    ["Hannah", "Hall"],
+    ["Daniel", "Young"],
+    ["Grace", "Allen"],
+    ["Samuel", "King"],
+    ["Olivia", "Wright"],
+    ["James", "Scott"],
+    ["Sophia", "Green"],
+    ["Benjamin", "Adams"],
+    ["Chloe", "Baker"],
+    ["Henry", "Nelson"],
+    ["Natalie", "Carter"],
+    ["Lucas", "Mitchell"],
+    ["Aria", "Perez"],
+    ["Mason", "Roberts"],
+    ["Zoe", "Turner"],
+    ["Ethan", "Phillips"],
+  ] as const;
+
+  const studentFirstNames = [
+    "Alex", "Emma", "Liam", "Sophia", "Noah", "Ava", "Oliver", "Mia", "Elijah", "Isabella",
+    "Lucas", "Amelia", "Mason", "Harper", "Ethan", "Evelyn", "Logan", "Abigail", "Jacob", "Emily",
+    "Daniel", "Ella", "Matthew", "Scarlett", "Henry", "Victoria", "Jackson", "Madison", "Sebastian", "Luna",
+    "Aiden", "Grace", "Owen", "Chloe", "Samuel", "Penelope", "Wyatt", "Layla", "Jack", "Riley",
+    "Leo", "Zoey", "Julian", "Nora", "Levi", "Lily", "Mateo", "Eleanor", "Caleb", "Hannah",
+  ];
+
+  const bloodTypes = ["O-", "A+", "B+", "AB+", "O+", "A-"];
+  const weekdays = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"];
+
   const db = {
-    admin: [
-      { id: "admin1", username: "admin1" },
-      { id: "admin2", username: "admin2" },
-    ],
-    grade: [
-      { id: 1, level: 1 },
-      { id: 2, level: 2 },
-      { id: 3, level: 3 },
-      { id: 4, level: 4 },
-      { id: 5, level: 5 },
-      { id: 6, level: 6 },
-    ],
-    subject: [
-      { id: 1, name: "Mathematics" },
-      { id: 2, name: "Science" },
-      { id: 3, name: "English" },
-      { id: 4, name: "History" },
-      { id: 5, name: "Computer Science" },
-    ],
-    teacher: [
-      {
-        id: "teacher1",
-        username: "teacher1",
-        name: "John",
-        surname: "Doe",
-        email: "john.doe@kaldis.edu",
-        phone: "123-456-7890",
-        address: "123 Maple Ave",
+    admin: Array.from({ length: 12 }, (_, idx) => ({
+      id: `admin${idx + 1}`,
+      username: `admin${idx + 1}`,
+    })),
+    grade: Array.from({ length: 12 }, (_, idx) => ({
+      id: idx + 1,
+      level: idx + 1,
+    })),
+    subject: subjectNames.map((name, idx) => ({
+      id: idx + 1,
+      name,
+    })),
+    teacher: teacherSeeds.map(([name, surname, subjectIds], idx) => {
+      const i = idx + 1;
+      return {
+        id: `teacher${i}`,
+        username: `teacher${i}`,
+        name,
+        surname,
+        email: `${name.toLowerCase()}.${surname.toLowerCase()}@kaldis.edu`,
+        phone: `555-301-${String(1000 + i)}`,
+        address: `${100 + i * 7} Faculty Ave`,
         img: null,
-        bloodType: "A+",
-        sex: "MALE",
+        bloodType: bloodTypes[idx % bloodTypes.length],
+        sex: i % 2 === 0 ? "FEMALE" : "MALE",
         createdAt: now,
-        birthday: birthdayYearsAgo(32),
-        subjectIds: [1, 5],
-      },
-      {
-        id: "teacher2",
-        username: "teacher2",
-        name: "Jane",
-        surname: "Smith",
-        email: "jane.smith@kaldis.edu",
-        phone: "123-456-7891",
-        address: "456 Oak St",
+        birthday: birthdayYearsAgo(27 + (i % 15)),
+        subjectIds: [...subjectIds],
+      };
+    }),
+    class: Array.from({ length: 12 }, (_, idx) => {
+      const i = idx + 1;
+      return {
+        id: i,
+        name: `${i}A`,
+        capacity: 18 + (i % 7),
+        supervisorId: `teacher${((i - 1) % 15) + 1}`,
+        gradeId: i,
+      };
+    }),
+    parent: parentSeeds.map(([name, surname], idx) => {
+      const i = idx + 1;
+      return {
+        id: `parentId${i}`,
+        username: `parentId${i}`,
+        name,
+        surname,
+        email: `parent${i}@example.com`,
+        phone: `555-100-${String(2000 + i)}`,
+        address: `${10 + i * 3} Elm St`,
+        createdAt: now,
+      };
+    }),
+    student: studentFirstNames.map((firstName, idx) => {
+      const i = idx + 1;
+      const parentIdx = Math.ceil(i / 2);
+      const classId = ((i - 1) % 12) + 1;
+      return {
+        id: `student${i}`,
+        username: `student${i}`,
+        name: firstName,
+        surname: parentSeeds[parentIdx - 1][1],
+        email: `student${i}@kaldis.edu`,
+        phone: `555-200-${String(1000 + i)}`,
+        address: `${10 + parentIdx * 3} Elm St`,
         img: null,
-        bloodType: "O+",
-        sex: "FEMALE",
+        bloodType: bloodTypes[idx % bloodTypes.length],
+        sex: i % 2 === 0 ? "FEMALE" : "MALE",
         createdAt: now,
-        birthday: birthdayYearsAgo(29),
-        subjectIds: [2, 3],
-      },
-      {
-        id: "teacher3",
-        username: "teacher3",
-        name: "Alan",
-        surname: "Turing",
-        email: "alan.turing@kaldis.edu",
-        phone: "123-456-7892",
-        address: "789 Pine Rd",
-        img: null,
-        bloodType: "B+",
-        sex: "MALE",
-        createdAt: now,
-        birthday: birthdayYearsAgo(35),
-        subjectIds: [4, 5],
-      },
-    ],
-    class: [
-      { id: 1, name: "1A", capacity: 20, supervisorId: "teacher1", gradeId: 1 },
-      { id: 2, name: "2A", capacity: 22, supervisorId: "teacher2", gradeId: 2 },
-      { id: 3, name: "3A", capacity: 20, supervisorId: "teacher3", gradeId: 3 },
-      { id: 4, name: "4A", capacity: 24, supervisorId: "teacher1", gradeId: 4 },
-    ],
-    parent: [
-      {
-        id: "parentId1",
-        username: "parentId1",
-        name: "Robert",
-        surname: "Brown",
-        email: "robert.brown@example.com",
-        phone: "555-100-2001",
-        address: "10 Elm St",
-        createdAt: now,
-      },
-      {
-        id: "parentId2",
-        username: "parentId2",
-        name: "Sarah",
-        surname: "Wilson",
-        email: "sarah.wilson@example.com",
-        phone: "555-100-2002",
-        address: "22 Cedar Ave",
-        createdAt: now,
-      },
-    ],
-    student: [
-      {
-        id: "student1",
-        username: "student1",
-        name: "Alex",
-        surname: "Brown",
-        email: "alex.brown@kaldis.edu",
-        phone: "555-200-1001",
-        address: "10 Elm St",
-        img: null,
-        bloodType: "O-",
-        sex: "MALE",
-        createdAt: now,
-        parentId: "parentId1",
-        classId: 4,
-        gradeId: 4,
-        birthday: birthdayYearsAgo(10),
-      },
-      {
-        id: "student2",
-        username: "student2",
-        name: "Emma",
-        surname: "Brown",
-        email: "emma.brown@kaldis.edu",
-        phone: "555-200-1002",
-        address: "10 Elm St",
-        img: null,
-        bloodType: "A+",
-        sex: "FEMALE",
-        createdAt: now,
-        parentId: "parentId1",
-        classId: 2,
-        gradeId: 2,
-        birthday: birthdayYearsAgo(8),
-      },
-      {
-        id: "student3",
-        username: "student3",
-        name: "Liam",
-        surname: "Wilson",
-        email: "liam.wilson@kaldis.edu",
-        phone: "555-200-1003",
-        address: "22 Cedar Ave",
-        img: null,
-        bloodType: "B+",
-        sex: "MALE",
-        createdAt: now,
-        parentId: "parentId2",
-        classId: 4,
-        gradeId: 4,
-        birthday: birthdayYearsAgo(10),
-      },
-      {
-        id: "student4",
-        username: "student4",
-        name: "Sophia",
-        surname: "Wilson",
-        email: "sophia.wilson@kaldis.edu",
-        phone: "555-200-1004",
-        address: "22 Cedar Ave",
-        img: null,
-        bloodType: "AB+",
-        sex: "FEMALE",
-        createdAt: now,
-        parentId: "parentId2",
-        classId: 1,
-        gradeId: 1,
-        birthday: birthdayYearsAgo(7),
-      },
-    ],
-    lesson: [
-      {
-        id: 1,
-        name: "Algebra I",
-        day: "MONDAY",
-        startTime: todayAt(9, 0),
-        endTime: todayAt(10, 0),
-        subjectId: 1,
-        classId: 4,
-        teacherId: "teacher1",
-      },
-      {
-        id: 2,
-        name: "Biology Basics",
-        day: "TUESDAY",
-        startTime: todayAt(10, 30),
-        endTime: todayAt(11, 30),
-        subjectId: 2,
-        classId: 4,
-        teacherId: "teacher2",
-      },
-      {
-        id: 3,
-        name: "Literature & Writing",
-        day: "WEDNESDAY",
-        startTime: todayAt(13, 0),
-        endTime: todayAt(14, 0),
-        subjectId: 3,
-        classId: 2,
-        teacherId: "teacher2",
-      },
-      {
-        id: 4,
-        name: "Intro to Programming",
-        day: "THURSDAY",
-        startTime: todayAt(11, 0),
-        endTime: todayAt(12, 0),
-        subjectId: 5,
-        classId: 4,
-        teacherId: "teacher1",
-      },
-    ],
-    exam: [
-      {
-        id: 1,
-        title: "Midterm Algebra Exam",
-        startTime: todayAt(9, 0),
-        endTime: todayAt(10, 30),
-        lessonId: 1,
-      },
-      {
-        id: 2,
-        title: "Science Lab Assessment",
-        startTime: todayAt(10, 30),
-        endTime: todayAt(12, 0),
-        lessonId: 2,
-      },
-    ],
-    assignment: [
-      {
-        id: 1,
-        title: "Quadratic Equations Worksheet",
-        startDate: now,
-        dueDate: new Date(now.getTime() + 86400000 * 3),
-        lessonId: 1,
-      },
-      {
-        id: 2,
-        title: "Cell Structure Essay",
-        startDate: now,
-        dueDate: new Date(now.getTime() + 86400000 * 5),
-        lessonId: 2,
-      },
-    ],
-    result: [
-      { id: 1, score: 92, examId: 1, assignmentId: null, studentId: "student1" },
-      { id: 2, score: 88, examId: null, assignmentId: 1, studentId: "student1" },
-      { id: 3, score: 95, examId: 2, assignmentId: null, studentId: "student3" },
-    ],
-    attendance: [
-      { id: 1, date: now, present: true, studentId: "student1", lessonId: 1 },
-      { id: 2, date: now, present: true, studentId: "student2", lessonId: 3 },
-      { id: 3, date: now, present: false, studentId: "student3", lessonId: 1 },
-      { id: 4, date: now, present: true, studentId: "student4", lessonId: 1 },
-    ],
+        parentId: `parentId${parentIdx}`,
+        classId,
+        gradeId: classId,
+        birthday: birthdayYearsAgo(7 + (i % 11)),
+      };
+    }),
+    lesson: Array.from({ length: 30 }, (_, idx) => {
+      const i = idx + 1;
+      const subjectId = (idx % 12) + 1;
+      const classId = (idx % 12) + 1;
+      const startHour = 8 + (idx % 6);
+      return {
+        id: i,
+        name: `${subjectNames[subjectId - 1]} ${classId}A`,
+        day: weekdays[idx % weekdays.length],
+        startTime: todayAt(startHour, 0),
+        endTime: todayAt(startHour + 1, 0),
+        subjectId,
+        classId,
+        teacherId: `teacher${(idx % 15) + 1}`,
+      };
+    }),
+    exam: Array.from({ length: 14 }, (_, idx) => {
+      const i = idx + 1;
+      const lessonId = (idx % 30) + 1;
+      return {
+        id: i,
+        title: `Term Exam ${i}: ${subjectNames[idx % 12]}`,
+        startTime: daysAgo(Math.max(0, 14 - i), 9, 0),
+        endTime: daysAgo(Math.max(0, 14 - i), 10, 30),
+        lessonId,
+      };
+    }),
+    assignment: Array.from({ length: 14 }, (_, idx) => {
+      const i = idx + 1;
+      const lessonId = ((idx + 5) % 30) + 1;
+      return {
+        id: i,
+        title: `Module ${i} Practice`,
+        startDate: daysAgo(Math.max(0, 14 - i), 8, 30),
+        dueDate: daysAhead(i, 17, 0),
+        lessonId,
+      };
+    }),
+    result: Array.from({ length: 24 }, (_, idx) => {
+      const i = idx + 1;
+      const scores = [
+        94, 88, 91, 79, 85, 96, 73, 90, 84, 87, 92, 76,
+        89, 95, 81, 68, 93, 86, 98, 77, 83, 91, 80, 94,
+      ];
+      const isExam = i % 2 === 1;
+      return {
+        id: i,
+        score: scores[idx % scores.length],
+        examId: isExam ? ((idx % 14) + 1) : null,
+        assignmentId: isExam ? null : ((idx % 14) + 1),
+        studentId: `student${(idx % 50) + 1}`,
+      };
+    }),
+    attendance: Array.from({ length: 24 }, (_, idx) => {
+      const i = idx + 1;
+      return {
+        id: i,
+        date: daysAgo(idx % 5, 8 + (idx % 6), (i * 4) % 60),
+        present: i % 5 !== 0,
+        studentId: `student${(idx % 50) + 1}`,
+        lessonId: (idx % 30) + 1,
+      };
+    }),
     event: [
-      {
-        id: 1,
-        title: "Science Fair Kickoff",
-        description: "Opening assembly and project showcase in the main hall.",
-        startTime: todayAt(10, 0),
-        endTime: todayAt(11, 30),
-        classId: 4,
-      },
-      {
-        id: 2,
-        title: "Parent-Teacher Conference",
-        description: "Quarterly progress review sessions with class supervisors.",
-        startTime: todayAt(14, 0),
-        endTime: todayAt(16, 0),
-        classId: null,
-      },
-    ],
+      "Science Fair Kickoff",
+      "Parent-Teacher Conference",
+      "Inter-Class Math Olympiad",
+      "Robotics Club Showcase",
+      "Spring Arts Exhibition",
+      "Annual Athletics Meet",
+      "Library Reading Week",
+      "STEM Career Symposium",
+      "Debate Society Finals",
+      "Environmental Clean-Up Day",
+      "Choir & Orchestra Recital",
+      "Academic Honors Assembly",
+    ].map((title, idx) => ({
+      id: idx + 1,
+      title,
+      description: `${title} scheduled for campus participants and families.`,
+      startTime: daysAhead(idx === 0 || idx === 1 ? 0 : idx, 9 + (idx % 5), 0),
+      endTime: daysAhead(idx === 0 || idx === 1 ? 0 : idx, 11 + (idx % 5), 0),
+      classId: (idx + 1) % 3 === 0 ? null : (idx % 12) + 1,
+    })),
     announcement: [
-      {
-        id: 1,
-        title: "Welcome to the New Term",
-        description: "Please review your updated class schedules for the week.",
-        date: now,
-        classId: null,
-      },
-      {
-        id: 2,
-        title: "4A Math Quiz Reminder",
-        description: "Bring graphing calculators for Friday's assessment.",
-        date: now,
-        classId: 4,
-      },
-      {
-        id: 3,
-        title: "Library Hours Extended",
-        description: "The campus library is now open until 6:00 PM on weekdays.",
-        date: now,
-        classId: null,
-      },
-    ],
+      "Welcome to the New Academic Term",
+      "Midterm Exam Timetable Published",
+      "Library Weekday Hours Extended",
+      "Science Lab Safety Orientation",
+      "Annual Sports Day Registration",
+      "Parent Portal Progress Updates",
+      "After-School Coding Club Open",
+      "Quarterly Honor Roll Criteria",
+      "Campus Bus Route Schedule Update",
+      "Art Studio Portfolio Submissions",
+      "Winter Break Calendar Reminder",
+      "Digital Learning Resources Access",
+    ].map((title, idx) => ({
+      id: idx + 1,
+      title,
+      description: `Important update regarding ${title.toLowerCase()}. Please review details in your portal.`,
+      date: daysAgo(11 - idx, 10, 0),
+      classId: (idx + 1) % 2 === 1 ? null : (idx % 12) + 1,
+    })),
   };
 
   let nextId = 100;
@@ -341,9 +315,13 @@ function createMockPrisma(): PrismaClient {
       }
       case "student": {
         const cls = db.class.find((c) => c.id === item.classId) || db.class[0];
+        const grade = db.grade.find((g) => g.id === item.gradeId) || db.grade[0];
+        const parent = db.parent.find((p) => p.id === item.parentId) || db.parent[0];
         const lessonsCount = db.lesson.filter((l) => l.classId === cls?.id).length;
         return {
           ...item,
+          grade,
+          parent,
           class: {
             ...cls,
             _count: { lessons: lessonsCount },
@@ -360,10 +338,12 @@ function createMockPrisma(): PrismaClient {
       }
       case "class": {
         const supervisor = db.teacher.find((t) => t.id === item.supervisorId) || db.teacher[0];
+        const grade = db.grade.find((g) => g.id === item.gradeId) || db.grade[0];
         const studentsCount = db.student.filter((s) => s.classId === item.id).length;
         return {
           ...item,
           supervisor,
+          grade,
           _count: { students: studentsCount },
         };
       }
@@ -390,6 +370,15 @@ function createMockPrisma(): PrismaClient {
           assignment: assignmentRaw ? hydrateRecord("assignment", assignmentRaw) : null,
         };
       }
+      case "attendance": {
+        const student = db.student.find((s) => s.id === item.studentId) || db.student[0];
+        const lesson = db.lesson.find((l) => l.id === item.lessonId);
+        return {
+          ...item,
+          student,
+          lesson: lesson ? hydrateLesson(lesson) : hydrateLesson(db.lesson[0]),
+        };
+      }
       case "event":
       case "announcement": {
         const cls = item.classId ? db.class.find((c) => c.id === item.classId) || null : null;
@@ -404,6 +393,11 @@ function createMockPrisma(): PrismaClient {
     if (!where || Object.keys(where).length === 0) return true;
     for (const [key, cond] of Object.entries(where)) {
       if (cond === undefined) continue;
+      if (key === "AND" && Array.isArray(cond)) {
+        const ok = cond.every((sub) => matchesWhere(model, item, sub));
+        if (!ok) return false;
+        continue;
+      }
       if (key === "OR" && Array.isArray(cond)) {
         const ok = cond.some((sub) => matchesWhere(model, item, sub));
         if (!ok) return false;
@@ -473,6 +467,9 @@ function createMockPrisma(): PrismaClient {
         if ((cond as any).name?.contains && !s.name.toLowerCase().includes((cond as any).name.contains.toLowerCase())) {
           return false;
         }
+        if ((cond as any).surname?.contains && !s.surname.toLowerCase().includes((cond as any).surname.contains.toLowerCase())) {
+          return false;
+        }
         continue;
       }
       if (key === "exam" && typeof cond === "object" && cond !== null) {
@@ -509,14 +506,40 @@ function createMockPrisma(): PrismaClient {
     return true;
   };
 
+  const sortRows = (rows: any[], orderBy?: any): any[] => {
+    if (!orderBy) return rows;
+    const entries = Array.isArray(orderBy) ? orderBy : [orderBy];
+    return [...rows].sort((a, b) => {
+      for (const clause of entries) {
+        if (!clause || typeof clause !== "object") continue;
+        for (const [field, dir] of Object.entries(clause)) {
+          if (dir !== "asc" && dir !== "desc") continue;
+          const av = a[field];
+          const bv = b[field];
+          let cmp = 0;
+          if (av instanceof Date && bv instanceof Date) {
+            cmp = av.getTime() - bv.getTime();
+          } else if (typeof av === "number" && typeof bv === "number") {
+            cmp = av - bv;
+          } else {
+            cmp = String(av ?? "").localeCompare(String(bv ?? ""));
+          }
+          if (cmp !== 0) return dir === "desc" ? -cmp : cmp;
+        }
+      }
+      return 0;
+    });
+  };
+
   const makeModel = (modelName: keyof typeof db) => {
     const getRows = () => db[modelName] as any[];
     return {
       findMany: async (args: any = {}) => {
         const filtered = getRows().filter((r) => matchesWhere(modelName, r, args?.where));
+        const ordered = sortRows(filtered, args?.orderBy);
         const skip = args?.skip ?? 0;
-        const take = args?.take ?? filtered.length;
-        return filtered.slice(skip, skip + take).map((r) => hydrateRecord(modelName, r));
+        const take = args?.take ?? ordered.length;
+        return ordered.slice(skip, skip + take).map((r) => hydrateRecord(modelName, r));
       },
       findFirst: async (args: any = {}) => {
         const found = getRows().find((r) => matchesWhere(modelName, r, args?.where));

@@ -1,3 +1,4 @@
+import AdminActivityStream from "@/components/AdminActivityStream";
 import Announcements from "@/components/Announcements";
 import AttendanceChartContainer from "@/components/AttendanceChartContainer";
 import CountChartContainer from "@/components/CountChartContainer";
@@ -5,13 +6,16 @@ import EventCalendarContainer from "@/components/EventCalendarContainer";
 import ExportCsvButton from "@/components/ExportCsvButton";
 import FinanceChart from "@/components/FinanceChart";
 import UserCard from "@/components/UserCard";
+import { getRecentActivities } from "@/lib/activityStream";
 import Link from "next/link";
 
-const AdminPage = ({
+const AdminPage = async ({
   searchParams,
 }: {
   searchParams: { [keys: string]: string | undefined };
 }) => {
+  const initialActivities = await getRecentActivities(18);
+
   return (
     <div className="p-4 lg:p-6 flex flex-col gap-6">
       {/* PAGE HEADER */}
@@ -75,6 +79,9 @@ const AdminPage = ({
           <Announcements />
         </div>
       </div>
+
+      {/* REAL-TIME ACTIVITY STREAM */}
+      <AdminActivityStream initialActivities={initialActivities} />
     </div>
   );
 };
