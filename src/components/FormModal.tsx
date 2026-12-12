@@ -1,14 +1,20 @@
 "use client";
 
 import {
+  deleteAnnouncement,
+  deleteAssignment,
+  deleteAttendance,
   deleteClass,
+  deleteEvent,
   deleteExam,
+  deleteLesson,
+  deleteParent,
+  deleteResult,
   deleteStudent,
   deleteSubject,
   deleteTeacher,
 } from "@/lib/actions";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { useFormState } from "react-dom";
@@ -21,37 +27,40 @@ const deleteActionMap = {
   teacher: deleteTeacher,
   student: deleteStudent,
   exam: deleteExam,
-// TODO: OTHER DELETE ACTIONS
-  parent: deleteSubject,
-  lesson: deleteSubject,
-  assignment: deleteSubject,
-  result: deleteSubject,
-  attendance: deleteSubject,
-  event: deleteSubject,
-  announcement: deleteSubject,
+  parent: deleteParent,
+  lesson: deleteLesson,
+  assignment: deleteAssignment,
+  result: deleteResult,
+  attendance: deleteAttendance,
+  event: deleteEvent,
+  announcement: deleteAnnouncement,
 };
 
-// USE LAZY LOADING
-
-// import TeacherForm from "./forms/TeacherForm";
-// import StudentForm from "./forms/StudentForm";
-
 const TeacherForm = dynamic(() => import("./forms/TeacherForm"), {
-  loading: () => <h1>Loading...</h1>,
+  loading: () => (
+    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
+  ),
 });
 const StudentForm = dynamic(() => import("./forms/StudentForm"), {
-  loading: () => <h1>Loading...</h1>,
+  loading: () => (
+    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
+  ),
 });
 const SubjectForm = dynamic(() => import("./forms/SubjectForm"), {
-  loading: () => <h1>Loading...</h1>,
+  loading: () => (
+    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
+  ),
 });
 const ClassForm = dynamic(() => import("./forms/ClassForm"), {
-  loading: () => <h1>Loading...</h1>,
+  loading: () => (
+    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
+  ),
 });
 const ExamForm = dynamic(() => import("./forms/ExamForm"), {
-  loading: () => <h1>Loading...</h1>,
+  loading: () => (
+    <p className="text-sm text-slate-500 dark:text-slate-400 py-4">Loading form...</p>
+  ),
 });
-// TODO: OTHER FORMS
 
 const forms: {
   [key: string]: (
@@ -100,8 +109,103 @@ const forms: {
       setOpen={setOpen}
       relatedData={relatedData}
     />
-    // TODO OTHER LIST ITEMS
   ),
+};
+
+const DeleteForm = ({
+  table,
+  id,
+  setOpen,
+}: {
+  table: FormContainerProps["table"];
+  id: number | string;
+  setOpen: Dispatch<SetStateAction<boolean>>;
+}) => {
+  const [state, formAction] = useFormState(deleteActionMap[table], {
+    success: false,
+    error: false,
+  });
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (state.success) {
+      toast(`${table} has been deleted!`);
+      setOpen(false);
+      router.refresh();
+    }
+  }, [state, router, setOpen, table]);
+
+  return (
+    <form action={formAction} className="p-2 flex flex-col gap-5">
+      <input type="text" name="id" defaultValue={id} hidden />
+      <div className="text-center space-y-1.5">
+        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+          Delete {table}?
+        </h2>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          All associated data will be permanently removed. This action cannot be undone.
+        </p>
+      </div>
+      {state.error && (
+        <span className="text-center text-sm text-red-600 dark:text-red-400">
+          Unable to delete this {table}. It may have linked records.
+        </span>
+      )}
+      <div className="flex items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="h-9 px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className="h-9 px-4 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-medium transition-colors"
+        >
+          Confirm Delete
+        </button>
+      </div>
+    </form>
+  );
+};
+
+const ActionIcon = ({ type }: { type: "create" | "update" | "delete" }) => {
+  const props = {
+    className: "w-4 h-4",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.75",
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  };
+
+  if (type === "create") {
+    return (
+      <svg {...props}>
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </svg>
+    );
+  }
+  if (type === "update") {
+    return (
+      <svg {...props}>
+        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+        <path d="m15 5 4 4" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...props}>
+      <path d="M3 6h18" />
+      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+    </svg>
+  );
 };
 
 const FormModal = ({
@@ -111,67 +215,61 @@ const FormModal = ({
   id,
   relatedData,
 }: FormContainerProps & { relatedData?: any }) => {
-  const size = type === "create" ? "w-8 h-8" : "w-7 h-7";
-  const bgColor =
+  const buttonStyle =
     type === "create"
-      ? "bg-lamaYellow"
+      ? "h-9 px-3 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 gap-1.5 text-xs font-medium"
       : type === "update"
-      ? "bg-lamaSky"
-      : "bg-lamaPurple";
+      ? "h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
+      : "h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-900";
 
   const [open, setOpen] = useState(false);
-
-  const Form = () => {
-    const [state, formAction] = useFormState(deleteActionMap[table], {
-      success: false,
-      error: false,
-    });
-
-    const router = useRouter();
-
-    useEffect(() => {
-      if (state.success) {
-        toast(`${table} has been deleted!`);
-        setOpen(false);
-        router.refresh();
-      }
-    }, [state, router]);
-
-    return type === "delete" && id ? (
-      <form action={formAction} className="p-4 flex flex-col gap-4">
-        <input type="text" name="id" defaultValue={id} hidden />
-        <span className="text-center font-medium">
-          All data will be lost. Are you sure you want to delete this {table}?
-        </span>
-        <button className="bg-red-700 text-white py-2 px-4 rounded-md border-none w-max self-center">
-          Delete
-        </button>
-      </form>
-    ) : (type === "create" || type === "update") && forms[table] ? (
-      forms[table](setOpen, type, data, relatedData)
-    ) : (
-      "Form not found!"
-    );
-  };
 
   return (
     <>
       <button
-        className={`${size} flex items-center justify-center rounded-full ${bgColor}`}
+        type="button"
+        aria-label={`${type} ${table}`}
+        title={`${type.charAt(0).toUpperCase() + type.slice(1)} ${table}`}
+        className={`inline-flex items-center justify-center transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 ${buttonStyle}`}
         onClick={() => setOpen(true)}
       >
-        <Image src={`/${type}.png`} alt="" width={16} height={16} />
+        <ActionIcon type={type} />
+        {type === "create" && (
+          <span className="hidden sm:inline whitespace-nowrap">Add {table}</span>
+        )}
       </button>
       {open && (
-        <div className="w-screen h-screen absolute left-0 top-0 bg-black bg-opacity-60 z-50 flex items-center justify-center">
-          <div className="bg-white p-4 rounded-md relative w-[90%] md:w-[70%] lg:w-[60%] xl:w-[50%] 2xl:w-[40%]">
-            <Form />
-            <div
-              className="absolute top-4 right-4 cursor-pointer"
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 p-6 rounded-xl relative w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-xl">
+            {type === "delete" && id !== undefined ? (
+              <DeleteForm table={table} id={id} setOpen={setOpen} />
+            ) : (type === "create" || type === "update") && forms[table] ? (
+              forms[table](setOpen, type, data, relatedData)
+            ) : (
+              <div className="p-4 text-center text-sm text-slate-600 dark:text-slate-400">
+                Editing for {table} records is not configured yet.
+              </div>
+            )}
+            <button
+              type="button"
+              aria-label="Close modal"
+              className="absolute top-4 right-4 h-8 w-8 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
               onClick={() => setOpen(false)}
             >
-              <Image src="/close.png" alt="" width={14} height={14} />
-            </div>
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
           </div>
         </div>
       )}

@@ -1,15 +1,17 @@
+import ExportCsvButton from "@/components/ExportCsvButton";
 import FormContainer from "@/components/FormContainer";
 import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
+import { TableResetFilterButton, TableSortButton } from "@/components/TableControls";
 import TableSearch from "@/components/TableSearch";
 import prisma from "@/lib/prisma";
+import { getAuthSession } from "@/lib/auth";
+import { ITEM_PER_PAGE } from "@/lib/settings";
 import { Class, Prisma, Subject, Teacher } from "@prisma/client";
 import Image from "next/image";
 import Link from "next/link";
-import { ITEM_PER_PAGE } from "@/lib/settings";
-import { getAuthSession } from "@/lib/auth";
 
-type TeacherList = Teacher & { subjects: Subject[] } & { classes: Class[] };
+type TeacherList = Teacher & { subjects: Subject[]; classes: Class[] };
 
 const TeacherListPage = async ({
   searchParams,
@@ -18,111 +20,109 @@ const TeacherListPage = async ({
 }) => {
   const { sessionClaims } = await getAuthSession();
   const role = (sessionClaims?.metadata as { role?: string })?.role;
+
   const columns = [
-    {
-      header: "Info",
-      accessor: "info",
-    },
-    {
-      header: "Teacher ID",
-      accessor: "teacherId",
-      className: "hidden md:table-cell",
-    },
-    {
-      header: "Subjects",
-      accessor: "subjects",
-      className: "hidden md:table-cell",
-    },
-    {
-      header: "Classes",
-      accessor: "classes",
-      className: "hidden md:table-cell",
-    },
-    {
-      header: "Phone",
-      accessor: "phone",
-      className: "hidden lg:table-cell",
-    },
-    {
-      header: "Address",
-      accessor: "address",
-      className: "hidden lg:table-cell",
-    },
-    ...(role === "admin"
-      ? [
-          {
-            header: "Actions",
-            accessor: "action",
-          },
-        ]
-      : []),
+    { header: "Teacher", accessor: "info" },
+    { header: "Teacher ID", accessor: "teacherId", className: "hidden md:table-cell" },
+    { header: "Subjects", accessor: "subjects", className: "hidden md:table-cell" },
+    { header: "Classes", accessor: "classes", className: "hidden md:table-cell" },
+    { header: "Phone", accessor: "phone", className: "hidden lg:table-cell" },
+    { header: "Address", accessor: "address", className: "hidden lg:table-cell" },
+    { header: "Actions", accessor: "action" },
   ];
 
   const renderRow = (item: TeacherList) => (
     <tr
       key={item.id}
-      className="border-b border-gray-200 even:bg-slate-50 text-sm hover:bg-lamaPurpleLight"
+      className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"
     >
-      <td className="flex items-center gap-4 p-4">
-        <Image
-          src={item.img || "/noAvatar.png"}
-          alt=""
-          width={40}
-          height={40}
-          className="md:hidden xl:block w-10 h-10 rounded-full object-cover"
-        />
-        <div className="flex flex-col">
-          <h3 className="font-semibold">{item.name}</h3>
-          <p className="text-xs text-gray-500">{item?.email}</p>
+      <td className="py-3.5 pl-3 pr-2">
+        <div className="flex items-center gap-3">
+          <Image
+            src={item.img || "/noAvatar.png"}
+            alt={`${item.name} ${item.surname}`}
+            width={36}
+            height={36}
+            className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
+          />
+          <div className="min-w-0">
+            <p className="font-medium text-slate-900 dark:text-slate-100 truncate">
+              {item.name} {item.surname}
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+              {item.email || "-"}
+            </p>
+          </div>
         </div>
       </td>
-      <td className="hidden md:table-cell">{item.username}</td>
-      <td className="hidden md:table-cell">
-        {item.subjects.map((subject) => subject.name).join(",")}
+      <td className="hidden md:table-cell py-3.5 px-2 font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
+        {item.username}
       </td>
-      <td className="hidden md:table-cell">
-        {item.classes.map((classItem) => classItem.name).join(",")}
+      <td className="hidden md:table-cell py-3.5 px-2 max-w-[180px] truncate">
+        {item.subjects.map((subject) => subject.name).join(", ") || "-"}
       </td>
-      <td className="hidden md:table-cell">{item.phone}</td>
-      <td className="hidden md:table-cell">{item.address}</td>
-      <td>
+      <td className="hidden md:table-cell py-3.5 px-2 max-w-[140px] truncate">
+        {item.classes.map((classItem) => classItem.name).join(", ") || "-"}
+      </td>
+      <td className="hidden lg:table-cell py-3.5 px-2 tabular-nums">
+        {item.phone || "-"}
+      </td>
+      <td className="hidden lg:table-cell py-3.5 px-2 max-w-[200px] truncate">
+        {item.address || "-"}
+      </td>
+      <td className="py-3.5 pl-2 pr-3">
         <div className="flex items-center gap-2">
-          <Link href={`/list/teachers/${item.id}`}>
-            <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaSky">
-              <Image src="/view.png" alt="" width={16} height={16} />
-            </button>
+          <Link
+            href={`/list/teachers/${item.id}`}
+            aria-label={`View ${item.name} ${item.surname}`}
+            title="View teacher profile"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+          >
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
           </Link>
           {role === "admin" && (
-            // <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaPurple">
-            //   <Image src="/delete.png" alt="" width={16} height={16} />
-            // </button>
             <FormContainer table="teacher" type="delete" id={item.id} />
           )}
         </div>
       </td>
     </tr>
   );
-  const { page, ...queryParams } = searchParams;
 
-  const p = page ? parseInt(page) : 1;
-
-  // URL PARAMS CONDITION
+  const { page, sort, ...queryParams } = searchParams;
+  const parsedPage = page ? parseInt(page, 10) : 1;
+  const p = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   const query: Prisma.TeacherWhereInput = {};
 
   if (queryParams) {
     for (const [key, value] of Object.entries(queryParams)) {
-      if (value !== undefined) {
+      if (value !== undefined && value !== "") {
         switch (key) {
-          case "classId":
-            query.lessons = {
-              some: {
-                classId: parseInt(value),
-              },
-            };
+          case "classId": {
+            const classId = parseInt(value, 10);
+            if (!Number.isNaN(classId)) {
+              query.lessons = { some: { classId } };
+            }
             break;
+          }
           case "search":
-            query.name = { contains: value, mode: "insensitive" };
+            query.OR = [
+              { name: { contains: value, mode: "insensitive" } },
+              { surname: { contains: value, mode: "insensitive" } },
+              { username: { contains: value, mode: "insensitive" } },
+            ];
             break;
           default:
             break;
@@ -131,13 +131,15 @@ const TeacherListPage = async ({
     }
   }
 
+  const orderBy: Prisma.TeacherOrderByWithRelationInput = {
+    name: sort === "desc" ? "desc" : "asc",
+  };
+
   const [data, count] = await prisma.$transaction([
     prisma.teacher.findMany({
       where: query,
-      include: {
-        subjects: true,
-        classes: true,
-      },
+      include: { subjects: true, classes: true },
+      orderBy,
       take: ITEM_PER_PAGE,
       skip: ITEM_PER_PAGE * (p - 1),
     }),
@@ -145,29 +147,28 @@ const TeacherListPage = async ({
   ]);
 
   return (
-    <div className="bg-white p-4 rounded-md flex-1 m-4 mt-0">
-      {/* TOP */}
-      <div className="flex items-center justify-between">
-        <h1 className="hidden md:block text-lg font-semibold">All Teachers</h1>
-        <div className="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
-          <TableSearch />
-          <div className="flex items-center gap-4 self-end">
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              <Image src="/filter.png" alt="" width={14} height={14} />
-            </button>
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              <Image src="/sort.png" alt="" width={14} height={14} />
-            </button>
-            {role === "admin" && (
-              <FormContainer table="teacher" type="create" />
-            )}
+    <div className="p-4 lg:p-6">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+              All Teachers
+            </h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+              {count} faculty member{count === 1 ? "" : "s"}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <TableSearch />
+            <ExportCsvButton entity="teachers" label="Export CSV" />
+            <TableResetFilterButton />
+            <TableSortButton />
+            {role === "admin" && <FormContainer table="teacher" type="create" />}
           </div>
         </div>
+        <Table columns={columns} renderRow={renderRow} data={data} />
+        <Pagination page={p} count={count} />
       </div>
-      {/* LIST */}
-      <Table columns={columns} renderRow={renderRow} data={data} />
-      {/* PAGINATION */}
-      <Pagination page={p} count={count} />
     </div>
   );
 };

@@ -14,9 +14,11 @@ const StudentAttendanceCard = async ({ id }: { id: string }) => {
   const presentDays = attendance.filter((day) => day.present).length;
   const percentage = totalDays > 0 ? Math.round((presentDays / totalDays) * 100) : null;
   return (
-    <div className="">
-      <h1 className="text-xl font-semibold">{percentage ?? "-"}%</h1>
-      <span className="text-sm text-gray-400">Attendance</span>
+    <div>
+      <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+        {percentage ?? "-"}%
+      </h2>
+      <span className="text-xs text-slate-500 dark:text-slate-400">Attendance</span>
     </div>
   );
 };

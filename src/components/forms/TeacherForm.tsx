@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import InputField from "../InputField";
-import Image from "next/image";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { teacherSchema, TeacherSchema } from "@/lib/formValidationSchemas";
 import { useFormState } from "react-dom";
@@ -11,6 +10,9 @@ import { createTeacher, updateTeacher } from "@/lib/actions";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { CldUploadWidget } from "next-cloudinary";
+
+const selectClass =
+  "h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 w-full";
 
 const TeacherForm = ({
   type,
@@ -42,7 +44,6 @@ const TeacherForm = ({
   );
 
   const onSubmit = handleSubmit((data) => {
-    console.log(data);
     formAction({ ...data, img: img?.secure_url });
   });
 
@@ -56,14 +57,14 @@ const TeacherForm = ({
     }
   }, [state, router, type, setOpen]);
 
-  const { subjects } = relatedData;
+  const { subjects = [] } = relatedData || {};
 
   return (
-    <form className="flex flex-col gap-8" onSubmit={onSubmit}>
-      <h1 className="text-xl font-semibold">
-        {type === "create" ? "Create a new teacher" : "Update the teacher"}
-      </h1>
-      <span className="text-xs text-gray-400 font-medium">
+    <form className="flex flex-col gap-6" onSubmit={onSubmit}>
+      <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+        {type === "create" ? "Create a new teacher" : "Update teacher"}
+      </h2>
+      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
         Authentication Information
       </span>
       <div className="flex justify-between flex-wrap gap-4">
@@ -90,7 +91,7 @@ const TeacherForm = ({
           error={errors?.password}
         />
       </div>
-      <span className="text-xs text-gray-400 font-medium">
+      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
         Personal Information
       </span>
       <div className="flex justify-between flex-wrap gap-4">
@@ -132,7 +133,11 @@ const TeacherForm = ({
         <InputField
           label="Birthday"
           name="birthday"
-          defaultValue={data?.birthday.toISOString().split("T")[0]}
+          defaultValue={
+            data?.birthday
+              ? new Date(data.birthday).toISOString().split("T")[0]
+              : undefined
+          }
           register={register}
           error={errors.birthday}
           type="date"
@@ -147,10 +152,12 @@ const TeacherForm = ({
             hidden
           />
         )}
-        <div className="flex flex-col gap-2 w-full md:w-1/4">
-          <label className="text-xs text-gray-500">Sex</label>
+        <div className="flex flex-col gap-1.5 w-full md:w-[31%]">
+          <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            Sex
+          </label>
           <select
-            className="ring-[1.5px] ring-gray-300 p-2 rounded-md text-sm w-full"
+            className={selectClass}
             {...register("sex")}
             defaultValue={data?.sex}
           >
@@ -158,18 +165,24 @@ const TeacherForm = ({
             <option value="FEMALE">Female</option>
           </select>
           {errors.sex?.message && (
-            <p className="text-xs text-red-400">
+            <p className="text-xs text-red-600 dark:text-red-400">
               {errors.sex.message.toString()}
             </p>
           )}
         </div>
-        <div className="flex flex-col gap-2 w-full md:w-1/4">
-          <label className="text-xs text-gray-500">Subjects</label>
+        <div className="flex flex-col gap-1.5 w-full md:w-[31%]">
+          <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            Subjects
+          </label>
           <select
             multiple
-            className="ring-[1.5px] ring-gray-300 p-2 rounded-md text-sm w-full"
+            className="min-h-[92px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-2 text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 w-full"
             {...register("subjects")}
-            defaultValue={data?.subjects}
+            defaultValue={
+              Array.isArray(data?.subjects)
+                ? data.subjects.map((s: any) => String(s?.id ?? s))
+                : undefined
+            }
           >
             {subjects.map((subject: { id: number; name: string }) => (
               <option value={subject.id} key={subject.id}>
@@ -178,55 +191,59 @@ const TeacherForm = ({
             ))}
           </select>
           {errors.subjects?.message && (
-            <p className="text-xs text-red-400">
+            <p className="text-xs text-red-600 dark:text-red-400">
               {errors.subjects.message.toString()}
             </p>
           )}
         </div>
-        {process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ? (
-          <CldUploadWidget
-            uploadPreset="school"
-            onSuccess={(result, { widget }) => {
-              setImg(result.info);
-              widget.close();
-            }}
-          >
-            {({ open }) => {
-              return (
-                <div
-                  className="text-xs text-gray-500 flex items-center gap-2 cursor-pointer"
+        <div className="w-full">
+          {process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ? (
+            <CldUploadWidget
+              uploadPreset="school"
+              onSuccess={(result, { widget }) => {
+                setImg(result.info);
+                widget.close();
+              }}
+            >
+              {({ open }) => (
+                <button
+                  type="button"
+                  className="w-fit h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                   onClick={() => open()}
                 >
-                  <Image src="/upload.png" alt="" width={28} height={28} />
-                  <span>Upload a photo</span>
-                </div>
-              );
-            }}
-          </CldUploadWidget>
-        ) : (
-          <label className="text-xs text-gray-500 flex items-center gap-2 cursor-pointer">
-            <Image src="/upload.png" alt="" width={28} height={28} />
-            <span>{img ? "Photo selected" : "Upload a photo"}</span>
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = () => setImg({ secure_url: reader.result });
-                reader.readAsDataURL(file);
-              }}
-            />
-          </label>
-        )}
+                  <span>Upload photo</span>
+                </button>
+              )}
+            </CldUploadWidget>
+          ) : (
+            <label className="w-fit h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <span>{img ? "Photo selected" : "Upload photo"}</span>
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = () => setImg({ secure_url: reader.result });
+                  reader.readAsDataURL(file);
+                }}
+              />
+            </label>
+          )}
+        </div>
       </div>
       {state.error && (
-        <span className="text-red-500">Something went wrong!</span>
+        <span className="text-sm text-red-600 dark:text-red-400">
+          Something went wrong!
+        </span>
       )}
-      <button className="bg-blue-400 text-white p-2 rounded-md">
-        {type === "create" ? "Create" : "Update"}
+      <button
+        type="submit"
+        className="h-10 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 text-sm font-medium hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
+      >
+        {type === "create" ? "Create Teacher" : "Save Changes"}
       </button>
     </form>
   );

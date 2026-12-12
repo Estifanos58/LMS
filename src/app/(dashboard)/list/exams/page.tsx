@@ -1,19 +1,20 @@
+import ExportCsvButton from "@/components/ExportCsvButton";
 import FormContainer from "@/components/FormContainer";
 import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
+import { TableResetFilterButton, TableSortButton } from "@/components/TableControls";
 import TableSearch from "@/components/TableSearch";
 import prisma from "@/lib/prisma";
-import { ITEM_PER_PAGE } from "@/lib/settings";
-import { Class, Exam, Prisma, Subject, Teacher } from "@prisma/client";
-import Image from "next/image";
 import { getAuthSession } from "@/lib/auth";
+import { ITEM_PER_PAGE } from "@/lib/settings";
+import { Exam, Prisma } from "@prisma/client";
 
 type ExamList = Exam & {
   lesson: {
-    subject: Subject;
-    class: Class;
-    teacher: Teacher;
-  };
+    subject: { name: string } | null;
+    class: { name: string } | null;
+    teacher: { name: string; surname: string } | null;
+  } | null;
 };
 
 const ExamListPage = async ({
@@ -21,88 +22,84 @@ const ExamListPage = async ({
 }: {
   searchParams: { [key: string]: string | undefined };
 }) => {
+  const { userId, sessionClaims } = await getAuthSession();
+  const role = (sessionClaims?.metadata as { role?: string })?.role;
+  const currentUserId = userId;
 
-const { userId, sessionClaims } = await getAuthSession();
-const role = (sessionClaims?.metadata as { role?: string })?.role;
-const currentUserId = userId;
+  const canModify = role === "admin" || role === "teacher";
 
+  const columns = [
+    { header: "Subject / Exam", accessor: "name" },
+    { header: "Class", accessor: "class" },
+    { header: "Teacher", accessor: "teacher", className: "hidden md:table-cell" },
+    { header: "Date", accessor: "date", className: "hidden md:table-cell" },
+    ...(canModify ? [{ header: "Actions", accessor: "action" }] : []),
+  ];
 
-const columns = [
-  {
-    header: "Subject Name",
-    accessor: "name",
-  },
-  {
-    header: "Class",
-    accessor: "class",
-  },
-  {
-    header: "Teacher",
-    accessor: "teacher",
-    className: "hidden md:table-cell",
-  },
-  {
-    header: "Date",
-    accessor: "date",
-    className: "hidden md:table-cell",
-  },
-  ...(role === "admin" || role === "teacher"
-    ? [
-        {
-          header: "Actions",
-          accessor: "action",
-        },
-      ]
-    : []),
-];
-
-const renderRow = (item: ExamList) => (
-  <tr
-    key={item.id}
-    className="border-b border-gray-200 even:bg-slate-50 text-sm hover:bg-lamaPurpleLight"
-  >
-    <td className="flex items-center gap-4 p-4">{item.lesson.subject.name}</td>
-    <td>{item.lesson.class.name}</td>
-    <td className="hidden md:table-cell">
-      {item.lesson.teacher.name + " " + item.lesson.teacher.surname}
-    </td>
-    <td className="hidden md:table-cell">
-      {new Intl.DateTimeFormat("en-US").format(item.startTime)}
-    </td>
-    <td>
-      <div className="flex items-center gap-2">
-        {(role === "admin" || role === "teacher") && (
-          <>
+  const renderRow = (item: ExamList) => (
+    <tr
+      key={item.id}
+      className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"
+    >
+      <td className="py-3.5 pl-3 pr-2">
+        <div className="flex flex-col">
+          <span className="font-medium text-slate-900 dark:text-slate-100">
+            {item.lesson?.subject?.name || item.title}
+          </span>
+          {item.lesson?.subject?.name && item.title && (
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              {item.title}
+            </span>
+          )}
+        </div>
+      </td>
+      <td className="py-3.5 px-2">{item.lesson?.class?.name || "-"}</td>
+      <td className="hidden md:table-cell py-3.5 px-2">
+        {item.lesson?.teacher
+          ? `${item.lesson.teacher.name} ${item.lesson.teacher.surname}`
+          : "-"}
+      </td>
+      <td className="hidden md:table-cell py-3.5 px-2 tabular-nums">
+        {new Intl.DateTimeFormat("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }).format(item.startTime)}
+      </td>
+      {canModify && (
+        <td className="py-3.5 pl-2 pr-3">
+          <div className="flex items-center gap-2">
             <FormContainer table="exam" type="update" data={item} />
             <FormContainer table="exam" type="delete" id={item.id} />
-          </>
-        )}
-      </div>
-    </td>
-  </tr>
-);
+          </div>
+        </td>
+      )}
+    </tr>
+  );
 
-  const { page, ...queryParams } = searchParams;
-
-  const p = page ? parseInt(page) : 1;
-
-  // URL PARAMS CONDITION
+  const { page, sort, ...queryParams } = searchParams;
+  const parsedPage = page ? parseInt(page, 10) : 1;
+  const p = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   const query: Prisma.ExamWhereInput = {};
+  const lessonFilter: Prisma.LessonWhereInput = {};
 
-  query.lesson = {};
   if (queryParams) {
     for (const [key, value] of Object.entries(queryParams)) {
-      if (value !== undefined) {
+      if (value !== undefined && value !== "") {
         switch (key) {
-          case "classId":
-            query.lesson.classId = parseInt(value);
+          case "classId": {
+            const classId = parseInt(value, 10);
+            if (!Number.isNaN(classId)) {
+              lessonFilter.classId = classId;
+            }
             break;
+          }
           case "teacherId":
-            query.lesson.teacherId = value;
+            lessonFilter.teacherId = value;
             break;
           case "search":
-            query.lesson.subject = {
+            lessonFilter.subject = {
               name: { contains: value, mode: "insensitive" },
             };
             break;
@@ -113,36 +110,33 @@ const renderRow = (item: ExamList) => (
     }
   }
 
-  // ROLE CONDITIONS
-
   switch (role) {
     case "admin":
       break;
     case "teacher":
-      query.lesson.teacherId = currentUserId!;
+      if (currentUserId) lessonFilter.teacherId = currentUserId;
       break;
     case "student":
-      query.lesson.class = {
-        students: {
-          some: {
-            id: currentUserId!,
-          },
-        },
-      };
+      if (currentUserId) {
+        lessonFilter.class = { students: { some: { id: currentUserId } } };
+      }
       break;
     case "parent":
-      query.lesson.class = {
-        students: {
-          some: {
-            parentId: currentUserId!,
-          },
-        },
-      };
+      if (currentUserId) {
+        lessonFilter.class = { students: { some: { parentId: currentUserId } } };
+      }
       break;
-
     default:
       break;
   }
+
+  if (Object.keys(lessonFilter).length > 0) {
+    query.lesson = lessonFilter;
+  }
+
+  const orderBy: Prisma.ExamOrderByWithRelationInput = {
+    startTime: sort === "desc" ? "desc" : "asc",
+  };
 
   const [data, count] = await prisma.$transaction([
     prisma.exam.findMany({
@@ -156,6 +150,7 @@ const renderRow = (item: ExamList) => (
           },
         },
       },
+      orderBy,
       take: ITEM_PER_PAGE,
       skip: ITEM_PER_PAGE * (p - 1),
     }),
@@ -163,29 +158,28 @@ const renderRow = (item: ExamList) => (
   ]);
 
   return (
-    <div className="bg-white p-4 rounded-md flex-1 m-4 mt-0">
-      {/* TOP */}
-      <div className="flex items-center justify-between">
-        <h1 className="hidden md:block text-lg font-semibold">All Exams</h1>
-        <div className="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
-          <TableSearch />
-          <div className="flex items-center gap-4 self-end">
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              <Image src="/filter.png" alt="" width={14} height={14} />
-            </button>
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              <Image src="/sort.png" alt="" width={14} height={14} />
-            </button>
-            {(role === "admin" || role === "teacher") && (
-              <FormContainer table="exam" type="create" />
-            )}
+    <div className="p-4 lg:p-6">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+              All Exams
+            </h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+              {count} scheduled exam{count === 1 ? "" : "s"}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <TableSearch />
+            <ExportCsvButton entity="exams" label="Export CSV" />
+            <TableResetFilterButton />
+            <TableSortButton />
+            {canModify && <FormContainer table="exam" type="create" />}
           </div>
         </div>
+        <Table columns={columns} renderRow={renderRow} data={data} />
+        <Pagination page={p} count={count} />
       </div>
-      {/* LIST */}
-      <Table columns={columns} renderRow={renderRow} data={data} />
-      {/* PAGINATION */}
-      <Pagination page={p} count={count} />
     </div>
   );
 };

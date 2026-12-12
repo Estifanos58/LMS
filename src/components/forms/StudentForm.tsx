@@ -3,24 +3,16 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import InputField from "../InputField";
-import Image from "next/image";
+import { studentSchema, StudentSchema } from "@/lib/formValidationSchemas";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import {
-  studentSchema,
-  StudentSchema,
-  teacherSchema,
-  TeacherSchema,
-} from "@/lib/formValidationSchemas";
 import { useFormState } from "react-dom";
-import {
-  createStudent,
-  createTeacher,
-  updateStudent,
-  updateTeacher,
-} from "@/lib/actions";
+import { createStudent, updateStudent } from "@/lib/actions";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { CldUploadWidget } from "next-cloudinary";
+
+const selectClass =
+  "h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 w-full";
 
 const StudentForm = ({
   type,
@@ -52,8 +44,6 @@ const StudentForm = ({
   );
 
   const onSubmit = handleSubmit((data) => {
-    console.log("hello");
-    console.log(data);
     formAction({ ...data, img: img?.secure_url });
   });
 
@@ -67,14 +57,14 @@ const StudentForm = ({
     }
   }, [state, router, type, setOpen]);
 
-  const { grades, classes } = relatedData;
+  const { grades = [], classes = [] } = relatedData || {};
 
   return (
-    <form className="flex flex-col gap-8" onSubmit={onSubmit}>
-      <h1 className="text-xl font-semibold">
-        {type === "create" ? "Create a new student" : "Update the student"}
-      </h1>
-      <span className="text-xs text-gray-400 font-medium">
+    <form className="flex flex-col gap-6" onSubmit={onSubmit}>
+      <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+        {type === "create" ? "Create a new student" : "Update student"}
+      </h2>
+      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
         Authentication Information
       </span>
       <div className="flex justify-between flex-wrap gap-4">
@@ -101,7 +91,7 @@ const StudentForm = ({
           error={errors?.password}
         />
       </div>
-      <span className="text-xs text-gray-400 font-medium">
+      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
         Personal Information
       </span>
       {process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ? (
@@ -112,22 +102,19 @@ const StudentForm = ({
             widget.close();
           }}
         >
-          {({ open }) => {
-            return (
-              <div
-                className="text-xs text-gray-500 flex items-center gap-2 cursor-pointer"
-                onClick={() => open()}
-              >
-                <Image src="/upload.png" alt="" width={28} height={28} />
-                <span>Upload a photo</span>
-              </div>
-            );
-          }}
+          {({ open }) => (
+            <button
+              type="button"
+              className="w-fit h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              onClick={() => open()}
+            >
+              <span>Upload photo</span>
+            </button>
+          )}
         </CldUploadWidget>
       ) : (
-        <label className="text-xs text-gray-500 flex items-center gap-2 cursor-pointer">
-          <Image src="/upload.png" alt="" width={28} height={28} />
-          <span>{img ? "Photo selected" : "Upload a photo"}</span>
+        <label className="w-fit h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <span>{img ? "Photo selected" : "Upload photo"}</span>
           <input
             type="file"
             accept="image/*"
@@ -181,7 +168,11 @@ const StudentForm = ({
         <InputField
           label="Birthday"
           name="birthday"
-          defaultValue={data?.birthday.toISOString().split("T")[0]}
+          defaultValue={
+            data?.birthday
+              ? new Date(data.birthday).toISOString().split("T")[0]
+              : undefined
+          }
           register={register}
           error={errors.birthday}
           type="date"
@@ -203,10 +194,12 @@ const StudentForm = ({
             hidden
           />
         )}
-        <div className="flex flex-col gap-2 w-full md:w-1/4">
-          <label className="text-xs text-gray-500">Sex</label>
+        <div className="flex flex-col gap-1.5 w-full md:w-[31%]">
+          <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            Sex
+          </label>
           <select
-            className="ring-[1.5px] ring-gray-300 p-2 rounded-md text-sm w-full"
+            className={selectClass}
             {...register("sex")}
             defaultValue={data?.sex}
           >
@@ -214,34 +207,38 @@ const StudentForm = ({
             <option value="FEMALE">Female</option>
           </select>
           {errors.sex?.message && (
-            <p className="text-xs text-red-400">
+            <p className="text-xs text-red-600 dark:text-red-400">
               {errors.sex.message.toString()}
             </p>
           )}
         </div>
-        <div className="flex flex-col gap-2 w-full md:w-1/4">
-          <label className="text-xs text-gray-500">Grade</label>
+        <div className="flex flex-col gap-1.5 w-full md:w-[31%]">
+          <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            Grade
+          </label>
           <select
-            className="ring-[1.5px] ring-gray-300 p-2 rounded-md text-sm w-full"
+            className={selectClass}
             {...register("gradeId")}
             defaultValue={data?.gradeId}
           >
             {grades.map((grade: { id: number; level: number }) => (
               <option value={grade.id} key={grade.id}>
-                {grade.level}
+                Grade {grade.level}
               </option>
             ))}
           </select>
           {errors.gradeId?.message && (
-            <p className="text-xs text-red-400">
+            <p className="text-xs text-red-600 dark:text-red-400">
               {errors.gradeId.message.toString()}
             </p>
           )}
         </div>
-        <div className="flex flex-col gap-2 w-full md:w-1/4">
-          <label className="text-xs text-gray-500">Class</label>
+        <div className="flex flex-col gap-1.5 w-full md:w-[31%]">
+          <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            Class
+          </label>
           <select
-            className="ring-[1.5px] ring-gray-300 p-2 rounded-md text-sm w-full"
+            className={selectClass}
             {...register("classId")}
             defaultValue={data?.classId}
           >
@@ -261,17 +258,22 @@ const StudentForm = ({
             )}
           </select>
           {errors.classId?.message && (
-            <p className="text-xs text-red-400">
+            <p className="text-xs text-red-600 dark:text-red-400">
               {errors.classId.message.toString()}
             </p>
           )}
         </div>
       </div>
       {state.error && (
-        <span className="text-red-500">Something went wrong!</span>
+        <span className="text-sm text-red-600 dark:text-red-400">
+          Something went wrong!
+        </span>
       )}
-      <button type="submit" className="bg-blue-400 text-white p-2 rounded-md">
-        {type === "create" ? "Create" : "Update"}
+      <button
+        type="submit"
+        className="h-10 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 text-sm font-medium hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
+      >
+        {type === "create" ? "Create Student" : "Save Changes"}
       </button>
     </form>
   );

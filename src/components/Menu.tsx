@@ -1,91 +1,95 @@
 import { getCurrentUser } from "@/lib/auth";
-import Image from "next/image";
-import Link from "next/link";
+import MenuLink, { MenuIconKey } from "./MenuLink";
 
-const menuItems = [
+const getMenuSections = (
+  role: string
+): {
+  title: string;
+  items: { icon: MenuIconKey; label: string; href: string; visible: string[] }[];
+}[] => [
   {
-    title: "MENU",
+    title: "Workspace",
     items: [
       {
-        icon: "/home.png",
-        label: "Home",
-        href: "/",
+        icon: "home",
+        label: "Overview",
+        href: `/${role || "admin"}`,
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/teacher.png",
+        icon: "teacher",
         label: "Teachers",
         href: "/list/teachers",
         visible: ["admin", "teacher"],
       },
       {
-        icon: "/student.png",
+        icon: "student",
         label: "Students",
         href: "/list/students",
         visible: ["admin", "teacher"],
       },
       {
-        icon: "/parent.png",
+        icon: "parent",
         label: "Parents",
         href: "/list/parents",
         visible: ["admin", "teacher"],
       },
       {
-        icon: "/subject.png",
+        icon: "subject",
         label: "Subjects",
         href: "/list/subjects",
         visible: ["admin"],
       },
       {
-        icon: "/class.png",
+        icon: "class",
         label: "Classes",
         href: "/list/classes",
         visible: ["admin", "teacher"],
       },
       {
-        icon: "/lesson.png",
+        icon: "lesson",
         label: "Lessons",
         href: "/list/lessons",
         visible: ["admin", "teacher"],
       },
       {
-        icon: "/exam.png",
+        icon: "exam",
         label: "Exams",
         href: "/list/exams",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/assignment.png",
+        icon: "assignment",
         label: "Assignments",
         href: "/list/assignments",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/result.png",
+        icon: "result",
         label: "Results",
         href: "/list/results",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/attendance.png",
+        icon: "attendance",
         label: "Attendance",
         href: "/list/attendance",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/calendar.png",
+        icon: "calendar",
         label: "Events",
         href: "/list/events",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/message.png",
+        icon: "message",
         label: "Messages",
         href: "/list/messages",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/announcement.png",
+        icon: "announcement",
         label: "Announcements",
         href: "/list/announcements",
         visible: ["admin", "teacher", "student", "parent"],
@@ -93,23 +97,23 @@ const menuItems = [
     ],
   },
   {
-    title: "OTHER",
+    title: "Account",
     items: [
       {
-        icon: "/profile.png",
+        icon: "profile",
         label: "Profile",
         href: "/profile",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/setting.png",
+        icon: "setting",
         label: "Settings",
         href: "/settings",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/logout.png",
-        label: "Logout",
+        icon: "logout",
+        label: "Sign out",
         href: "/logout",
         visible: ["admin", "teacher", "student", "parent"],
       },
@@ -119,31 +123,32 @@ const menuItems = [
 
 const Menu = async () => {
   const user = await getCurrentUser();
-  const role = user?.publicMetadata.role as string;
+  const role = (user?.publicMetadata.role as string) || "admin";
+  const sections = getMenuSections(role);
+
   return (
-    <div className="mt-4 text-sm">
-      {menuItems.map((i) => (
-        <div className="flex flex-col gap-2" key={i.title}>
-          <span className="hidden lg:block text-gray-400 font-light my-4">
-            {i.title}
+    <nav aria-label="Sidebar navigation" className="mt-5 flex flex-col gap-5 text-sm">
+      {sections.map((section) => (
+        <div className="flex flex-col gap-1" key={section.title}>
+          <span className="hidden lg:block px-2.5 text-xs font-medium text-slate-400 dark:text-slate-500 mb-1">
+            {section.title}
           </span>
-          {i.items.map((item) => {
+          {section.items.map((item) => {
             if (item.visible.includes(role)) {
               return (
-                <Link
-                  href={item.href}
+                <MenuLink
                   key={item.label}
-                  className="flex items-center justify-center lg:justify-start gap-4 text-gray-500 py-2 md:px-2 rounded-md hover:bg-lamaSkyLight"
-                >
-                  <Image src={item.icon} alt="" width={20} height={20} />
-                  <span className="hidden lg:block">{item.label}</span>
-                </Link>
+                  href={item.href}
+                  icon={item.icon}
+                  label={item.label}
+                />
               );
             }
+            return null;
           })}
         </div>
       ))}
-    </div>
+    </nav>
   );
 };
 

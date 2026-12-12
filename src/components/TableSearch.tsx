@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 const TableSearch = () => {
@@ -24,13 +23,26 @@ const TableSearch = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full md:w-auto flex items-center gap-2 text-xs rounded-full ring-[1.5px] ring-gray-300 px-2"
+      className="w-full md:w-auto flex items-center gap-2 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:border-slate-400 dark:focus-within:border-slate-500 transition-colors duration-150"
     >
-      <Image src="/search.png" alt="" width={14} height={14} />
+      <svg
+        className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
       <input
-        type="text"
-        placeholder="Search..."
-        className="w-[200px] p-2 bg-transparent outline-none"
+        type="search"
+        placeholder="Search directory..."
+        aria-label="Search directory"
+        className="w-full md:w-52 bg-transparent text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
       />
     </form>
   );

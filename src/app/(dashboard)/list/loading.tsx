@@ -1,23 +1,21 @@
 const Loading = () => {
   return (
-    <div className="p-8 animate-pulse">
-      <div className=" rounded-lg overflow-hidden shadow-md">
-        <div className="p-8 bg-gray-200 flex space-x-32">
-          <div className="h-6 bg-gray-300 rounded w-1/6"></div>
-          <div className="h-6 bg-gray-300 rounded w-2/6"></div>
-          <div className="h-6 bg-gray-300 rounded w-1/6"></div>
-          <div className="h-6 bg-gray-300 rounded w-1/6"></div>
+    <div className="p-4 lg:p-6 animate-pulse">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+          <div className="h-6 bg-slate-200 dark:bg-slate-800 rounded-md w-40" />
+          <div className="flex items-center gap-2">
+            <div className="h-9 bg-slate-200 dark:bg-slate-800 rounded-lg w-48" />
+            <div className="h-9 bg-slate-200 dark:bg-slate-800 rounded-lg w-28" />
+          </div>
         </div>
-        <div className="p-4">
-          {[...Array(10)].map((_, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-between mb-4 py-2 mt-4"
-            >
-              <div className="h-8 bg-gray-200 rounded w-1/6 mr-2"></div>
-              <div className="h-8 bg-gray-200 rounded w-2/6 mr-2"></div>
-              <div className="h-8 bg-gray-200 rounded w-1/6 mr-2"></div>
-              <div className="h-8 bg-gray-200 rounded w-1/6"></div>
+        <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+          {[...Array(8)].map((_, index) => (
+            <div key={index} className="flex items-center justify-between py-4 gap-4">
+              <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/4" />
+              <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/4" />
+              <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/6" />
+              <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-16" />
             </div>
           ))}
         </div>

@@ -1,12 +1,13 @@
+import ExportCsvButton from "@/components/ExportCsvButton";
 import FormContainer from "@/components/FormContainer";
 import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
+import { TableResetFilterButton, TableSortButton } from "@/components/TableControls";
 import TableSearch from "@/components/TableSearch";
 import prisma from "@/lib/prisma";
+import { getAuthSession } from "@/lib/auth";
 import { ITEM_PER_PAGE } from "@/lib/settings";
 import { Prisma, Subject, Teacher } from "@prisma/client";
-import Image from "next/image";
-import { getAuthSession } from "@/lib/auth";
 
 type SubjectList = Subject & { teachers: Teacher[] };
 
@@ -19,54 +20,42 @@ const SubjectListPage = async ({
   const role = (sessionClaims?.metadata as { role?: string })?.role;
 
   const columns = [
-    {
-      header: "Subject Name",
-      accessor: "name",
-    },
-    {
-      header: "Teachers",
-      accessor: "teachers",
-      className: "hidden md:table-cell",
-    },
-    {
-      header: "Actions",
-      accessor: "action",
-    },
+    { header: "Subject Name", accessor: "name" },
+    { header: "Teachers", accessor: "teachers", className: "hidden md:table-cell" },
+    ...(role === "admin" ? [{ header: "Actions", accessor: "action" }] : []),
   ];
 
   const renderRow = (item: SubjectList) => (
     <tr
       key={item.id}
-      className="border-b border-gray-200 even:bg-slate-50 text-sm hover:bg-lamaPurpleLight"
+      className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"
     >
-      <td className="flex items-center gap-4 p-4">{item.name}</td>
-      <td className="hidden md:table-cell">
-        {item.teachers.map((teacher) => teacher.name).join(",")}
+      <td className="py-3.5 pl-3 pr-2 font-medium text-slate-900 dark:text-slate-100">
+        {item.name}
       </td>
-      <td>
-        <div className="flex items-center gap-2">
-          {role === "admin" && (
-            <>
-              <FormContainer table="subject" type="update" data={item} />
-              <FormContainer table="subject" type="delete" id={item.id} />
-            </>
-          )}
-        </div>
+      <td className="hidden md:table-cell py-3.5 px-2">
+        {item.teachers.map((teacher) => `${teacher.name} ${teacher.surname}`).join(", ") || "-"}
       </td>
+      {role === "admin" && (
+        <td className="py-3.5 pl-2 pr-3">
+          <div className="flex items-center gap-2">
+            <FormContainer table="subject" type="update" data={item} />
+            <FormContainer table="subject" type="delete" id={item.id} />
+          </div>
+        </td>
+      )}
     </tr>
   );
 
-  const { page, ...queryParams } = searchParams;
-
-  const p = page ? parseInt(page) : 1;
-
-  // URL PARAMS CONDITION
+  const { page, sort, ...queryParams } = searchParams;
+  const parsedPage = page ? parseInt(page, 10) : 1;
+  const p = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   const query: Prisma.SubjectWhereInput = {};
 
   if (queryParams) {
     for (const [key, value] of Object.entries(queryParams)) {
-      if (value !== undefined) {
+      if (value !== undefined && value !== "") {
         switch (key) {
           case "search":
             query.name = { contains: value, mode: "insensitive" };
@@ -78,12 +67,15 @@ const SubjectListPage = async ({
     }
   }
 
+  const orderBy: Prisma.SubjectOrderByWithRelationInput = {
+    name: sort === "desc" ? "desc" : "asc",
+  };
+
   const [data, count] = await prisma.$transaction([
     prisma.subject.findMany({
       where: query,
-      include: {
-        teachers: true,
-      },
+      include: { teachers: true },
+      orderBy,
       take: ITEM_PER_PAGE,
       skip: ITEM_PER_PAGE * (p - 1),
     }),
@@ -91,29 +83,28 @@ const SubjectListPage = async ({
   ]);
 
   return (
-    <div className="bg-white p-4 rounded-md flex-1 m-4 mt-0">
-      {/* TOP */}
-      <div className="flex items-center justify-between">
-        <h1 className="hidden md:block text-lg font-semibold">All Subjects</h1>
-        <div className="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
-          <TableSearch />
-          <div className="flex items-center gap-4 self-end">
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              <Image src="/filter.png" alt="" width={14} height={14} />
-            </button>
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              <Image src="/sort.png" alt="" width={14} height={14} />
-            </button>
-            {role === "admin" && (
-              <FormContainer table="subject" type="create" />
-            )}
+    <div className="p-4 lg:p-6">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+              All Subjects
+            </h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+              {count} curriculum subject{count === 1 ? "" : "s"}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <TableSearch />
+            <ExportCsvButton entity="subjects" label="Export CSV" />
+            <TableResetFilterButton />
+            <TableSortButton />
+            {role === "admin" && <FormContainer table="subject" type="create" />}
           </div>
         </div>
+        <Table columns={columns} renderRow={renderRow} data={data} />
+        <Pagination page={p} count={count} />
       </div>
-      {/* LIST */}
-      <Table columns={columns} renderRow={renderRow} data={data} />
-      {/* PAGINATION */}
-      <Pagination page={p} count={count} />
     </div>
   );
 };

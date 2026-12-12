@@ -38,6 +38,9 @@ const REGISTER_ROLES: {
   { role: "admin", label: "Admin" },
 ];
 
+const inputClass =
+  "min-h-[44px] w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:border-slate-900 dark:focus-visible:border-slate-400";
+
 const ClerkRegisterView = () => {
   const [role, setRole] = useState<"student" | "teacher" | "parent" | "admin">(
     "student"
@@ -61,10 +64,10 @@ const ClerkRegisterView = () => {
       highlights={REGISTER_HIGHLIGHTS}
     >
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
           Create your account
         </h1>
-        <p className="mt-1.5 text-sm text-slate-500">
+        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
           Set up your profile to enter the Kaldis Academy portal.
         </p>
       </div>
@@ -73,11 +76,13 @@ const ClerkRegisterView = () => {
         <SignUp.Step name="start" className="mt-6 flex flex-col gap-4">
           {/* Account Type Segmented Control */}
           <div className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium text-slate-700">Account Role</span>
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+              Account Role
+            </span>
             <div
               role="radiogroup"
               aria-label="Account role"
-              className="grid grid-cols-4 gap-1 p-1 bg-slate-100 rounded-lg"
+              className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg"
             >
               {REGISTER_ROLES.map((item) => {
                 const active = role === item.role;
@@ -91,10 +96,10 @@ const ClerkRegisterView = () => {
                       setRole(item.role);
                       if (localError) setLocalError(null);
                     }}
-                    className={`min-h-[40px] rounded-md text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
+                    className={`min-h-[40px] rounded-md text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 ${
                       active
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
+                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
                     }`}
                   >
                     {item.label}
@@ -104,14 +109,14 @@ const ClerkRegisterView = () => {
             </div>
           </div>
 
-          <Clerk.GlobalError className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5" />
+          <Clerk.GlobalError className="text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-lg px-3.5 py-2.5" />
 
           {/* Name Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="clerk-register-first-name"
-                className="text-sm font-medium text-slate-700"
+                className="text-sm font-medium text-slate-700 dark:text-slate-300"
               >
                 First Name
               </label>
@@ -124,13 +129,13 @@ const ClerkRegisterView = () => {
                   if (localError) setLocalError(null);
                 }}
                 placeholder="Maya"
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+                className={inputClass}
               />
             </div>
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="clerk-register-last-name"
-                className="text-sm font-medium text-slate-700"
+                className="text-sm font-medium text-slate-700 dark:text-slate-300"
               >
                 Last Name
               </label>
@@ -143,7 +148,7 @@ const ClerkRegisterView = () => {
                   if (localError) setLocalError(null);
                 }}
                 placeholder="Bekele"
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+                className={inputClass}
               />
             </div>
           </div>
@@ -151,7 +156,7 @@ const ClerkRegisterView = () => {
           {/* Username & Email */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Clerk.Field name="username" className="flex flex-col gap-1.5">
-              <Clerk.Label className="text-sm font-medium text-slate-700">
+              <Clerk.Label className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Username
               </Clerk.Label>
               <Clerk.Input
@@ -164,13 +169,13 @@ const ClerkRegisterView = () => {
                   if (localError) setLocalError(null);
                 }}
                 placeholder="maya.bekele"
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+                className={inputClass}
               />
-              <Clerk.FieldError className="text-xs text-red-600" />
+              <Clerk.FieldError className="text-xs text-red-600 dark:text-red-400" />
             </Clerk.Field>
 
             <Clerk.Field name="emailAddress" className="flex flex-col gap-1.5">
-              <Clerk.Label className="text-sm font-medium text-slate-700">
+              <Clerk.Label className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Email Address
               </Clerk.Label>
               <Clerk.Input
@@ -183,9 +188,9 @@ const ClerkRegisterView = () => {
                   if (localError) setLocalError(null);
                 }}
                 placeholder="maya@kaldis.edu"
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+                className={inputClass}
               />
-              <Clerk.FieldError className="text-xs text-red-600" />
+              <Clerk.FieldError className="text-xs text-red-600 dark:text-red-400" />
             </Clerk.Field>
           </div>
 
@@ -194,7 +199,7 @@ const ClerkRegisterView = () => {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="clerk-register-grade"
-                className="text-sm font-medium text-slate-700"
+                className="text-sm font-medium text-slate-700 dark:text-slate-300"
               >
                 Grade Level
               </label>
@@ -202,7 +207,7 @@ const ClerkRegisterView = () => {
                 id="clerk-register-grade"
                 value={gradeId}
                 onChange={(e) => setGradeId(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+                className={inputClass}
               >
                 {[1, 2, 3, 4, 5, 6].map((g) => (
                   <option key={g} value={String(g)}>
@@ -217,7 +222,7 @@ const ClerkRegisterView = () => {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="clerk-register-phone"
-                className="text-sm font-medium text-slate-700"
+                className="text-sm font-medium text-slate-700 dark:text-slate-300"
               >
                 Phone Number
               </label>
@@ -227,7 +232,7 @@ const ClerkRegisterView = () => {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="555-234-5678"
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+                className={inputClass}
               />
             </div>
           )}
@@ -236,13 +241,13 @@ const ClerkRegisterView = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Clerk.Field name="password" className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between gap-2">
-                <Clerk.Label className="text-sm font-medium text-slate-700">
+                <Clerk.Label className="text-sm font-medium text-slate-700 dark:text-slate-300">
                   Password
                 </Clerk.Label>
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="text-xs font-medium text-slate-600 hover:text-slate-900"
+                  className="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -257,15 +262,15 @@ const ClerkRegisterView = () => {
                   if (localError) setLocalError(null);
                 }}
                 placeholder="Min. 8 characters"
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+                className={inputClass}
               />
-              <Clerk.FieldError className="text-xs text-red-600" />
+              <Clerk.FieldError className="text-xs text-red-600 dark:text-red-400" />
             </Clerk.Field>
 
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="clerk-register-confirm-password"
-                className="text-sm font-medium text-slate-700"
+                className="text-sm font-medium text-slate-700 dark:text-slate-300"
               >
                 Confirm Password
               </label>
@@ -279,7 +284,7 @@ const ClerkRegisterView = () => {
                   if (localError) setLocalError(null);
                 }}
                 placeholder="Repeat password"
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+                className={inputClass}
               />
             </div>
           </div>
@@ -287,7 +292,7 @@ const ClerkRegisterView = () => {
           {localError && (
             <div
               role="alert"
-              className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"
+              className="text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-lg px-3.5 py-2.5"
             >
               <span className="font-medium">Registration error:</span> {localError}
             </div>
@@ -303,7 +308,7 @@ const ClerkRegisterView = () => {
                 setLocalError("Passwords do not match.");
               }
             }}
-            className="mt-1 min-h-[44px] w-full rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+            className="mt-1 min-h-[44px] w-full rounded-lg bg-slate-900 dark:bg-slate-100 px-5 py-2.5 text-sm font-medium text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
           >
             Create Account
           </SignUp.Action>
@@ -311,21 +316,21 @@ const ClerkRegisterView = () => {
 
         <SignUp.Step name="verifications" className="mt-6 flex flex-col gap-4">
           <SignUp.Strategy name="email_code">
-            <Clerk.GlobalError className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5" />
+            <Clerk.GlobalError className="text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-lg px-3.5 py-2.5" />
             <Clerk.Field name="code" className="flex flex-col gap-1.5">
-              <Clerk.Label className="text-sm font-medium text-slate-700">
+              <Clerk.Label className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Verification Code
               </Clerk.Label>
               <Clerk.Input
                 type="otp"
                 required
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                className={inputClass}
               />
-              <Clerk.FieldError className="text-xs text-red-600" />
+              <Clerk.FieldError className="text-xs text-red-600 dark:text-red-400" />
             </Clerk.Field>
             <SignUp.Action
               submit
-              className="mt-1 min-h-[44px] w-full rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition-colors duration-150"
+              className="mt-1 min-h-[44px] w-full rounded-lg bg-slate-900 dark:bg-slate-100 px-5 py-2.5 text-sm font-medium text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors duration-150"
             >
               Verify & Complete Registration
             </SignUp.Action>
@@ -333,11 +338,11 @@ const ClerkRegisterView = () => {
         </SignUp.Step>
       </SignUp.Root>
 
-      <p className="mt-6 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
         Already have an account?{" "}
         <Link
           href="/"
-          className="font-medium text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900"
+          className="font-medium text-slate-900 dark:text-slate-100 underline underline-offset-4 decoration-slate-300 dark:decoration-slate-600 hover:decoration-slate-900 dark:hover:decoration-slate-200"
         >
           Sign in instead
         </Link>
@@ -428,10 +433,10 @@ const DemoRegisterView = () => {
       highlights={REGISTER_HIGHLIGHTS}
     >
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
           Create your account
         </h1>
-        <p className="mt-1.5 text-sm text-slate-500">
+        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
           Set up your profile to enter the Kaldis Academy portal.
         </p>
       </div>
@@ -439,11 +444,13 @@ const DemoRegisterView = () => {
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4" noValidate>
         {/* Account Type Segmented Control */}
         <div className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-slate-700">Account Role</span>
+          <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            Account Role
+          </span>
           <div
             role="radiogroup"
             aria-label="Account role"
-            className="grid grid-cols-4 gap-1 p-1 bg-slate-100 rounded-lg"
+            className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg"
           >
             {REGISTER_ROLES.map((item) => {
               const active = role === item.role;
@@ -457,10 +464,10 @@ const DemoRegisterView = () => {
                     setRole(item.role);
                     if (error) setError(null);
                   }}
-                  className={`min-h-[40px] rounded-md text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
+                  className={`min-h-[40px] rounded-md text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 ${
                     active
-                      ? "bg-white text-slate-900 shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
                   }`}
                 >
                   {item.label}
@@ -475,7 +482,7 @@ const DemoRegisterView = () => {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="register-first-name"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-slate-700 dark:text-slate-300"
             >
               First Name
             </label>
@@ -489,13 +496,13 @@ const DemoRegisterView = () => {
                 if (error) setError(null);
               }}
               placeholder="Maya"
-              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+              className={inputClass}
             />
           </div>
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="register-last-name"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-slate-700 dark:text-slate-300"
             >
               Last Name
             </label>
@@ -509,7 +516,7 @@ const DemoRegisterView = () => {
                 if (error) setError(null);
               }}
               placeholder="Bekele"
-              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+              className={inputClass}
             />
           </div>
         </div>
@@ -519,7 +526,7 @@ const DemoRegisterView = () => {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="register-username"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-slate-700 dark:text-slate-300"
             >
               Username
             </label>
@@ -534,13 +541,13 @@ const DemoRegisterView = () => {
                 if (error) setError(null);
               }}
               placeholder="maya.bekele"
-              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+              className={inputClass}
             />
           </div>
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="register-email"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-slate-700 dark:text-slate-300"
             >
               Email Address
             </label>
@@ -551,7 +558,7 @@ const DemoRegisterView = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="maya@kaldis.edu"
-              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+              className={inputClass}
             />
           </div>
         </div>
@@ -561,7 +568,7 @@ const DemoRegisterView = () => {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="register-grade"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-slate-700 dark:text-slate-300"
             >
               Grade Level
             </label>
@@ -569,7 +576,7 @@ const DemoRegisterView = () => {
               id="register-grade"
               value={gradeId}
               onChange={(e) => setGradeId(e.target.value)}
-              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+              className={inputClass}
             >
               {[1, 2, 3, 4, 5, 6].map((g) => (
                 <option key={g} value={String(g)}>
@@ -584,7 +591,7 @@ const DemoRegisterView = () => {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="register-phone"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-slate-700 dark:text-slate-300"
             >
               Phone Number
             </label>
@@ -594,7 +601,7 @@ const DemoRegisterView = () => {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="555-234-5678"
-              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+              className={inputClass}
             />
           </div>
         )}
@@ -605,14 +612,14 @@ const DemoRegisterView = () => {
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="register-password"
-                className="text-sm font-medium text-slate-700"
+                className="text-sm font-medium text-slate-700 dark:text-slate-300"
               >
                 Password
               </label>
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="text-xs font-medium text-slate-600 hover:text-slate-900"
+                className="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
@@ -628,13 +635,13 @@ const DemoRegisterView = () => {
                 if (error) setError(null);
               }}
               placeholder="Min. 8 characters"
-              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+              className={inputClass}
             />
           </div>
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="register-confirm-password"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-slate-700 dark:text-slate-300"
             >
               Confirm Password
             </label>
@@ -649,7 +656,7 @@ const DemoRegisterView = () => {
                 if (error) setError(null);
               }}
               placeholder="Repeat password"
-              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:border-slate-900"
+              className={inputClass}
             />
           </div>
         </div>
@@ -658,7 +665,7 @@ const DemoRegisterView = () => {
         {error && (
           <div
             role="alert"
-            className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"
+            className="text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-lg px-3.5 py-2.5"
           >
             <span className="font-medium">Registration error:</span> {error}
           </div>
@@ -667,17 +674,17 @@ const DemoRegisterView = () => {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-1 min-h-[44px] w-full rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+          className="mt-1 min-h-[44px] w-full rounded-lg bg-slate-900 dark:bg-slate-100 px-5 py-2.5 text-sm font-medium text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
         >
           {submitting ? "Creating account..." : "Create Account"}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
         Already have an account?{" "}
         <Link
           href="/"
-          className="font-medium text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900"
+          className="font-medium text-slate-900 dark:text-slate-100 underline underline-offset-4 decoration-slate-300 dark:decoration-slate-600 hover:decoration-slate-900 dark:hover:decoration-slate-200"
         >
           Sign in instead
         </Link>
@@ -688,7 +695,7 @@ const DemoRegisterView = () => {
 
 const RegisterPage = () => {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense fallback={<div className="min-h-screen bg-white dark:bg-slate-950" />}>
       {hasClerkKey ? <ClerkRegisterView /> : <DemoRegisterView />}
     </Suspense>
   );

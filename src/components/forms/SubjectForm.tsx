@@ -29,8 +29,6 @@ const SubjectForm = ({
     resolver: zodResolver(subjectSchema),
   });
 
-  // AFTER REACT 19 IT'LL BE USEACTIONSTATE
-
   const [state, formAction] = useFormState(
     type === "create" ? createSubject : updateSubject,
     {
@@ -40,7 +38,6 @@ const SubjectForm = ({
   );
 
   const onSubmit = handleSubmit((data) => {
-    console.log(data);
     formAction(data);
   });
 
@@ -54,13 +51,13 @@ const SubjectForm = ({
     }
   }, [state, router, type, setOpen]);
 
-  const { teachers } = relatedData;
+  const { teachers = [] } = relatedData || {};
 
   return (
-    <form className="flex flex-col gap-8" onSubmit={onSubmit}>
-      <h1 className="text-xl font-semibold">
-        {type === "create" ? "Create a new subject" : "Update the subject"}
-      </h1>
+    <form className="flex flex-col gap-6" onSubmit={onSubmit}>
+      <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+        {type === "create" ? "Create a new subject" : "Update subject"}
+      </h2>
 
       <div className="flex justify-between flex-wrap gap-4">
         <InputField
@@ -80,13 +77,19 @@ const SubjectForm = ({
             hidden
           />
         )}
-        <div className="flex flex-col gap-2 w-full md:w-1/4">
-          <label className="text-xs text-gray-500">Teachers</label>
+        <div className="flex flex-col gap-1.5 w-full md:w-[60%]">
+          <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            Teachers
+          </label>
           <select
             multiple
-            className="ring-[1.5px] ring-gray-300 p-2 rounded-md text-sm w-full"
+            className="min-h-[112px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-2.5 text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 w-full"
             {...register("teachers")}
-            defaultValue={data?.teachers}
+            defaultValue={
+              Array.isArray(data?.teachers)
+                ? data.teachers.map((t: any) => String(t?.id ?? t))
+                : undefined
+            }
           >
             {teachers.map(
               (teacher: { id: string; name: string; surname: string }) => (
@@ -97,17 +100,22 @@ const SubjectForm = ({
             )}
           </select>
           {errors.teachers?.message && (
-            <p className="text-xs text-red-400">
+            <p className="text-xs text-red-600 dark:text-red-400">
               {errors.teachers.message.toString()}
             </p>
           )}
         </div>
       </div>
       {state.error && (
-        <span className="text-red-500">Something went wrong!</span>
+        <span className="text-sm text-red-600 dark:text-red-400">
+          Something went wrong!
+        </span>
       )}
-      <button className="bg-blue-400 text-white p-2 rounded-md">
-        {type === "create" ? "Create" : "Update"}
+      <button
+        type="submit"
+        className="h-10 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 text-sm font-medium hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
+      >
+        {type === "create" ? "Create Subject" : "Save Changes"}
       </button>
     </form>
   );

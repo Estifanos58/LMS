@@ -1,5 +1,6 @@
 import prisma from "@/lib/prisma";
 import { getAuthSession } from "@/lib/auth";
+import Link from "next/link";
 
 const Announcements = async () => {
   const { userId, sessionClaims } = await getAuthSession();
@@ -12,7 +13,7 @@ const Announcements = async () => {
   };
 
   const data = await prisma.announcement.findMany({
-    take: 3,
+    take: 4,
     orderBy: { date: "desc" },
     where: {
       ...(role !== "admin" && {
@@ -25,46 +26,46 @@ const Announcements = async () => {
   });
 
   return (
-    <div className="bg-white p-4 rounded-md">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Announcements</h1>
-        <span className="text-xs text-gray-400">View All</span>
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+          Announcements
+        </h2>
+        <Link
+          href="/list/announcements"
+          className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white underline underline-offset-4 decoration-slate-300 dark:decoration-slate-600 hover:decoration-slate-900 dark:hover:decoration-slate-200 whitespace-nowrap shrink-0"
+        >
+          View all
+        </Link>
       </div>
-      <div className="flex flex-col gap-4 mt-4">
-        {data[0] && (
-          <div className="bg-lamaSkyLight rounded-md p-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-medium">{data[0].title}</h2>
-              <span className="text-xs text-gray-400 bg-white rounded-md px-1 py-1">
-                {new Intl.DateTimeFormat("en-GB").format(data[0].date)}
-              </span>
+
+      {data.length === 0 ? (
+        <p className="py-4 text-xs text-slate-500 dark:text-slate-400">
+          No announcements posted yet.
+        </p>
+      ) : (
+        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          {data.map((item) => (
+            <div key={item.id} className="py-3.5 first:pt-1 last:pb-0">
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                  {item.title}
+                </h3>
+                <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 shrink-0">
+                  {new Intl.DateTimeFormat("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  }).format(item.date)}
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                {item.description}
+              </p>
             </div>
-            <p className="text-sm text-gray-400 mt-1">{data[0].description}</p>
-          </div>
-        )}
-        {data[1] && (
-          <div className="bg-lamaPurpleLight rounded-md p-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-medium">{data[1].title}</h2>
-              <span className="text-xs text-gray-400 bg-white rounded-md px-1 py-1">
-                {new Intl.DateTimeFormat("en-GB").format(data[1].date)}
-              </span>
-            </div>
-            <p className="text-sm text-gray-400 mt-1">{data[1].description}</p>
-          </div>
-        )}
-        {data[2] && (
-          <div className="bg-lamaYellowLight rounded-md p-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-medium">{data[2].title}</h2>
-              <span className="text-xs text-gray-400 bg-white rounded-md px-1 py-1">
-                {new Intl.DateTimeFormat("en-GB").format(data[2].date)}
-              </span>
-            </div>
-            <p className="text-sm text-gray-400 mt-1">{data[2].description}</p>
-          </div>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

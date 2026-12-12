@@ -1,5 +1,6 @@
 "use client";
 
+import ThemeToggle from "@/components/ThemeToggle";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,11 +31,10 @@ export default function AuthShell({
 
   return (
     <div
-      className={`${jakarta.className} min-h-screen w-full bg-white text-slate-900 grid grid-cols-1 lg:grid-cols-12`}
+      className={`${jakarta.className} min-h-screen w-full bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 grid grid-cols-1 lg:grid-cols-12`}
     >
       {/* LEFT SHOWCASE PANEL */}
       <aside className="relative hidden lg:flex lg:col-span-6 flex-col justify-between p-12 bg-slate-950 text-white overflow-hidden">
-        {/* Background Media + Measured Contrast Scrim */}
         {!imgFailed ? (
           <Image
             src={campusImg}
@@ -111,29 +111,30 @@ export default function AuthShell({
       </aside>
 
       {/* RIGHT AUTH PANEL */}
-      <main className="lg:col-span-6 flex flex-col justify-between bg-white px-6 py-8 sm:px-12 lg:px-16">
+      <main className="lg:col-span-6 flex flex-col justify-between bg-white dark:bg-slate-950 px-6 py-8 sm:px-12 lg:px-16">
         {/* Top Utility Row */}
         <header className="flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="lg:hidden inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+            className="lg:hidden inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
           >
             <Image src="/logo.png" alt="Kaldis Academy logo" width={24} height={24} />
             <span>Kaldis Academy</span>
           </Link>
 
-          <div className="ml-auto flex items-center gap-4 text-sm">
-            <span className="hidden sm:inline text-slate-500">
+          <div className="ml-auto flex items-center gap-3 sm:gap-4 text-sm">
+            <span className="hidden sm:inline text-slate-500 dark:text-slate-400">
               {mode === "signin"
                 ? "New to Kaldis Academy?"
                 : "Already have an account?"}
             </span>
             <Link
               href={mode === "signin" ? "/register" : "/"}
-              className="font-medium text-slate-900 hover:text-slate-700 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 rounded-sm"
+              className="font-medium text-slate-900 dark:text-slate-100 hover:text-slate-700 dark:hover:text-slate-300 underline underline-offset-4 decoration-slate-300 dark:decoration-slate-600 hover:decoration-slate-900 dark:hover:decoration-slate-200 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-400 rounded-sm"
             >
               {mode === "signin" ? "Create account" : "Sign in"}
             </Link>
+            <ThemeToggle />
           </div>
         </header>
 
@@ -142,14 +143,14 @@ export default function AuthShell({
           {/* Segmented Mode Switcher */}
           <nav
             aria-label="Authentication mode"
-            className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg mb-8"
+            className="grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg mb-8"
           >
             <Link
               href="/"
               className={`min-h-[40px] flex items-center justify-center rounded-md text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
                 mode === "signin"
-                  ? "bg-white text-slate-900 shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
               }`}
             >
               Sign In
@@ -158,8 +159,8 @@ export default function AuthShell({
               href="/register"
               className={`min-h-[40px] flex items-center justify-center rounded-md text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
                 mode === "register"
-                  ? "bg-white text-slate-900 shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
               }`}
             >
               Register
@@ -170,7 +171,7 @@ export default function AuthShell({
         </div>
 
         {/* Quiet Footer */}
-        <footer className="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
+        <footer className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-100 dark:border-slate-800">
           <span>Kaldis Academy</span>
           <span>School Management System</span>
         </footer>

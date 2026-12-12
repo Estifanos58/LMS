@@ -1,52 +1,59 @@
 "use client";
-import Image from "next/image";
+
 import {
   RadialBarChart,
   RadialBar,
-  Legend,
   ResponsiveContainer,
 } from "recharts";
-
+import { useDarkMode } from "./ThemeToggle";
 
 const CountChart = ({ boys, girls }: { boys: number; girls: number }) => {
+  const isDark = useDarkMode();
+  const total = boys + girls;
   const data = [
     {
       name: "Total",
-      count: boys+girls,
-      fill: "white",
+      count: total,
+      fill: isDark ? "#0f172a" : "#f8fafc",
     },
     {
       name: "Girls",
       count: girls,
-      fill: "#FAE27C",
+      fill: "#fbbf24",
     },
     {
       name: "Boys",
       count: boys,
-      fill: "#C3EBFA",
+      fill: "#0ea5e9",
     },
   ];
+
   return (
-    <div className="relative w-full h-[75%]">
-      <ResponsiveContainer>
+    <div className="relative w-full h-64">
+      <ResponsiveContainer width="100%" height="100%">
         <RadialBarChart
           cx="50%"
           cy="50%"
-          innerRadius="40%"
-          outerRadius="100%"
-          barSize={32}
+          innerRadius="48%"
+          outerRadius="96%"
+          barSize={24}
           data={data}
         >
-          <RadialBar background dataKey="count" />
+          <RadialBar
+            background={{ fill: isDark ? "#1e293b" : "#f1f5f9" }}
+            dataKey="count"
+            cornerRadius={6}
+          />
         </RadialBarChart>
       </ResponsiveContainer>
-      <Image
-        src="/maleFemale.png"
-        alt=""
-        width={50}
-        height={50}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-      />
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+        <span className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+          {total}
+        </span>
+        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+          Students
+        </span>
+      </div>
     </div>
   );
 };

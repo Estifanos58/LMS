@@ -3,6 +3,7 @@ import BigCalendarContainer from "@/components/BigCalendarContainer";
 import EventCalendar from "@/components/EventCalendar";
 import prisma from "@/lib/prisma";
 import { getAuthSession } from "@/lib/auth";
+import Link from "next/link";
 
 const StudentPage = async () => {
   const { userId } = await getAuthSession();
@@ -16,26 +17,72 @@ const StudentPage = async () => {
   const activeClass = classItem[0];
 
   return (
-    <div className="p-4 flex gap-4 flex-col xl:flex-row">
-      {/* LEFT */}
-      <div className="w-full xl:w-2/3">
-        <div className="h-full bg-white p-4 rounded-md">
-          <h1 className="text-xl font-semibold">
-            Schedule ({activeClass?.name || "No Class"})
+    <div className="p-4 lg:p-6 flex flex-col gap-6">
+      {/* PAGE HEADER */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            Student Portal
           </h1>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            2024–2025 Academic Term · {activeClass ? `Class ${activeClass.name}` : "Unassigned class"}
+          </p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <Link
+            href="/list/results"
+            className="h-9 px-3.5 inline-flex items-center text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+          >
+            Exam Results
+          </Link>
+          <Link
+            href="/list/assignments"
+            className="h-9 px-3.5 inline-flex items-center text-xs font-medium text-white dark:text-slate-950 bg-slate-900 dark:bg-slate-100 rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0"
+          >
+            Assignments
+          </Link>
+        </div>
+      </div>
+
+      {/* MAIN GRID */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <div className="xl:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                Class Schedule {activeClass ? `· ${activeClass.name}` : ""}
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Weekly timetable for your enrolled section
+              </p>
+            </div>
+            <Link
+              href="/list/exams"
+              className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white underline underline-offset-4 decoration-slate-300 dark:decoration-slate-600 hover:decoration-slate-900 dark:hover:decoration-slate-200 whitespace-nowrap shrink-0"
+            >
+              Exam dates
+            </Link>
+          </div>
           {activeClass ? (
             <BigCalendarContainer type="classId" id={activeClass.id} />
           ) : (
-            <p className="text-sm text-gray-400 mt-4">
-              No class schedule assigned yet.
-            </p>
+            <div className="py-12 text-center border border-dashed border-slate-200 dark:border-slate-700 rounded-lg">
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                No class schedule assigned yet
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Once your homeroom class is assigned, your weekly timetable will appear here.
+              </p>
+            </div>
           )}
         </div>
-      </div>
-      {/* RIGHT */}
-      <div className="w-full xl:w-1/3 flex flex-col gap-8">
-        <EventCalendar />
-        <Announcements />
+
+        <div className="xl:col-span-4 flex flex-col gap-6">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+            <EventCalendar />
+          </div>
+          <Announcements />
+        </div>
       </div>
     </div>
   );

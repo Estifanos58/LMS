@@ -5,13 +5,13 @@ import { DemoRole, resolveDemoRole } from "@/lib/auth";
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const username = String(body.username || "").trim();
+    const identifier = String(body.email || body.username || "").trim();
     const password = String(body.password || "");
     const requestedRole = body.role ? resolveDemoRole(String(body.role)) : undefined;
 
-    if (!username || !password) {
+    if (!identifier || !password) {
       return NextResponse.json(
-        { error: "Username and password are required." },
+        { error: "Email and password are required." },
         { status: 400 }
       );
     }
@@ -21,10 +21,16 @@ export async function POST(req: Request) {
     let matchedName = "";
 
     const [admin, teacher, student, parent] = await Promise.all([
-      prisma.admin.findFirst({ where: { username } }),
-      prisma.teacher.findFirst({ where: { username } }),
-      prisma.student.findFirst({ where: { username } }),
-      prisma.parent.findFirst({ where: { username } }),
+      prisma.admin.findFirst({ where: { username: identifier } }),
+      prisma.teacher.findFirst({
+        where: { OR: [{ username: identifier }, { email: identifier }] },
+      }),
+      prisma.student.findFirst({
+        where: { OR: [{ username: identifier }, { email: identifier }] },
+      }),
+      prisma.parent.findFirst({
+        where: { OR: [{ username: identifier }, { email: identifier }] },
+      }),
     ]);
 
     if (admin && (!requestedRole || requestedRole === "admin")) {
@@ -44,7 +50,7 @@ export async function POST(req: Request) {
       matchedId = parent.id;
       matchedName = `${parent.name} ${parent.surname}`;
     } else {
-      const lower = username.toLowerCase();
+      const lower = identifier.toLowerCase();
       if (!requestedRole) {
         matchedRole = lower.startsWith("teacher")
           ? "teacher"
@@ -53,6 +59,11 @@ export async function POST(req: Request) {
           : lower.startsWith("parent")
           ? "parent"
           : "admin";
+      }
+      if (lower === "admin@gmail.com") {
+        matchedRole = "admin";
+        matchedId = "admin1";
+        matchedName = "Admin User";
       }
     }
 

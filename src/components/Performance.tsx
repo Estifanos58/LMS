@@ -1,38 +1,53 @@
 "use client";
-import Image from "next/image";
-import { PieChart, Pie, Sector, Cell, ResponsiveContainer } from "recharts";
 
-const data = [
-  { name: "Group A", value: 92, fill: "#C3EBFA" },
-  { name: "Group B", value: 8, fill: "#FAE27C" },
-];
+import { PieChart, Pie, ResponsiveContainer } from "recharts";
+import { useDarkMode } from "./ThemeToggle";
 
 const Performance = () => {
+  const isDark = useDarkMode();
+  const data = [
+    { name: "Achieved", value: 92, fill: isDark ? "#38bdf8" : "#0ea5e9" },
+    { name: "Remaining", value: 8, fill: isDark ? "#1e293b" : "#e2e8f0" },
+  ];
+
   return (
-    <div className="bg-white p-4 rounded-md h-80 relative">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-xl h-80 relative flex flex-col">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Performance</h1>
-        <Image src="/moreDark.png" alt="" width={16} height={16} />
+        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+          Performance
+        </h2>
+        <span className="text-xs text-slate-500 dark:text-slate-400">
+          Academic index
+        </span>
       </div>
-      <ResponsiveContainer width="100%" height="100%">
-        <PieChart>
-          <Pie
-            dataKey="value"
-            startAngle={180}
-            endAngle={0}
-            data={data}
-            cx="50%"
-            cy="50%"
-            innerRadius={70}
-            fill="#8884d8"
-          />
-        </PieChart>
-      </ResponsiveContainer>
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
-        <h1 className="text-3xl font-bold">9.2</h1>
-        <p className="text-xs text-gray-300">of 10 max LTS</p>
+      <div className="flex-1 min-h-0">
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie
+              dataKey="value"
+              startAngle={180}
+              endAngle={0}
+              data={data}
+              cx="50%"
+              cy="65%"
+              innerRadius={70}
+              outerRadius={92}
+              stroke="none"
+            />
+          </PieChart>
+        </ResponsiveContainer>
       </div>
-      <h2 className="font-medium absolute bottom-16 left-0 right-0 m-auto text-center">1st Semester - 2nd Semester</h2>
+      <div className="pointer-events-none absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+        <p className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+          9.2
+        </p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          of 10 max score
+        </p>
+      </div>
+      <p className="text-xs font-medium text-slate-500 dark:text-slate-400 text-center pb-1">
+        1st Semester – 2nd Semester
+      </p>
     </div>
   );
 };
