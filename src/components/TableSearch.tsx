@@ -14,7 +14,11 @@ const TableSearch = () => {
     };
     syncQuery();
     window.addEventListener("popstate", syncQuery);
-    return () => window.removeEventListener("popstate", syncQuery);
+    window.addEventListener("kaldis-filters-reset", syncQuery);
+    return () => {
+      window.removeEventListener("popstate", syncQuery);
+      window.removeEventListener("kaldis-filters-reset", syncQuery);
+    };
   }, []);
 
   const applySearch = (rawValue: string) => {
@@ -68,7 +72,7 @@ const TableSearch = () => {
             applySearch("");
           }}
           aria-label="Clear search"
-          className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors shrink-0"
+          className="touch-manipulation h-7 w-7 -mr-1.5 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors shrink-0"
         >
           <svg
             className="w-3.5 h-3.5"

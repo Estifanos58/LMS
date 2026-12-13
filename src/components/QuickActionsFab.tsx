@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "react-toastify";
@@ -230,10 +230,15 @@ const QuickActionsFab = ({
   relatedData: QuickActionsRelatedData;
 }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const containerRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<ModalKind | null>(null);
   const [exportingEntity, setExportingEntity] = useState<string | null>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   const actions = useMemo<QuickActionItem[]>(() => {
     if (role === "admin") {
@@ -441,7 +446,7 @@ const QuickActionsFab = ({
 
   useEffect(() => {
     if (!menuOpen) return;
-    const handlePointerDown = (e: MouseEvent) => {
+    const handlePointerDown = (e: PointerEvent) => {
       if (
         containerRef.current &&
         !containerRef.current.contains(e.target as Node)
@@ -449,8 +454,8 @@ const QuickActionsFab = ({
         setMenuOpen(false);
       }
     };
-    document.addEventListener("mousedown", handlePointerDown);
-    return () => document.removeEventListener("mousedown", handlePointerDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [menuOpen]);
 
   const handleExport = async (entity: "students" | "attendance" | "results") => {
@@ -531,7 +536,7 @@ const QuickActionsFab = ({
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setActiveModal(null)}
-                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 bg-white/95 dark:bg-[#0f172a]/95 border border-slate-200/80 dark:border-slate-800 sm:border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 h-9 w-9 sm:h-8 sm:w-8 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 bg-white/95 dark:bg-[#0f172a]/95 border border-slate-200/80 dark:border-slate-800 sm:border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
               >
                 <svg
                   className="w-4 h-4"
@@ -612,74 +617,71 @@ const QuickActionsFab = ({
     <>
       <div
         ref={containerRef}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex flex-col items-end gap-3 pointer-events-none"
       >
-        <div
-          role="menu"
-          aria-label="Quick actions menu"
-          aria-hidden={!menuOpen}
-          className={`w-[calc(100vw-2rem)] max-w-80 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md shadow-2xl shadow-slate-900/15 dark:shadow-black/50 overflow-hidden origin-bottom-right transition-all duration-150 ${
-            menuOpen
-              ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-              : "opacity-0 scale-95 translate-y-2 pointer-events-none"
-          }`}
-        >
-          <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800/90 flex items-center justify-between gap-2 bg-slate-50/80 dark:bg-[#080c14]/70">
-            <div>
-              <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                Quick Actions
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                {roleTitle} workspace shortcuts
-              </p>
+        {menuOpen && (
+          <div
+            role="menu"
+            aria-label="Quick actions menu"
+            className="pointer-events-auto w-[calc(100vw-2rem)] max-w-80 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md shadow-2xl shadow-slate-900/15 dark:shadow-black/50 overflow-hidden origin-bottom-right transition-all duration-150"
+          >
+            <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800/90 flex items-center justify-between gap-2 bg-slate-50/80 dark:bg-[#080c14]/70">
+              <div>
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                  Quick Actions
+                </p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {roleTitle} workspace shortcuts
+                </p>
+              </div>
+              <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
+                ESC
+              </span>
             </div>
-            <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
-              ESC
-            </span>
-          </div>
 
-          <div className="p-2 flex flex-col gap-1 max-h-[60dvh] overflow-y-auto overscroll-contain">
-            {actions.map((item) => {
-              const isLoading =
-                Boolean(item.exportEntity) &&
-                exportingEntity === item.exportEntity;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="menuitem"
-                  disabled={isLoading}
-                  onClick={() => handleActionClick(item)}
-                  className="group w-full flex items-center gap-3 px-2.5 py-2 rounded-xl text-left hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 disabled:opacity-60"
-                >
-                  <span className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-sky-400 group-hover:bg-sky-50 dark:group-hover:bg-sky-500/15 group-hover:text-sky-600 dark:group-hover:text-sky-300 flex items-center justify-center transition-colors shrink-0">
-                    <ActionGlyph kind={item.icon} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-                      {isLoading ? "Preparing CSV..." : item.label}
-                    </span>
-                    <span className="block text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                      {item.description}
-                    </span>
-                  </span>
-                  <svg
-                    className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600 group-hover:text-slate-500 dark:group-hover:text-slate-300 transition-colors shrink-0"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
+            <div className="p-2 flex flex-col gap-1 max-h-[60dvh] overflow-y-auto overscroll-contain">
+              {actions.map((item) => {
+                const isLoading =
+                  Boolean(item.exportEntity) &&
+                  exportingEntity === item.exportEntity;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="menuitem"
+                    disabled={isLoading}
+                    onClick={() => handleActionClick(item)}
+                    className="group w-full flex items-center gap-3 px-2.5 py-2 rounded-xl text-left hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 disabled:opacity-60"
                   >
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
-                </button>
-              );
-            })}
+                    <span className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-sky-400 group-hover:bg-sky-50 dark:group-hover:bg-sky-500/15 group-hover:text-sky-600 dark:group-hover:text-sky-300 flex items-center justify-center transition-colors shrink-0">
+                      <ActionGlyph kind={item.icon} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+                        {isLoading ? "Preparing CSV..." : item.label}
+                      </span>
+                      <span className="block text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        {item.description}
+                      </span>
+                    </span>
+                    <svg
+                      className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600 group-hover:text-slate-500 dark:group-hover:text-slate-300 transition-colors shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
         <button
           type="button"
@@ -687,7 +689,7 @@ const QuickActionsFab = ({
           aria-expanded={menuOpen}
           aria-haspopup="menu"
           aria-label={menuOpen ? "Close quick actions" : "Open quick actions"}
-          className="h-11 px-3.5 sm:px-4 rounded-2xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 shadow-lg shadow-slate-900/20 dark:shadow-sky-500/20 ring-1 ring-slate-900/10 dark:ring-sky-300/30 inline-flex items-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/50"
+          className="pointer-events-auto touch-manipulation h-11 px-3.5 sm:px-4 rounded-2xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 shadow-lg shadow-slate-900/20 dark:shadow-sky-500/20 ring-1 ring-slate-900/10 dark:ring-sky-300/30 inline-flex items-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/50"
         >
           <svg
             className={`w-4 h-4 shrink-0 transition-transform duration-200 ${

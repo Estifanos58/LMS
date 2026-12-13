@@ -83,7 +83,7 @@ export function MobileMenuButton() {
       aria-expanded={mobileOpen}
       aria-controls="dashboard-sidebar"
       aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-      className="md:hidden h-9 w-9 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100/80 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 flex items-center justify-center transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+      className="md:hidden touch-manipulation h-9 w-9 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100/80 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 flex items-center justify-center transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
     >
       <svg
         className="w-4 h-4"
@@ -122,10 +122,10 @@ export function ResponsiveSidebar({
       <aside
         id="dashboard-sidebar"
         aria-label="Primary sidebar"
-        className={`fixed inset-y-0 left-0 z-50 h-[100dvh] w-72 max-w-[82vw] md:sticky md:top-0 md:z-auto md:self-start md:w-20 lg:w-64 shrink-0 bg-white dark:bg-[#0f172a] border-r border-slate-200/85 dark:border-slate-800/90 flex flex-col overflow-y-auto overscroll-contain px-3 md:px-2.5 lg:px-4 py-4 transition-transform duration-200 ease-out ${
+        className={`fixed inset-y-0 left-0 z-50 h-[100dvh] w-72 max-w-[82vw] md:sticky md:top-0 md:z-auto md:self-start md:w-20 lg:w-64 shrink-0 bg-white dark:bg-[#0f172a] border-r border-slate-200/85 dark:border-slate-800/90 flex flex-col overflow-y-auto overscroll-contain px-3 md:px-2.5 lg:px-4 py-4 transition-[transform,visibility] duration-200 ease-out ${
           mobileOpen
-            ? "translate-x-0 shadow-2xl md:shadow-none"
-            : "-translate-x-full md:translate-x-0"
+            ? "translate-x-0 visible pointer-events-auto shadow-2xl md:shadow-none"
+            : "-translate-x-full invisible pointer-events-none md:translate-x-0 md:visible md:pointer-events-auto"
         }`}
       >
         <div className="md:hidden flex justify-end mb-1">
@@ -133,7 +133,7 @@ export function ResponsiveSidebar({
             type="button"
             onClick={closeMobileNav}
             aria-label="Close navigation menu"
-            className="h-8 w-8 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+            className="touch-manipulation h-9 w-9 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
           >
             <svg
               className="w-4 h-4"

@@ -310,7 +310,11 @@
 }
 
 /* Toastify Dual-Theme Refinement */
+.Toastify__toast-container {
+  pointer-events: none !important;
+}
 .Toastify__toast {
+  pointer-events: auto !important;
   border-radius: 0.875rem !important;
   font-family: inherit !important;
   font-size: 0.8125rem !important;
@@ -357,8 +361,20 @@
 }
 
 @media (max-width: 767px) {
+  .react-calendar__navigation button,
+  .react-calendar__tile,
+  .rbc-btn-group:last-child button {
+    touch-action: manipulation;
+  }
+
   .rbc-calendar {
     height: auto !important;
+  }
+
+  .rbc-toolbar {
+    position: sticky;
+    left: 0;
+    max-width: calc(100vw - 4.5rem);
   }
 
   .rbc-time-view {

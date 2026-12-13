@@ -63,7 +63,7 @@ const ExportCsvButton = ({ entity, label = "Export CSV" }: ExportCsvButtonProps)
       onClick={handleExport}
       disabled={exporting}
       title={`Download ${entity} as CSV`}
-      className="h-9 px-3 sm:px-3.5 rounded-xl border border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center gap-1.5 sm:gap-2 transition-colors duration-150 whitespace-nowrap shrink-0 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+      className="touch-manipulation h-9 px-3 sm:px-3.5 rounded-xl border border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center gap-1.5 sm:gap-2 transition-colors duration-150 whitespace-nowrap shrink-0 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
     >
       <svg
         className="w-3.5 h-3.5 shrink-0"

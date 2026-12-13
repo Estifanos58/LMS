@@ -155,12 +155,12 @@ const StudentForm = ({
               )}
             </CldUploadWidget>
           ) : (
-            <label className="h-8 px-3 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-slate-50 dark:bg-[#080c14] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+            <label className="touch-manipulation h-8 px-3 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-slate-50 dark:bg-[#080c14] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
               <span>{img?.secure_url ? "Photo ready" : "Upload photo"}</span>
               <input
                 type="file"
                 accept="image/*"
-                className="hidden"
+                className="sr-only"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   if (!file) return;
@@ -348,13 +348,13 @@ const StudentForm = ({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="w-full sm:w-auto h-10 sm:h-9 px-4 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#080c14] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors whitespace-nowrap shrink-0 inline-flex items-center justify-center"
+          className="touch-manipulation w-full sm:w-auto h-10 sm:h-9 px-4 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#080c14] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors whitespace-nowrap shrink-0 inline-flex items-center justify-center"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="w-full sm:w-auto h-10 sm:h-9 px-4 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-xs font-semibold hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors whitespace-nowrap shrink-0 inline-flex items-center justify-center"
+          className="touch-manipulation w-full sm:w-auto h-10 sm:h-9 px-4 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-xs font-semibold hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors whitespace-nowrap shrink-0 inline-flex items-center justify-center"
         >
           {type === "create" ? "Create Student" : "Save Changes"}
         </button>

@@ -1,13 +1,18 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useEffect, useRef, useState } from "react";
 
 const NavbarSearch = ({ role }: { role: string }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   const targetPath =
     role === "admin" || role === "teacher"
@@ -20,9 +25,15 @@ const NavbarSearch = ({ role }: { role: string }) => {
       : "Search assignments...";
 
   useEffect(() => {
-    if (mobileOpen) {
-      mobileInputRef.current?.focus();
-    }
+    if (!mobileOpen) return;
+    mobileInputRef.current?.focus();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
 
   const handleSubmit = (e: FormEvent) => {
@@ -73,7 +84,7 @@ const NavbarSearch = ({ role }: { role: string }) => {
         aria-expanded={mobileOpen}
         aria-label={mobileOpen ? "Close search" : placeholder}
         title={placeholder}
-        className="md:hidden h-9 w-9 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100/80 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 flex items-center justify-center transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+        className="md:hidden touch-manipulation h-9 w-9 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100/80 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 flex items-center justify-center transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
       >
         <svg
           className="w-4 h-4"
@@ -119,7 +130,7 @@ const NavbarSearch = ({ role }: { role: string }) => {
             </div>
             <button
               type="submit"
-              className="h-10 px-3.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-xs font-semibold whitespace-nowrap shrink-0"
+              className="touch-manipulation h-10 px-3.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-xs font-semibold whitespace-nowrap shrink-0"
             >
               Search
             </button>
@@ -127,7 +138,7 @@ const NavbarSearch = ({ role }: { role: string }) => {
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close search bar"
-              className="h-10 w-10 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#080c14] text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0"
+              className="touch-manipulation h-10 w-10 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#080c14] text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0"
             >
               <svg
                 className="w-4 h-4"

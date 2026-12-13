@@ -248,13 +248,13 @@ const DeleteForm = ({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="h-10 sm:h-9 px-4 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#080c14] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+          className="touch-manipulation h-10 sm:h-9 px-4 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#080c14] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="h-10 sm:h-9 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-400 text-white dark:text-slate-950 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40"
+          className="touch-manipulation h-10 sm:h-9 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-400 text-white dark:text-slate-950 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40"
         >
           Confirm Delete
         </button>
@@ -351,7 +351,7 @@ const FormModal = ({
               <button
                 type="button"
                 aria-label="Close modal"
-                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 bg-white/95 dark:bg-[#0f172a]/95 border border-slate-200/80 dark:border-slate-800 sm:border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+                className="touch-manipulation absolute top-3 right-3 sm:top-4 sm:right-4 z-10 h-9 w-9 sm:h-8 sm:w-8 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 bg-white/95 dark:bg-[#0f172a]/95 border border-slate-200/80 dark:border-slate-800 sm:border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
                 onClick={() => setOpen(false)}
               >
                 <svg
@@ -391,7 +391,7 @@ const FormModal = ({
         type="button"
         aria-label={`${type} ${table}`}
         title={`${type.charAt(0).toUpperCase() + type.slice(1)} ${table}`}
-        className={`inline-flex items-center justify-center transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${buttonStyle}`}
+        className={`touch-manipulation inline-flex items-center justify-center transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${buttonStyle}`}
         onClick={() => setOpen(true)}
       >
         <ActionIcon type={type} />
