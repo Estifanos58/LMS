@@ -22,7 +22,7 @@ const AnnouncementListPage = async ({
 
   const columns = [
     { header: "Title", accessor: "title" },
-    { header: "Audience", accessor: "class", className: "hidden sm:table-cell" },
+    { header: "Audience", accessor: "class", className: "hidden md:table-cell" },
     { header: "Date", accessor: "date", className: "hidden md:table-cell" },
     ...(role === "admin" ? [{ header: "Actions", accessor: "action" }] : []),
   ];
@@ -38,26 +38,40 @@ const AnnouncementListPage = async ({
     return (
       <tr
         key={item.id}
-        className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 transition-colors duration-150"
+        className="block md:table-row rounded-2xl md:rounded-none border border-slate-200/85 md:border-0 dark:border-slate-800/90 bg-slate-50/45 md:bg-transparent dark:bg-[#080c14]/60 md:dark:bg-transparent p-3.5 md:p-0 text-sm text-slate-700 dark:text-slate-300 md:hover:bg-slate-50/90 dark:md:hover:bg-slate-800/45 transition-colors duration-150"
       >
-        <td className="py-3 sm:py-3.5 pl-3 sm:pl-3.5 pr-2">
+        <td className="block md:table-cell p-0 md:py-3.5 md:pl-3.5 md:pr-2">
           <div className="flex flex-col min-w-0">
             <span className="font-medium text-slate-900 dark:text-slate-100">
               {item.title}
             </span>
-            <p className="md:hidden text-[11px] text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
-              {formattedDate}
-              <span className="sm:hidden"> · {audience}</span>
-            </p>
+          </div>
+          <div className="md:hidden grid grid-cols-2 gap-x-3 gap-y-2 mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs">
+            <div className="min-w-0">
+              <span className="block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                Audience
+              </span>
+              <span className="text-slate-700 dark:text-slate-200 truncate block">
+                {audience}
+              </span>
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                Date
+              </span>
+              <span className="tabular-nums text-slate-700 dark:text-slate-200 truncate block">
+                {formattedDate}
+              </span>
+            </div>
           </div>
         </td>
-        <td className="hidden sm:table-cell py-3.5 px-2">{audience}</td>
+        <td className="hidden md:table-cell py-3.5 px-2">{audience}</td>
         <td className="hidden md:table-cell py-3.5 px-2 tabular-nums">
           {formattedDate}
         </td>
         {role === "admin" && (
-          <td className="py-3 sm:py-3.5 pl-2 pr-3">
-            <div className="flex items-center gap-1.5 sm:gap-2">
+          <td className="block md:table-cell mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 md:mt-0 md:pt-3.5 md:border-t-0 md:py-3.5 md:pl-2 md:pr-3">
+            <div className="flex items-center justify-end md:justify-start gap-2">
               <FormContainer table="announcement" type="update" data={item} />
               <FormContainer table="announcement" type="delete" id={item.id} />
             </div>

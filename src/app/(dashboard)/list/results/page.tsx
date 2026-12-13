@@ -37,8 +37,8 @@ const ResultListPage = async ({
 
   const columns = [
     { header: "Assessment", accessor: "title" },
-    { header: "Student", accessor: "student", className: "hidden sm:table-cell" },
-    { header: "Score", accessor: "score", className: "whitespace-nowrap" },
+    { header: "Student", accessor: "student", className: "hidden md:table-cell" },
+    { header: "Score", accessor: "score", className: "hidden md:table-cell whitespace-nowrap" },
     { header: "Teacher", accessor: "teacher", className: "hidden md:table-cell" },
     { header: "Class", accessor: "class", className: "hidden md:table-cell" },
     { header: "Date", accessor: "date", className: "hidden md:table-cell" },
@@ -61,27 +61,56 @@ const ResultListPage = async ({
     return (
       <tr
         key={item.id}
-        className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 transition-colors duration-150"
+        className="block md:table-row rounded-2xl md:rounded-none border border-slate-200/85 md:border-0 dark:border-slate-800/90 bg-slate-50/45 md:bg-transparent dark:bg-[#080c14]/60 md:dark:bg-transparent p-3.5 md:p-0 text-sm text-slate-700 dark:text-slate-300 md:hover:bg-slate-50/90 dark:md:hover:bg-slate-800/45 transition-colors duration-150"
       >
-        <td className="py-3 sm:py-3.5 pl-3 sm:pl-3.5 pr-2">
-          <div className="flex flex-col min-w-0">
+        <td className="block md:table-cell p-0 md:py-3.5 md:pl-3.5 md:pr-2">
+          <div className="flex items-start justify-between gap-2 min-w-0">
             <span className="font-medium text-slate-900 dark:text-slate-100">
               {item.title}
             </span>
-            <p className="sm:hidden text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-              {item.studentName} {item.studentSurname}
-            </p>
-            <p className="md:hidden text-[11px] text-slate-400 dark:text-slate-500 tabular-nums mt-0.5">
-              {item.className !== "-" ? `${item.className} · ` : ""}
-              {formattedDate}
-              {teacherName ? ` · ${teacherName}` : ""}
-            </p>
+            <span className="md:hidden shrink-0 rounded-lg bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+              {item.score}%
+            </span>
+          </div>
+          <div className="md:hidden grid grid-cols-2 gap-x-3 gap-y-2 mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs">
+            <div className="min-w-0">
+              <span className="block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                Student
+              </span>
+              <span className="text-slate-700 dark:text-slate-200 truncate block">
+                {item.studentName} {item.studentSurname}
+              </span>
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                Class
+              </span>
+              <span className="text-slate-700 dark:text-slate-200 truncate block">
+                {item.className}
+              </span>
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                Teacher
+              </span>
+              <span className="text-slate-700 dark:text-slate-200 truncate block">
+                {teacherName || "-"}
+              </span>
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                Date
+              </span>
+              <span className="tabular-nums text-slate-700 dark:text-slate-200 truncate block">
+                {formattedDate}
+              </span>
+            </div>
           </div>
         </td>
-        <td className="hidden sm:table-cell py-3.5 px-2">
+        <td className="hidden md:table-cell py-3.5 px-2">
           {item.studentName} {item.studentSurname}
         </td>
-        <td className="py-3 sm:py-3.5 px-2 font-mono tabular-nums font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
+        <td className="hidden md:table-cell py-3.5 px-2 font-mono tabular-nums font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
           {item.score}%
         </td>
         <td className="hidden md:table-cell py-3.5 px-2">
@@ -92,8 +121,8 @@ const ResultListPage = async ({
           {formattedDate}
         </td>
         {canModify && (
-          <td className="py-3 sm:py-3.5 pl-2 pr-3">
-            <div className="flex items-center gap-1.5 sm:gap-2">
+          <td className="block md:table-cell mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 md:mt-0 md:pt-3.5 md:border-t-0 md:py-3.5 md:pl-2 md:pr-3">
+            <div className="flex items-center justify-end md:justify-start gap-2">
               <FormContainer table="result" type="update" data={item} />
               <FormContainer table="result" type="delete" id={item.id} />
             </div>

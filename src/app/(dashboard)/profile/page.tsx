@@ -33,7 +33,7 @@ const ProfilePage = async () => {
             <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50 truncate">
               {fullName}
             </h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400 capitalize truncate">
+            <p className="text-sm text-slate-500 dark:text-slate-400 capitalize break-words">
               {role} · @{username}
             </p>
           </div>
@@ -52,7 +52,7 @@ const ProfilePage = async () => {
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Username
             </p>
-            <p className="mt-1 font-semibold text-slate-900 dark:text-slate-100 font-mono text-xs">
+            <p className="mt-1 font-semibold text-slate-900 dark:text-slate-100 font-mono text-xs break-all">
               @{username}
             </p>
           </div>

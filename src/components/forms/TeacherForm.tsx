@@ -12,7 +12,7 @@ import { toast } from "react-toastify";
 import { CldUploadWidget } from "next-cloudinary";
 
 const selectClass =
-  "h-10 rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#080c14] px-3 text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors";
+  "h-10 rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#080c14] px-3 text-base sm:text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors";
 
 const toDateInputValue = (value?: unknown) => {
   if (!value) return "";
@@ -240,12 +240,12 @@ const TeacherForm = ({
               htmlFor="teacher-subjects"
               className="text-xs font-medium text-slate-600 dark:text-slate-300"
             >
-              Subjects (hold Ctrl / Cmd to select multiple)
+              Subjects (tap or Ctrl/Cmd-click to select multiple)
             </label>
             <select
               id="teacher-subjects"
               multiple
-              className="min-h-[96px] rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#080c14] p-2.5 text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors"
+              className="min-h-[112px] rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#080c14] p-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors"
               {...register("subjects")}
             >
               {subjects.map((subject: { id: number; name: string }) => (

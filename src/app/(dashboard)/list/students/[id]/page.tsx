@@ -56,10 +56,12 @@ const SingleStudentPage = async ({
                     {student.name} {student.surname}
                   </h1>
                   {role === "admin" && (
-                    <FormContainer table="student" type="update" data={student} />
+                    <div className="shrink-0">
+                      <FormContainer table="student" type="update" data={student} />
+                    </div>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 break-words">
                   Enrolled Student · Class {student.class.name} · @{student.username}
                 </p>
               </div>
@@ -93,7 +95,7 @@ const SingleStudentPage = async ({
           </div>
 
           {/* METRIC CARDS */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+          <div className="lg:col-span-5 grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:gap-4">
             <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 p-3.5 sm:p-4 rounded-2xl flex items-start gap-2.5 sm:gap-3 min-w-0">
               <div className="h-9 w-9 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -288,7 +288,7 @@ const AdminActivityStream = ({
           </p>
         </div>
       ) : (
-        <ul className="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[420px] overflow-y-auto pr-1">
+        <ul className="divide-y divide-slate-100 dark:divide-slate-800/80 md:max-h-[420px] md:overflow-y-auto md:pr-1">
           {visibleItems.map((item) => {
             const isRecent = Boolean(recentEventKeys[item.recordKey]);
             const actionLabel = getActionLabel(item.actionType);

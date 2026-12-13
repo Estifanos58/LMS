@@ -15,7 +15,7 @@ type ClassOption = {
 };
 
 const fieldClass =
-  "h-10 rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#080c14] px-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors";
+  "h-10 rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#080c14] px-3 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors";
 
 const toLocalDateTimeValue = (value?: unknown, offsetHours = 0) => {
   const base = value ? new Date(String(value)) : new Date();
@@ -196,7 +196,7 @@ const EventForm = ({
             id="event-description"
             rows={3}
             placeholder="Location, agenda, or preparation notes..."
-            className="rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#080c14] p-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors resize-y"
+            className="rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#080c14] p-3 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors resize-y"
             {...register("description")}
           />
           {errors.description?.message && (

@@ -34,35 +34,58 @@ const TeacherListPage = async ({
   const renderRow = (item: TeacherList) => (
     <tr
       key={item.id}
-      className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 transition-colors duration-150"
+      className="block md:table-row rounded-2xl md:rounded-none border border-slate-200/85 md:border-0 dark:border-slate-800/90 bg-slate-50/45 md:bg-transparent dark:bg-[#080c14]/60 md:dark:bg-transparent p-3.5 md:p-0 text-sm text-slate-700 dark:text-slate-300 md:hover:bg-slate-50/90 dark:md:hover:bg-slate-800/45 transition-colors duration-150"
     >
-      <td className="py-3 sm:py-3.5 pl-3 sm:pl-3.5 pr-2">
-        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <td className="block md:table-cell p-0 md:py-3.5 md:pl-3.5 md:pr-2">
+        <div className="flex items-center gap-3 min-w-0">
           <Image
             src={item.img || "/noAvatar.png"}
             alt={`${item.name} ${item.surname}`}
-            width={36}
-            height={36}
-            className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
+            width={40}
+            height={40}
+            className="w-10 h-10 md:w-9 md:h-9 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
           />
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="font-medium text-slate-900 dark:text-slate-100 truncate">
               {item.name} {item.surname}
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
               {item.email || "-"}
             </p>
-            <p className="md:hidden text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-              {item.subjects.map((subject) => subject.name).join(", ") || "No subjects"}
-              {item.classes.length > 0
-                ? ` · ${item.classes.map((c) => c.name).join(", ")}`
-                : ""}
-            </p>
-            {item.phone && (
-              <p className="lg:hidden text-[11px] text-slate-400 dark:text-slate-500 tabular-nums truncate mt-0.5">
-                {item.phone}
-              </p>
-            )}
+          </div>
+        </div>
+        <div className="md:hidden grid grid-cols-2 gap-x-3 gap-y-2 mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs">
+          <div className="min-w-0">
+            <span className="block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+              Subjects
+            </span>
+            <span className="text-slate-700 dark:text-slate-200 truncate block">
+              {item.subjects.map((subject) => subject.name).join(", ") || "-"}
+            </span>
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+              Classes
+            </span>
+            <span className="text-slate-700 dark:text-slate-200 truncate block">
+              {item.classes.map((c) => c.name).join(", ") || "-"}
+            </span>
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+              Teacher ID
+            </span>
+            <span className="font-mono tabular-nums text-slate-700 dark:text-slate-200 truncate block">
+              @{item.username}
+            </span>
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+              Phone
+            </span>
+            <span className="tabular-nums text-slate-700 dark:text-slate-200 truncate block">
+              {item.phone || "-"}
+            </span>
           </div>
         </div>
       </td>
@@ -81,8 +104,8 @@ const TeacherListPage = async ({
       <td className="hidden lg:table-cell py-3.5 px-2 max-w-[200px] truncate">
         {item.address || "-"}
       </td>
-      <td className="py-3 sm:py-3.5 pl-2 pr-3">
-        <div className="flex items-center gap-1.5 sm:gap-2">
+      <td className="block md:table-cell mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 md:mt-0 md:pt-3.5 md:border-t-0 md:py-3.5 md:pl-2 md:pr-3">
+        <div className="flex items-center justify-end md:justify-start gap-2">
           <Link
             href={`/list/teachers/${item.id}`}
             aria-label={`View ${item.name} ${item.surname}`}

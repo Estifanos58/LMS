@@ -5,6 +5,11 @@
 @layer base {
   html {
     color-scheme: light;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   html.dark {
@@ -348,6 +353,25 @@
 @media (prefers-reduced-motion: reduce) {
   .table-rows-animate > tr {
     animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .rbc-calendar {
+    height: auto !important;
+  }
+
+  .rbc-time-view {
+    flex: none !important;
+  }
+
+  .rbc-time-content {
+    overflow-y: visible !important;
+    flex: none !important;
+  }
+
+  .rbc-timeslot-group {
+    min-height: 44px !important;
   }
 }
 

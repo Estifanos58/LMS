@@ -31,7 +31,7 @@ const SIGNIN_HIGHLIGHTS = [
 ];
 
 const inputClass =
-  "min-h-[44px] w-full rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#0f172a] px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 transition-colors duration-150";
+  "min-h-[44px] w-full rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#0f172a] px-3.5 py-2 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 transition-colors duration-150";
 
 const ClerkLoginView = () => {
   const { user } = useUser();
@@ -104,7 +104,7 @@ const ClerkLoginView = () => {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#0f172a] pl-3.5 pr-16 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 transition-colors duration-150"
+                className="min-h-[44px] w-full rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#0f172a] pl-3.5 pr-16 py-2 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 transition-colors duration-150"
               />
               <button
                 type="button"
@@ -258,7 +258,7 @@ const DemoLoginView = () => {
                 setPassword(e.target.value);
                 if (error) setError(null);
               }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#0f172a] pl-3.5 pr-16 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 transition-colors duration-150"
+              className="min-h-[44px] w-full rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#0f172a] pl-3.5 pr-16 py-2 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 transition-colors duration-150"
             />
             <button
               type="button"

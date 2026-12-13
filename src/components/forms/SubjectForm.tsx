@@ -92,13 +92,13 @@ const SubjectForm = ({
               Assigned Teachers
             </label>
             <span className="text-[11px] text-slate-400 dark:text-slate-500">
-              Hold Ctrl/Cmd to select multiple
+              Tap or Ctrl/Cmd-click to select multiple
             </span>
           </div>
           <select
             id="subject-teachers"
             multiple
-            className="min-h-[132px] rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#080c14] p-2.5 text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors"
+            className="min-h-[132px] rounded-xl border border-slate-200/95 dark:border-slate-800 bg-white dark:bg-[#080c14] p-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:border-sky-500 dark:focus-visible:border-sky-400 w-full transition-colors"
             {...register("teachers")}
           >
             {teachers.map(

@@ -17,7 +17,7 @@ export default function DashboardLayout({
 }>) {
   return (
     <MobileNavProvider>
-      <div className="h-[100dvh] flex overflow-hidden bg-slate-50 dark:bg-[#080c14] text-slate-900 dark:text-slate-100">
+      <div className="min-h-[100dvh] flex bg-slate-50 dark:bg-[#080c14] text-slate-900 dark:text-slate-100">
         {/* LEFT SIDEBAR / MOBILE DRAWER */}
         <ResponsiveSidebar>
           <Link
@@ -46,7 +46,7 @@ export default function DashboardLayout({
         </ResponsiveSidebar>
 
         {/* MAIN VIEWPORT */}
-        <div className="flex-1 min-w-0 bg-slate-50 dark:bg-[#080c14] overflow-y-auto overflow-x-hidden flex flex-col">
+        <div className="flex-1 min-w-0 bg-slate-50 dark:bg-[#080c14] flex flex-col">
           <Navbar />
           <main className="flex-1 w-full max-w-[1440px] mx-auto pb-24">
             {children}

@@ -12,13 +12,20 @@ const Loading = () => {
             <div className="h-9 bg-slate-200 dark:bg-slate-800 rounded-xl w-24" />
           </div>
         </div>
-        <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800/80">
+        <div className="mt-4 space-y-3 md:space-y-0 md:divide-y md:divide-slate-100 dark:md:divide-slate-800/80">
           {[...Array(8)].map((_, index) => (
-            <div key={index} className="flex items-center justify-between py-4 gap-3 sm:gap-4">
-              <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded-md w-1/2 md:w-1/4" />
+            <div
+              key={index}
+              className="rounded-2xl md:rounded-none border border-slate-200/80 md:border-0 dark:border-slate-800/80 p-3.5 md:p-0 md:py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4"
+            >
+              <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded-md w-2/3 md:w-1/4" />
               <div className="hidden md:block h-4 bg-slate-100 dark:bg-slate-800/70 rounded-md w-1/4" />
-              <div className="hidden sm:block h-4 bg-slate-100 dark:bg-slate-800/70 rounded-md w-1/6" />
-              <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded-md w-16 shrink-0" />
+              <div className="grid grid-cols-2 gap-3 md:hidden pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="h-3.5 bg-slate-100 dark:bg-slate-800/70 rounded-md w-4/5" />
+                <div className="h-3.5 bg-slate-100 dark:bg-slate-800/70 rounded-md w-3/4" />
+              </div>
+              <div className="hidden md:block h-4 bg-slate-100 dark:bg-slate-800/70 rounded-md w-1/6" />
+              <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded-md w-16 self-end md:self-auto shrink-0" />
             </div>
           ))}
         </div>

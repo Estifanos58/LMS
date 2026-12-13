@@ -58,7 +58,7 @@ const TableSearch = () => {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search directory..."
         aria-label="Search directory"
-        className="w-full md:w-48 bg-transparent text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
+        className="w-full md:w-48 bg-transparent text-base sm:text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
       />
       {query ? (
         <button

@@ -26,7 +26,7 @@ const BigCalendarContainer = async ({
   const schedule = adjustScheduleToCurrentWeek(data);
 
   return (
-    <div className="h-[460px] sm:h-[580px] w-full">
+    <div className="min-h-[440px] md:h-[580px] w-full">
       <BigCalendar data={schedule} />
     </div>
   );

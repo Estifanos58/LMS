@@ -45,7 +45,7 @@ const FinanceChart = () => {
           FY 2024/25
         </span>
       </div>
-      <div className="flex-1 min-h-[240px] sm:min-h-[280px]">
+      <div className="flex-1 h-[240px] sm:h-[280px] min-h-[240px]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             data={data}

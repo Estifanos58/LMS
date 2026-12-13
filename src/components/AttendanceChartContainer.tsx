@@ -75,7 +75,7 @@ const AttendanceChartContainer = async () => {
           Attendance log →
         </Link>
       </div>
-      <div className="flex-1 min-h-[240px] sm:min-h-[280px]">
+      <div className="flex-1 h-[240px] sm:h-[280px] min-h-[240px]">
         <AttendanceChart data={data} />
       </div>
     </div>

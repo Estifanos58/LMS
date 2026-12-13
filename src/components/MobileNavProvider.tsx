@@ -47,16 +47,21 @@ export function MobileNavProvider({
     setMobileOpen(false);
   }, [pathname]);
 
-  // Close drawer on Escape key
+  // Close drawer on Escape key and lock background scroll only while mobile drawer is open
   useEffect(() => {
     if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMobileOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [mobileOpen]);
 
   return (
@@ -117,7 +122,7 @@ export function ResponsiveSidebar({
       <aside
         id="dashboard-sidebar"
         aria-label="Primary sidebar"
-        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[82vw] md:static md:z-auto md:w-20 lg:w-64 shrink-0 bg-white dark:bg-[#0f172a] border-r border-slate-200/85 dark:border-slate-800/90 flex flex-col overflow-y-auto px-3 md:px-2.5 lg:px-4 py-4 transition-transform duration-200 ease-out ${
+        className={`fixed inset-y-0 left-0 z-50 h-[100dvh] w-72 max-w-[82vw] md:sticky md:top-0 md:z-auto md:self-start md:w-20 lg:w-64 shrink-0 bg-white dark:bg-[#0f172a] border-r border-slate-200/85 dark:border-slate-800/90 flex flex-col overflow-y-auto overscroll-contain px-3 md:px-2.5 lg:px-4 py-4 transition-transform duration-200 ease-out ${
           mobileOpen
             ? "translate-x-0 shadow-2xl md:shadow-none"
             : "-translate-x-full md:translate-x-0"
