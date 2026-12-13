@@ -35,16 +35,25 @@ const LessonListPage = async ({
       key={item.id}
       className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 transition-colors duration-150"
     >
-      <td className="py-3.5 pl-3.5 pr-2 font-medium text-slate-900 dark:text-slate-100">
-        {item.subject?.name || item.name || "-"}
+      <td className="py-3 sm:py-3.5 pl-3 sm:pl-3.5 pr-2">
+        <div className="min-w-0">
+          <p className="font-medium text-slate-900 dark:text-slate-100">
+            {item.subject?.name || item.name || "-"}
+          </p>
+          {item.teacher && (
+            <p className="md:hidden text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+              {item.teacher.name} {item.teacher.surname}
+            </p>
+          )}
+        </div>
       </td>
-      <td className="py-3.5 px-2">{item.class?.name || "-"}</td>
+      <td className="py-3 sm:py-3.5 px-2">{item.class?.name || "-"}</td>
       <td className="hidden md:table-cell py-3.5 px-2">
         {item.teacher ? `${item.teacher.name} ${item.teacher.surname}` : "-"}
       </td>
       {role === "admin" && (
-        <td className="py-3.5 pl-2 pr-3">
-          <div className="flex items-center gap-2">
+        <td className="py-3 sm:py-3.5 pl-2 pr-3">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <FormContainer table="lesson" type="update" data={item} />
             <FormContainer table="lesson" type="delete" id={item.id} />
           </div>
@@ -106,8 +115,8 @@ const LessonListPage = async ({
   ]);
 
   return (
-    <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5">
+    <div className="p-3 sm:p-4 lg:p-6">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">
@@ -117,7 +126,7 @@ const LessonListPage = async ({
               {count} scheduled lesson{count === 1 ? "" : "s"}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             <TableSearch />
             <ExportCsvButton entity="lessons" label="Export CSV" />
             <TableResetFilterButton />

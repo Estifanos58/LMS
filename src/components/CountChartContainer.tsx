@@ -15,7 +15,7 @@ const CountChartContainer = async () => {
   const girlsPct = total > 0 ? Math.round((girls / total) * 100) : 0;
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl w-full h-full p-5 flex flex-col justify-between">
+    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl w-full h-full p-4 sm:p-5 flex flex-col justify-between">
       <div className="flex items-start justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">

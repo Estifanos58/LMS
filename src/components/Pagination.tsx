@@ -39,17 +39,17 @@ const Pagination = ({ page, count }: { page: number; count: number }) => {
 
   return (
     <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-slate-600 dark:text-slate-400">
-      <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+      <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums text-center sm:text-left">
         {count === 0
           ? "Showing 0 results"
           : `Showing ${startRow}–${endRow} of ${count}`}
       </p>
 
-      <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2">
+      <div className="flex items-center justify-between sm:justify-end gap-2">
         <button
           type="button"
           disabled={!hasPrev}
-          className="h-8 px-3 rounded-xl border border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+          className="h-9 sm:h-8 px-3.5 sm:px-3 rounded-xl border border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
           onClick={() => {
             changePage(safePage - 1);
           }}
@@ -57,7 +57,11 @@ const Pagination = ({ page, count }: { page: number; count: number }) => {
           Previous
         </button>
 
-        <div className="flex items-center gap-1 text-xs tabular-nums">
+        <span className="sm:hidden text-xs font-medium text-slate-600 dark:text-slate-300 tabular-nums whitespace-nowrap">
+          Page {safePage} of {totalPages}
+        </span>
+
+        <div className="hidden sm:flex items-center gap-1 text-xs tabular-nums">
           {visiblePages.map((entry, idx) =>
             entry === "ellipsis" ? (
               <span
@@ -88,7 +92,7 @@ const Pagination = ({ page, count }: { page: number; count: number }) => {
 
         <button
           type="button"
-          className="h-8 px-3 rounded-xl border border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+          className="h-9 sm:h-8 px-3.5 sm:px-3 rounded-xl border border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
           disabled={!hasNext}
           onClick={() => {
             changePage(safePage + 1);

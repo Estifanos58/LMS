@@ -93,7 +93,7 @@ const UserCard = async ({
   const meta = CARD_META[type];
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors duration-150">
+    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition-colors duration-150">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${meta.iconTone}`}>

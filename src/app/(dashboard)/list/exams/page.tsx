@@ -41,8 +41,8 @@ const ExamListPage = async ({
       key={item.id}
       className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 transition-colors duration-150"
     >
-      <td className="py-3.5 pl-3.5 pr-2">
-        <div className="flex flex-col">
+      <td className="py-3 sm:py-3.5 pl-3 sm:pl-3.5 pr-2">
+        <div className="flex flex-col min-w-0">
           <span className="font-medium text-slate-900 dark:text-slate-100">
             {item.lesson?.subject?.name || item.title}
           </span>
@@ -51,9 +51,19 @@ const ExamListPage = async ({
               {item.title}
             </span>
           )}
+          <span className="md:hidden text-[11px] text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
+            {new Intl.DateTimeFormat("en-GB", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+            }).format(item.startTime)}
+            {item.lesson?.teacher
+              ? ` · ${item.lesson.teacher.name} ${item.lesson.teacher.surname}`
+              : ""}
+          </span>
         </div>
       </td>
-      <td className="py-3.5 px-2">{item.lesson?.class?.name || "-"}</td>
+      <td className="py-3 sm:py-3.5 px-2">{item.lesson?.class?.name || "-"}</td>
       <td className="hidden md:table-cell py-3.5 px-2">
         {item.lesson?.teacher
           ? `${item.lesson.teacher.name} ${item.lesson.teacher.surname}`
@@ -67,8 +77,8 @@ const ExamListPage = async ({
         }).format(item.startTime)}
       </td>
       {canModify && (
-        <td className="py-3.5 pl-2 pr-3">
-          <div className="flex items-center gap-2">
+        <td className="py-3 sm:py-3.5 pl-2 pr-3">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <FormContainer table="exam" type="update" data={item} />
             <FormContainer table="exam" type="delete" id={item.id} />
           </div>
@@ -158,8 +168,8 @@ const ExamListPage = async ({
   ]);
 
   return (
-    <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5">
+    <div className="p-3 sm:p-4 lg:p-6">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">
@@ -169,7 +179,7 @@ const ExamListPage = async ({
               {count} scheduled exam{count === 1 ? "" : "s"}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             <TableSearch />
             <ExportCsvButton entity="exams" label="Export CSV" />
             <TableResetFilterButton />

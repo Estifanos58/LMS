@@ -36,8 +36,8 @@ const TeacherListPage = async ({
       key={item.id}
       className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 transition-colors duration-150"
     >
-      <td className="py-3.5 pl-3.5 pr-2">
-        <div className="flex items-center gap-3">
+      <td className="py-3 sm:py-3.5 pl-3 sm:pl-3.5 pr-2">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <Image
             src={item.img || "/noAvatar.png"}
             alt={`${item.name} ${item.surname}`}
@@ -52,6 +52,17 @@ const TeacherListPage = async ({
             <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
               {item.email || "-"}
             </p>
+            <p className="md:hidden text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+              {item.subjects.map((subject) => subject.name).join(", ") || "No subjects"}
+              {item.classes.length > 0
+                ? ` · ${item.classes.map((c) => c.name).join(", ")}`
+                : ""}
+            </p>
+            {item.phone && (
+              <p className="lg:hidden text-[11px] text-slate-400 dark:text-slate-500 tabular-nums truncate mt-0.5">
+                {item.phone}
+              </p>
+            )}
           </div>
         </div>
       </td>
@@ -70,8 +81,8 @@ const TeacherListPage = async ({
       <td className="hidden lg:table-cell py-3.5 px-2 max-w-[200px] truncate">
         {item.address || "-"}
       </td>
-      <td className="py-3.5 pl-2 pr-3">
-        <div className="flex items-center gap-2">
+      <td className="py-3 sm:py-3.5 pl-2 pr-3">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <Link
             href={`/list/teachers/${item.id}`}
             aria-label={`View ${item.name} ${item.surname}`}
@@ -150,8 +161,8 @@ const TeacherListPage = async ({
   ]);
 
   return (
-    <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5">
+    <div className="p-3 sm:p-4 lg:p-6">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">
@@ -161,7 +172,7 @@ const TeacherListPage = async ({
               {count} faculty member{count === 1 ? "" : "s"}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             <TableSearch />
             <ExportCsvButton entity="teachers" label="Export CSV" />
             <TableResetFilterButton />

@@ -25,7 +25,7 @@ export default function AuthShell({
 
   return (
     <div
-      className="font-sans min-h-screen w-full bg-white dark:bg-[#080c14] text-slate-900 dark:text-slate-100 grid grid-cols-1 lg:grid-cols-12"
+      className="font-sans min-h-[100dvh] w-full bg-white dark:bg-[#080c14] text-slate-900 dark:text-slate-100 grid grid-cols-1 lg:grid-cols-12"
     >
       {/* LEFT SHOWCASE PANEL */}
       <aside className="relative hidden lg:flex lg:col-span-6 flex-col justify-between p-12 bg-slate-950 text-white overflow-hidden">
@@ -105,18 +105,18 @@ export default function AuthShell({
       </aside>
 
       {/* RIGHT AUTH PANEL */}
-      <main className="lg:col-span-6 flex flex-col justify-between bg-white dark:bg-[#080c14] px-6 py-8 sm:px-12 lg:px-16">
+      <main className="lg:col-span-6 flex flex-col justify-between bg-white dark:bg-[#080c14] px-4 py-6 sm:px-12 sm:py-8 lg:px-16">
         {/* Top Utility Row */}
-        <header className="flex items-center justify-between gap-4">
+        <header className="flex items-center justify-between gap-2.5 sm:gap-4 min-w-0">
           <Link
             href="/"
-            className="lg:hidden inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
+            className="lg:hidden inline-flex items-center gap-2 text-sm sm:text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap min-w-0"
           >
-            <Image src="/logo.png" alt="Kaldis Academy logo" width={24} height={24} />
-            <span>Kaldis Academy</span>
+            <Image src="/logo.png" alt="Kaldis Academy logo" width={24} height={24} className="shrink-0" />
+            <span className="truncate">Kaldis Academy</span>
           </Link>
 
-          <div className="ml-auto flex items-center gap-3 sm:gap-4 text-sm">
+          <div className="ml-auto flex items-center gap-2.5 sm:gap-4 text-xs sm:text-sm shrink-0">
             <span className="hidden sm:inline text-slate-500 dark:text-slate-400">
               {mode === "signin"
                 ? "New to Kaldis Academy?"
@@ -133,7 +133,7 @@ export default function AuthShell({
         </header>
 
         {/* Centered Auth Form Container */}
-        <div className="w-full max-w-[440px] mx-auto my-auto py-8">
+        <div className="w-full max-w-[440px] mx-auto my-auto py-6 sm:py-8">
           {/* Segmented Mode Switcher */}
           <nav
             aria-label="Authentication mode"

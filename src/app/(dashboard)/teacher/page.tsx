@@ -7,7 +7,7 @@ const TeacherPage = async () => {
   const { userId } = await getAuthSession();
 
   return (
-    <div className="p-4 lg:p-6 flex flex-col gap-6">
+    <div className="p-3 sm:p-4 lg:p-6 flex flex-col gap-5 sm:gap-6">
       {/* PAGE HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-1">
         <div>
@@ -18,7 +18,7 @@ const TeacherPage = async () => {
             2024–2025 Academic Term · Weekly teaching timetable and class notices
           </p>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Link
             href="/list/exams"
             className="h-9 px-3.5 inline-flex items-center text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
@@ -35,10 +35,10 @@ const TeacherPage = async () => {
       </div>
 
       {/* MAIN GRID */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-8 bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 sm:gap-6 items-start">
+        <div className="xl:col-span-8 min-w-0 bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-4 sm:p-5">
           <div className="flex items-center justify-between gap-4 mb-4">
-            <div>
+            <div className="min-w-0">
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
                 Teaching Schedule
               </h2>
@@ -56,7 +56,7 @@ const TeacherPage = async () => {
           <BigCalendarContainer type="teacherId" id={userId!} />
         </div>
 
-        <div className="xl:col-span-4 flex flex-col gap-6">
+        <div className="xl:col-span-4 flex flex-col gap-5 sm:gap-6 min-w-0">
           <Announcements />
         </div>
       </div>

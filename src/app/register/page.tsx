@@ -84,7 +84,7 @@ const ClerkRegisterView = () => {
             <div
               role="radiogroup"
               aria-label="Account role"
-              className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-[#0f172a] border border-slate-200/70 dark:border-slate-800/90 rounded-xl"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-[#0f172a] border border-slate-200/70 dark:border-slate-800/90 rounded-xl"
             >
               {REGISTER_ROLES.map((item) => {
                 const active = role === item.role;
@@ -452,7 +452,7 @@ const DemoRegisterView = () => {
           <div
             role="radiogroup"
             aria-label="Account role"
-            className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-[#0f172a] border border-slate-200/70 dark:border-slate-800/90 rounded-xl"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-[#0f172a] border border-slate-200/70 dark:border-slate-800/90 rounded-xl"
           >
             {REGISTER_ROLES.map((item) => {
               const active = role === item.role;
@@ -697,7 +697,7 @@ const DemoRegisterView = () => {
 
 const RegisterPage = () => {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#080c14]" />}>
+    <Suspense fallback={<div className="min-h-[100dvh] bg-white dark:bg-[#080c14]" />}>
       {hasClerkKey ? <ClerkRegisterView /> : <DemoRegisterView />}
     </Suspense>
   );

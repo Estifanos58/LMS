@@ -21,7 +21,7 @@ const AttendanceChart = ({
 
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <BarChart data={data} barSize={18} barGap={6}>
+      <BarChart data={data} barSize={14} barGap={6} margin={{ top: 4, right: 6, left: 0, bottom: 0 }}>
         <CartesianGrid
           strokeDasharray="3 3"
           vertical={false}
@@ -30,12 +30,13 @@ const AttendanceChart = ({
         <XAxis
           dataKey="name"
           axisLine={false}
-          tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 12 }}
+          tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 11 }}
           tickLine={false}
         />
         <YAxis
+          width={32}
           axisLine={false}
-          tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 12 }}
+          tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 11 }}
           tickLine={false}
           allowDecimals={false}
         />

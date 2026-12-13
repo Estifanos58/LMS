@@ -507,19 +507,19 @@ const QuickActionsFab = ({
             role="dialog"
             aria-modal="true"
             aria-label={`Quick action: ${activeModal}`}
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-[100] flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-[100] flex items-center justify-center p-2.5 sm:p-6"
             onClick={(e) => {
               if (e.target === e.currentTarget) {
                 setActiveModal(null);
               }
             }}
           >
-            <div className="bg-white dark:bg-[#0f172a] border border-slate-200/90 dark:border-slate-800/90 text-slate-900 dark:text-slate-100 rounded-2xl relative w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200/90 dark:border-slate-800/90 text-slate-900 dark:text-slate-100 rounded-2xl relative w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
               <button
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setActiveModal(null)}
-                className="absolute top-4 right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-[#0f172a]/90 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-[#0f172a]/90 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
               >
                 <svg
                   className="w-4 h-4"
@@ -535,7 +535,7 @@ const QuickActionsFab = ({
                   <path d="m6 6 12 12" />
                 </svg>
               </button>
-              <div className="p-6 overflow-y-auto flex-1">
+              <div className="p-4 sm:p-6 overflow-y-auto flex-1">
                 {activeModal === "attendance" && (
                   <AttendanceForm
                     type="create"
@@ -600,13 +600,13 @@ const QuickActionsFab = ({
     <>
       <div
         ref={containerRef}
-        className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3"
       >
         <div
           role="menu"
           aria-label="Quick actions menu"
           aria-hidden={!menuOpen}
-          className={`w-72 sm:w-80 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md shadow-2xl shadow-slate-900/15 dark:shadow-black/50 overflow-hidden origin-bottom-right transition-all duration-150 ${
+          className={`w-[calc(100vw-2rem)] max-w-80 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md shadow-2xl shadow-slate-900/15 dark:shadow-black/50 overflow-hidden origin-bottom-right transition-all duration-150 ${
             menuOpen
               ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
               : "opacity-0 scale-95 translate-y-2 pointer-events-none"

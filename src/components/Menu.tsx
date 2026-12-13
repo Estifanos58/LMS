@@ -127,10 +127,10 @@ const Menu = async () => {
   const sections = getMenuSections(role);
 
   return (
-    <nav aria-label="Sidebar navigation" className="mt-6 flex flex-col gap-6 text-sm flex-1">
+    <nav aria-label="Sidebar navigation" className="mt-4 md:mt-6 flex flex-col gap-5 md:gap-6 text-sm flex-1">
       {sections.map((section) => (
         <div className="flex flex-col gap-1" key={section.title}>
-          <span className="hidden lg:block px-3 text-xs font-medium text-slate-400 dark:text-slate-500 mb-1">
+          <span className="block md:hidden lg:block px-3 text-xs font-medium text-slate-400 dark:text-slate-500 mb-1">
             {section.title}
           </span>
           {section.items.map((item) => {

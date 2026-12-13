@@ -2,6 +2,7 @@ import { getCurrentUser, isClerkConfigured } from "@/lib/auth";
 import { UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
+import { MobileMenuButton } from "./MobileNavProvider";
 import NavbarSearch from "./NavbarSearch";
 import ThemeToggle from "./ThemeToggle";
 
@@ -15,15 +16,19 @@ const Navbar = async () => {
   const roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
 
   return (
-    <header className="sticky top-0 z-20 h-16 bg-white/85 dark:bg-[#0f172a]/85 backdrop-blur-md border-b border-slate-200/85 dark:border-slate-800/90 px-4 lg:px-6 flex items-center justify-between gap-4 shrink-0">
-      <div className="flex items-center gap-3 min-w-0">
-        <span className="md:hidden text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100 truncate">
-          Kaldis Academy
-        </span>
+    <header className="sticky top-0 z-20 h-16 bg-white/85 dark:bg-[#0f172a]/85 backdrop-blur-md border-b border-slate-200/85 dark:border-slate-800/90 px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-4 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <MobileMenuButton />
+        <Link
+          href={`/${role}`}
+          className="md:hidden text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100 truncate"
+        >
+          Kaldis<span className="hidden min-[380px]:inline"> Academy</span>
+        </Link>
         <NavbarSearch role={role} />
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-2.5 justify-end ml-auto shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 justify-end ml-auto shrink-0">
         <ThemeToggle />
         <Link
           href="/list/messages"

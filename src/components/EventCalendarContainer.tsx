@@ -10,7 +10,7 @@ const EventCalendarContainer = async ({
   const { date } = searchParams;
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5 flex flex-col gap-5">
+    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-4 sm:p-5 flex flex-col gap-5">
       <EventCalendar />
       <div className="border-t border-slate-100 dark:border-slate-800/80 pt-4">
         <div className="flex items-center justify-between gap-2 mb-3">

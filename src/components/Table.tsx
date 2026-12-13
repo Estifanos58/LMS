@@ -16,13 +16,13 @@ const Table = ({
 
   return (
     <div className="w-full overflow-x-auto">
-      <table className="w-full mt-5 border-collapse text-left">
+      <table className="w-full mt-4 sm:mt-5 border-collapse text-left">
         <thead>
           <tr className="bg-slate-50/90 dark:bg-[#080c14]/75 border-y border-slate-200/80 dark:border-slate-800/85 text-xs font-medium text-slate-500 dark:text-slate-400">
             {columns.map((col) => (
               <th
                 key={col.accessor}
-                className={`py-3 px-2.5 first:pl-3.5 last:pr-3.5 font-medium whitespace-nowrap ${
+                className={`py-2.5 sm:py-3 px-2 sm:px-2.5 first:pl-3 sm:first:pl-3.5 last:pr-3 sm:last:pr-3.5 font-medium whitespace-nowrap ${
                   col.className || ""
                 }`}
               >

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useMobileNav } from "./MobileNavProvider";
 
 export type MenuIconKey =
   | "home"
@@ -179,6 +180,7 @@ const NavIcon = ({ icon }: { icon: MenuIconKey }) => {
 
 const MenuLink = ({ href, icon, label }: MenuLinkProps) => {
   const pathname = usePathname();
+  const { closeMobileNav } = useMobileNav();
   const isActive =
     href === pathname ||
     (href !== "/" && pathname.startsWith(`${href}/`));
@@ -187,15 +189,16 @@ const MenuLink = ({ href, icon, label }: MenuLinkProps) => {
     <Link
       href={href}
       title={label}
+      onClick={closeMobileNav}
       aria-current={isActive ? "page" : undefined}
-      className={`group flex items-center justify-center lg:justify-start gap-3 h-10 px-3 rounded-xl text-sm transition-colors duration-150 whitespace-nowrap border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${
+      className={`group flex items-center justify-start md:justify-center lg:justify-start gap-3 h-10 px-3 rounded-xl text-sm transition-colors duration-150 whitespace-nowrap border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${
         isActive
           ? "bg-slate-900 dark:bg-sky-500/15 text-white dark:text-sky-300 border-slate-900 dark:border-sky-500/30 font-medium shadow-sm dark:shadow-none"
           : "border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-100/90 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-100"
       }`}
     >
       <NavIcon icon={icon} />
-      <span className="hidden lg:block truncate">{label}</span>
+      <span className="block md:hidden lg:block truncate">{label}</span>
     </Link>
   );
 };

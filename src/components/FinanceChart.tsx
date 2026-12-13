@@ -31,7 +31,7 @@ const FinanceChart = () => {
   const isDark = useDarkMode();
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl w-full h-full p-5 flex flex-col">
+    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl w-full h-full p-4 sm:p-5 flex flex-col">
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
@@ -41,17 +41,17 @@ const FinanceChart = () => {
             Monthly tuition income vs. operational expenses
           </p>
         </div>
-        <span className="text-xs font-mono tabular-nums text-slate-400 dark:text-slate-500">
+        <span className="text-xs font-mono tabular-nums text-slate-400 dark:text-slate-500 shrink-0">
           FY 2024/25
         </span>
       </div>
-      <div className="flex-1 min-h-[280px]">
+      <div className="flex-1 min-h-[240px] sm:min-h-[280px]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             data={data}
             margin={{
               top: 8,
-              right: 16,
+              right: 8,
               left: 0,
               bottom: 4,
             }}
@@ -64,15 +64,17 @@ const FinanceChart = () => {
             <XAxis
               dataKey="name"
               axisLine={false}
-              tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 12 }}
+              interval="preserveStartEnd"
+              tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 11 }}
               tickLine={false}
-              tickMargin={10}
+              tickMargin={8}
             />
             <YAxis
+              width={40}
               axisLine={false}
-              tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 12 }}
+              tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 11 }}
               tickLine={false}
-              tickMargin={12}
+              tickMargin={6}
               tickFormatter={(value) => `$${Math.round(Number(value) / 1000)}k`}
             />
             <Tooltip

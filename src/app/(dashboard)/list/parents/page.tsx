@@ -32,7 +32,7 @@ const ParentListPage = async ({
       key={item.id}
       className="text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 transition-colors duration-150"
     >
-      <td className="py-3.5 pl-3.5 pr-2">
+      <td className="py-3 sm:py-3.5 pl-3 sm:pl-3.5 pr-2">
         <div className="flex flex-col min-w-0">
           <p className="font-medium text-slate-900 dark:text-slate-100 truncate">
             {item.name} {item.surname}
@@ -40,6 +40,15 @@ const ParentListPage = async ({
           <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
             {item.email || "-"}
           </p>
+          <p className="md:hidden text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+            Students:{" "}
+            {item.students.map((student) => `${student.name} ${student.surname}`).join(", ") || "-"}
+          </p>
+          {item.phone && (
+            <p className="lg:hidden text-[11px] text-slate-400 dark:text-slate-500 tabular-nums truncate mt-0.5">
+              {item.phone}
+            </p>
+          )}
         </div>
       </td>
       <td className="hidden md:table-cell py-3.5 px-2 max-w-[220px] truncate">
@@ -52,8 +61,8 @@ const ParentListPage = async ({
         {item.address || "-"}
       </td>
       {role === "admin" && (
-        <td className="py-3.5 pl-2 pr-3">
-          <div className="flex items-center gap-2">
+        <td className="py-3 sm:py-3.5 pl-2 pr-3">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <FormContainer table="parent" type="update" data={item} />
             <FormContainer table="parent" type="delete" id={item.id} />
           </div>
@@ -101,8 +110,8 @@ const ParentListPage = async ({
   ]);
 
   return (
-    <div className="p-4 lg:p-6">
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5">
+    <div className="p-3 sm:p-4 lg:p-6">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">
@@ -112,7 +121,7 @@ const ParentListPage = async ({
               {count} registered guardian{count === 1 ? "" : "s"}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             <TableSearch />
             <ExportCsvButton entity="parents" label="Export CSV" />
             <TableResetFilterButton />

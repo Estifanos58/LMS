@@ -10,7 +10,7 @@ const ProfilePage = async () => {
   const username = user?.username || user?.id || "account";
 
   return (
-    <div className="p-4 lg:p-6 flex flex-col gap-6">
+    <div className="p-3 sm:p-4 lg:p-6 flex flex-col gap-5 sm:gap-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
           Account Profile
@@ -20,8 +20,8 @@ const ProfilePage = async () => {
         </p>
       </div>
 
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-6 max-w-2xl">
-        <div className="flex items-center gap-4">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-4 sm:p-6 max-w-2xl">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <Image
             src="/avatar.png"
             alt={fullName}
@@ -29,7 +29,7 @@ const ProfilePage = async () => {
             height={64}
             className="w-16 h-16 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
           />
-          <div className="min-w-0">
+          <div className="min-w-0 w-full">
             <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50 truncate">
               {fullName}
             </h2>

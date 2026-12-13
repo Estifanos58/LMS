@@ -309,7 +309,7 @@ const DemoLoginView = () => {
 
 const LoginPage = () => {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#080c14]" />}>
+    <Suspense fallback={<div className="min-h-[100dvh] bg-white dark:bg-[#080c14]" />}>
       {hasClerkKey ? <ClerkLoginView /> : <DemoLoginView />}
     </Suspense>
   );

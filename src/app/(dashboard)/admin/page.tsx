@@ -17,7 +17,7 @@ const AdminPage = async ({
   const initialActivities = await getRecentActivities(18);
 
   return (
-    <div className="p-4 lg:p-6 flex flex-col gap-6">
+    <div className="p-3 sm:p-4 lg:p-6 flex flex-col gap-5 sm:gap-6">
       {/* PAGE HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-1">
         <div>
@@ -46,11 +46,11 @@ const AdminPage = async ({
       </div>
 
       {/* MAIN GRID */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 sm:gap-6 items-start">
         {/* LEFT COLUMN */}
-        <div className="xl:col-span-8 flex flex-col gap-6">
+        <div className="xl:col-span-8 flex flex-col gap-5 sm:gap-6 min-w-0">
           {/* KPI CARDS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <UserCard type="admin" />
             <UserCard type="teacher" />
             <UserCard type="student" />
@@ -58,23 +58,23 @@ const AdminPage = async ({
           </div>
 
           {/* MIDDLE CHARTS */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-5 min-h-[380px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+            <div className="lg:col-span-5 min-h-[340px] sm:min-h-[380px] min-w-0">
               <CountChartContainer />
             </div>
-            <div className="lg:col-span-7 min-h-[380px]">
+            <div className="lg:col-span-7 min-h-[340px] sm:min-h-[380px] min-w-0">
               <AttendanceChartContainer />
             </div>
           </div>
 
           {/* FINANCE CHART */}
-          <div className="w-full h-[400px]">
+          <div className="w-full h-[340px] sm:h-[400px] min-w-0">
             <FinanceChart />
           </div>
         </div>
 
         {/* RIGHT SIDEBAR */}
-        <div className="xl:col-span-4 flex flex-col gap-6">
+        <div className="xl:col-span-4 flex flex-col gap-5 sm:gap-6 min-w-0">
           <EventCalendarContainer searchParams={searchParams} />
           <Announcements />
         </div>

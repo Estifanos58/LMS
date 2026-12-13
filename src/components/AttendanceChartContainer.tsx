@@ -58,7 +58,7 @@ const AttendanceChartContainer = async () => {
   const totalAbsent = data.reduce((sum, d) => sum + d.absent, 0);
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5 h-full flex flex-col">
+    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-4 sm:p-5 h-full flex flex-col">
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
@@ -75,7 +75,7 @@ const AttendanceChartContainer = async () => {
           Attendance log →
         </Link>
       </div>
-      <div className="flex-1 min-h-[280px]">
+      <div className="flex-1 min-h-[240px] sm:min-h-[280px]">
         <AttendanceChart data={data} />
       </div>
     </div>

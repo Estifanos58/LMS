@@ -45,7 +45,7 @@ const DemoLogout = () => {
 
 export default function LogoutPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#080c14] px-4">
+    <div className="min-h-[100dvh] flex items-center justify-center bg-slate-50 dark:bg-[#080c14] px-4">
       {hasClerkKey ? <ClerkLogout /> : <DemoLogout />}
       <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl px-6 py-5 text-sm font-medium text-slate-600 dark:text-slate-300">
         Signing out...

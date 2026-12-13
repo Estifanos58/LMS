@@ -194,7 +194,7 @@ const AdminActivityStream = ({
   return (
     <section
       aria-label="Real-time grade and attendance activity stream"
-      className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5"
+      className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-4 sm:p-5"
     >
       {/* HEADER */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800/80">
@@ -224,11 +224,11 @@ const AdminActivityStream = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0 max-w-full">
           <div
             role="tablist"
             aria-label="Filter activity stream"
-            className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-[#080c14] border border-slate-200/70 dark:border-slate-800"
+            className="inline-flex items-center max-w-full overflow-x-auto p-1 rounded-xl bg-slate-100 dark:bg-[#080c14] border border-slate-200/70 dark:border-slate-800"
           >
             {(
               [
@@ -245,7 +245,7 @@ const AdminActivityStream = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.key)}
-                  className={`h-7 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
+                  className={`h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
@@ -301,13 +301,13 @@ const AdminActivityStream = ({
             return (
               <li
                 key={item.eventId}
-                className={`py-3.5 px-2 -mx-2 rounded-xl flex items-center justify-between gap-4 transition-colors duration-500 ${
+                className={`py-3 sm:py-3.5 px-2 -mx-2 rounded-xl flex items-center justify-between gap-2.5 sm:gap-4 transition-colors duration-500 ${
                   isRecent
                     ? "bg-sky-50/70 dark:bg-sky-500/10"
                     : "hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
                 }`}
               >
-                <div className="flex items-start gap-3 min-w-0 flex-1">
+                <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
                   <span
                     className={`mt-0.5 w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                       item.category === "grade"
@@ -321,7 +321,7 @@ const AdminActivityStream = ({
                   </span>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline gap-2 flex-wrap">
+                    <div className="flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
                       <span className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
                         {item.studentName}
                       </span>
@@ -338,10 +338,16 @@ const AdminActivityStream = ({
                       {item.title}
                       {metaParts.length > 0 ? ` · ${metaParts.join(" · ")}` : ""}
                     </p>
+                    <time
+                      dateTime={item.timestamp}
+                      className="sm:hidden block text-[11px] font-mono tabular-nums text-slate-400 dark:text-slate-500 mt-0.5"
+                    >
+                      {formatRelativeOrAbsolute(item.timestamp, nowMs)}
+                    </time>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 shrink-0">
+                <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
                   {item.category === "grade" ? (
                     <span
                       className={`text-sm font-mono tabular-nums font-semibold ${

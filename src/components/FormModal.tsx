@@ -244,17 +244,17 @@ const DeleteForm = ({
           Unable to delete this {table}. It may have linked records.
         </span>
       )}
-      <div className="flex items-center justify-center gap-3">
+      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="h-9 px-4 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#080c14] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+          className="h-10 sm:h-9 px-4 rounded-xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#080c14] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="h-9 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-400 text-white dark:text-slate-950 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40"
+          className="h-10 sm:h-9 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-400 text-white dark:text-slate-950 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40"
         >
           Confirm Delete
         </button>
@@ -334,16 +334,16 @@ const FormModal = ({
             role="dialog"
             aria-modal="true"
             aria-label={`${type} ${table}`}
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-[100] flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-[100] flex items-center justify-center p-2.5 sm:p-6"
             onClick={(e) => {
               if (e.target === e.currentTarget) setOpen(false);
             }}
           >
-            <div className="bg-white dark:bg-[#0f172a] border border-slate-200/90 dark:border-slate-800/90 text-slate-900 dark:text-slate-100 rounded-2xl relative w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200/90 dark:border-slate-800/90 text-slate-900 dark:text-slate-100 rounded-2xl relative w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
               <button
                 type="button"
                 aria-label="Close modal"
-                className="absolute top-4 right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-[#0f172a]/90 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 h-8 w-8 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-[#0f172a]/90 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
                 onClick={() => setOpen(false)}
               >
                 <svg
@@ -360,7 +360,7 @@ const FormModal = ({
                   <path d="m6 6 12 12" />
                 </svg>
               </button>
-              <div className="p-6 overflow-y-auto flex-1">
+              <div className="p-4 sm:p-6 overflow-y-auto flex-1">
                 {type === "delete" && id !== undefined ? (
                   <DeleteForm table={table} id={id} setOpen={setOpen} />
                 ) : (type === "create" || type === "update") && forms[table] ? (
@@ -388,7 +388,10 @@ const FormModal = ({
       >
         <ActionIcon type={type} />
         {type === "create" && (
-          <span className="hidden sm:inline whitespace-nowrap">Add {table}</span>
+          <>
+            <span className="sm:hidden whitespace-nowrap">Add</span>
+            <span className="hidden sm:inline whitespace-nowrap">Add {table}</span>
+          </>
         )}
       </button>
       {modalOverlay}

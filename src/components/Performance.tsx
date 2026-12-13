@@ -11,7 +11,7 @@ const Performance = () => {
   ];
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 p-5 rounded-2xl h-80 relative flex flex-col">
+    <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 p-4 sm:p-5 rounded-2xl h-72 sm:h-80 relative flex flex-col">
       <div className="flex items-center justify-between">
         <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
           Performance
@@ -30,8 +30,8 @@ const Performance = () => {
               data={data}
               cx="50%"
               cy="65%"
-              innerRadius={70}
-              outerRadius={92}
+              innerRadius="62%"
+              outerRadius="84%"
               stroke="none"
             />
           </PieChart>

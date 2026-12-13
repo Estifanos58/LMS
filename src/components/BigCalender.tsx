@@ -3,7 +3,7 @@
 import { Calendar, momentLocalizer, View, Views } from "react-big-calendar";
 import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const localizer = momentLocalizer(moment);
 
@@ -14,11 +14,18 @@ const BigCalendar = ({
 }) => {
   const [view, setView] = useState<View>(Views.WORK_WEEK);
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    if (mediaQuery.matches) {
+      setView(Views.DAY);
+    }
+  }, []);
+
   const handleOnChangeView = (selectedView: View) => {
     setView(selectedView);
   };
 
-  return (
+  const calendarNode = (
     <Calendar
       localizer={localizer}
       events={data}
@@ -32,6 +39,16 @@ const BigCalendar = ({
       max={new Date(2025, 1, 0, 17, 0, 0)}
     />
   );
+
+  if (view === Views.WORK_WEEK) {
+    return (
+      <div className="h-full w-full overflow-x-auto">
+        <div className="h-full min-w-[640px] md:min-w-0">{calendarNode}</div>
+      </div>
+    );
+  }
+
+  return calendarNode;
 };
 
 export default BigCalendar;

@@ -7,7 +7,7 @@ const SettingsPage = async () => {
   const role = (user?.publicMetadata?.role as string) || "admin";
 
   return (
-    <div className="p-4 lg:p-6 flex flex-col gap-6">
+    <div className="p-3 sm:p-4 lg:p-6 flex flex-col gap-5 sm:gap-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
           Workspace Settings
@@ -17,9 +17,9 @@ const SettingsPage = async () => {
         </p>
       </div>
 
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-6 max-w-2xl">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-4 sm:p-6 max-w-2xl">
         <div className="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
-          <div className="pb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="pb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
             <div>
               <p className="font-medium text-slate-900 dark:text-slate-100">
                 Color Theme
@@ -31,7 +31,7 @@ const SettingsPage = async () => {
             <ThemeSegmentedControl />
           </div>
 
-          <div className="py-5 flex items-center justify-between gap-4">
+          <div className="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
             <div>
               <p className="font-medium text-slate-900 dark:text-slate-100">
                 Active Role
@@ -45,7 +45,7 @@ const SettingsPage = async () => {
             </span>
           </div>
 
-          <div className="pt-5 flex items-center justify-between gap-4">
+          <div className="pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
             <div>
               <p className="font-medium text-slate-900 dark:text-slate-100">
                 Session Controls
@@ -56,7 +56,7 @@ const SettingsPage = async () => {
             </div>
             <Link
               href="/logout"
-              className="h-9 px-3.5 inline-flex items-center rounded-xl border border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
+              className="h-9 px-3.5 inline-flex items-center justify-center rounded-xl border border-slate-200/85 dark:border-slate-800/90 bg-white dark:bg-[#0f172a] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors duration-150 whitespace-nowrap shrink-0 self-start sm:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
             >
               Sign out
             </Link>

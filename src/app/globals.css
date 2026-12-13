@@ -350,3 +350,41 @@
     animation: none;
   }
 }
+
+@media (max-width: 639px) {
+  .react-calendar__navigation button {
+    min-width: 28px !important;
+    height: 30px !important;
+    font-size: 0.75rem !important;
+  }
+
+  .react-calendar__tile {
+    font-size: 0.75rem !important;
+    padding: 0.45em 0.15em !important;
+  }
+
+  .rbc-toolbar {
+    margin-bottom: 0.75rem !important;
+  }
+
+  .rbc-toolbar-label {
+    font-size: 0.8125rem !important;
+  }
+
+  .rbc-btn-group:last-child button {
+    padding: 0.3rem 0.6rem !important;
+  }
+
+  .rbc-time-gutter.rbc-time-column {
+    font-size: 11px !important;
+  }
+
+  .rbc-time-gutter.rbc-time-column .rbc-timeslot-group {
+    padding: 0px 8px !important;
+  }
+
+  .rbc-event {
+    padding: 4px 6px !important;
+    font-size: 12px !important;
+  }
+}
